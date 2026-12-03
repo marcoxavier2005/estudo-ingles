@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Revisão Connectivity 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: study notebook — sticky unit tabs, one unit per view, rule cards then word lists then a practice drill. Highlighter marks echo the book's highlighted pronunciation lines. */
+:root{
+  --paper:#f5f6fa; --card:#ffffff; --ink:#18203a; --muted:#596381; --line:#dde1ec;
+  --accent:#2446c8; --accent-soft:#e6ebfb; --hl:#ffe45c; --hl-ink:#18203a;
+  --ok:#17804a; --ok-soft:#e3f4ea; --bad:#bf3434; --bad-soft:#fbe7e7;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0f1424; --card:#161d33; --ink:#e6eaf5; --muted:#9ba5c2; --line:#28324f;
+  --accent:#8ea4ff; --accent-soft:#1f2a4d; --hl:#6b5a00; --hl-ink:#fff6c4;
+  --ok:#55c98b; --ok-soft:#12301f; --bad:#ff8080; --bad-soft:#3a1717; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0f1424; --card:#161d33; --ink:#e6eaf5; --muted:#9ba5c2; --line:#28324f;
+  --accent:#8ea4ff; --accent-soft:#1f2a4d; --hl:#6b5a00; --hl-ink:#fff6c4;
+  --ok:#55c98b; --ok-soft:#12301f; --bad:#ff8080; --bad-soft:#3a1717; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{font-size:calc(var(--fs,1) * 100%)}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+.wrap{max-width:1360px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 .1em}
+em.en{font-style:normal;font-weight:600}
+code,.mono{font-family:var(--mono);font-size:.82em}
+
+/* header */
+.top{padding-block:28px 18px}
+.top .eyebrow{font-family:var(--mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.top h1{font-size:clamp(1.875rem,5vw,2.875rem);font-weight:800;margin-top:6px}
+.top p.lead{color:var(--muted);margin-top:8px;max-width:62ch}
+
+/* tabs */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+nav.tabs .tablist{display:flex;gap:6px;overflow-x:auto;flex:1 1 30rem;min-width:0;scrollbar-width:thin;padding-block:2px}
+.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;flex:none;margin-left:auto}
+.prefs .grp{display:flex;align-items:center;gap:6px}
+.prefs .lbl{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.prefs .seg button{min-height:36px;min-width:44px}
+.prefs .seg button:disabled{opacity:.4;cursor:default}
+.prefs .seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.prefs .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:space-between} }
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+nav.tabs a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
+nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+nav.tabs a[aria-current="page"] small{color:var(--paper);opacity:.8}
+nav.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{padding-block:26px 60px}
+.view{display:grid;gap:34px}
+.unit-head{display:grid;gap:6px;border-left:6px solid var(--hl);padding-left:14px}
+.unit-head .eyebrow{font-family:var(--mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.unit-head h2{font-size:clamp(1.75rem,4.4vw,2.375rem);font-weight:800}
+.unit-head p{color:var(--muted)}
+
+section.block{display:grid;gap:14px}
+section.block > h3{font-size:1.375rem;font-weight:700;display:flex;align-items:baseline;gap:10px}
+section.block > h3 .tag{font-family:var(--mono);font-size:0.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.rules{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 28px;display:grid;gap:12px;align-content:start;min-width:0}
+.rule h4{font-size:1.125rem;font-weight:700}
+.rule p,.rule li{font-size:1rem}
+.rule ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ex{font-size:0.9688rem;background:var(--accent-soft);border-radius:6px;padding:8px 12px;display:grid;gap:2px}
+.ex span{display:block}
+.warn{font-size:0.9375rem;border-left:3px solid var(--bad);padding:4px 0 4px 10px;display:grid;gap:2px}
+.warn b{color:var(--bad)}
+.tip{font-size:0.9375rem;border-left:3px solid var(--ok);padding:4px 0 4px 10px}
+.tip b{color:var(--ok)}
+.cols3{display:grid;gap:0}
+.cols3 > div{display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:4px 20px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.cols3 > div:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:560px){ .cols3 > div{grid-template-columns:minmax(0,1fr)} }
+.cols3 h5{margin:0;font-family:var(--mono);font-size:0.6875rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.cols3 p{font-size:0.9375rem;line-height:1.6}
+
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:0.9688rem}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:0.6875rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600;white-space:nowrap}
+.verbs td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.verbs td:last-child{color:var(--accent);font-weight:600}
+
+details.vocab{background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.vocab summary{cursor:pointer;padding:13px 18px;font-weight:700;font-family:var(--display);font-size:1.0625rem;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.vocab summary::-webkit-details-marker{display:none}
+details.vocab summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+details.vocab[open] summary::after{content:"–"}
+details.vocab summary span{font-family:var(--mono);font-size:0.75rem;font-weight:500;color:var(--muted);margin-left:auto}
+.wl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:0 40px;padding:0 28px 18px}
+.wl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:0.9688rem;min-width:0}
+.wl b{font-weight:600}
+.wl i{font-style:normal;color:var(--muted);text-align:right}
+.vgroup{display:grid;gap:10px}
+
+.phr{display:grid;gap:8px}
+.phr div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.phr b{font-weight:700}
+.phr span{color:var(--muted)}
+.phr small{grid-column:1/-1;color:var(--muted);font-size:0.875rem}
+@media (max-width:560px){.phr div{grid-template-columns:1fr}}
+
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;display:grid;gap:14px}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-family:var(--mono);font-size:0.75rem;color:var(--muted)}
+.qmeta .chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 10px}
+.qmeta .score{margin-left:auto}
+.bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qtext{font-size:1.1875rem;font-weight:600;line-height:1.45}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 2px}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;font-size:1.0625rem;text-align:left;padding:11px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opts button kbd{font-family:var(--mono);font-size:0.75rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--card)}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button:disabled{cursor:default}
+.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:8px;padding:12px 14px;font-size:1rem;display:grid;gap:4px}
+.fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
+.fb strong{font-family:var(--display)}
+.fb.ok strong{color:var(--ok)} .fb.bad strong{color:var(--bad)}
+.qactions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:1rem;padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+label.btn{display:inline-flex;align-items:center}
+label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.result h4{font-size:1.5rem}
+.result .big{font-family:var(--display);font-size:2.75rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.review{display:grid;gap:10px;margin-top:6px}
+.review div{border-left:3px solid var(--bad);padding:4px 0 4px 12px;font-size:0.9688rem;display:grid;gap:2px}
+.review b{color:var(--ok)}
+.setup{display:grid;gap:12px}
+.setup fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+.setup legend{font-family:var(--mono);font-size:0.75rem;color:var(--muted);padding:0 6px}
+.setup label{display:flex;gap:6px;align-items:center;font-size:1rem;cursor:pointer}
+.best{font-family:var(--mono);font-size:0.75rem;color:var(--muted)}
+
+/* mistakes */
+.mist{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.mist > div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 28px;display:grid;gap:6px;align-content:start;min-width:0}
+.mist .src{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.mist .w{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.mist .r{color:var(--ok);font-weight:700}
+.mist p.why{font-size:0.9375rem;color:var(--muted)}
+.intro{max-width:100ch;color:var(--muted)}
+/* audio */
+.agroup{display:grid;gap:12px}
+.agroup > h4{font-family:var(--mono);font-size:0.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.agroup > p.note{font-size:0.9375rem;color:var(--muted);max-width:70ch}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 28px;display:grid;gap:12px;min-width:0}
+.acard header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.acard header h5{margin:0;font-family:var(--display);font-size:1.125rem;font-weight:700}
+.acard header span{font-family:var(--mono);font-size:0.75rem;color:var(--muted)}
+.acard audio{width:100%;height:40px}
+.acard details summary{cursor:pointer;font-weight:600;color:var(--accent);font-size:0.9375rem}
+.tr{display:grid;gap:2px;margin-top:8px;max-height:340px;overflow-y:auto;padding-right:4px}
+.tr p{font-size:0.9688rem;padding:3px 8px;border-radius:5px;cursor:pointer}
+.tr p:hover{background:var(--accent-soft)}
+.tr p.on{background:var(--hl);color:var(--hl-ink)}
+.tr p small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:8px}
+.lq{display:grid;gap:12px}
+.lq .tally{font-family:var(--mono);font-size:0.75rem;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lq .tally button{font:inherit;font-size:0.75rem;background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--accent);cursor:pointer}
+.lq .sec{font-weight:700;font-size:0.9375rem;margin-top:4px}
+.lq .it{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
+.lq .it p{font-size:1rem;font-weight:600}
+.lq .ch{display:flex;flex-wrap:wrap;gap:6px}
+.lq .ch button{font:inherit;font-size:0.9375rem;padding:6px 12px;border-radius:7px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.lq .ch button:hover:not(:disabled){border-color:var(--accent)}
+.lq .ch button.ok{border-color:var(--ok);background:var(--ok-soft)}
+.lq .ch button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.lq .why{font-size:0.9062rem;color:var(--muted)}
+.lq .why b{color:var(--ok)}
+.cl{display:grid;gap:6px}
+.cl .ln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:5px 6px;border-radius:6px}
+.cl .ln.on{background:var(--accent-soft)}
+.cl .ln button.play{font:inherit;font-size:0.75rem;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;line-height:1}
+.cl .ln div{font-size:1rem;line-height:1.9}
+.cl .ln b{font-family:var(--mono);font-size:0.75rem;font-weight:500;color:var(--muted);margin-right:6px;text-transform:uppercase}
+.cl input{font:inherit;font-size:0.9375rem;width:9ch;padding:1px 6px;border:none;border-bottom:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:3px 3px 0 0}
+.cl input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.cl input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.cl .gap-ans{font-size:0.75rem;color:var(--bad);font-family:var(--mono);margin-left:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:0.875rem;padding:6px 12px;border:none;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.rep > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:6px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.rep > div:last-child{border-bottom:none}
+.rep b{font-size:0.9688rem}
+.rep span{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-left:6px}
+.rep audio{width:100%;height:34px}
+.rep details{grid-column:1/-1}
+.rep details summary{cursor:pointer;font-size:0.8125rem;color:var(--accent)}
+@media (max-width:620px){.rep > div{grid-template-columns:1fr}}
+.loading{color:var(--muted);font-size:0.9375rem}
+@media (max-width:560px){
+  .rule,.quiz,.acard{padding:16px}
+  .mist > div{padding:14px 16px}
+  .wl{padding:0 16px 14px}
+  details.vocab summary{padding:13px 16px}
+  .unit-head{padding-left:12px}
+  .opts button{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+/* Apply saved reading preferences before the page paints */
+(function(){ var d = document.documentElement;
+  try { var th = localStorage.getItem("c2-theme"); if (th === "light" || th === "dark") d.setAttribute("data-theme", th);
+        var fs = parseFloat(localStorage.getItem("c2-fs")); if (fs >= 0.8 && fs <= 2) d.style.setProperty("--fs", fs); } catch (e) {}
+})();
+</script>
+
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Inglês 5 · Connectivity Level 2 · Unidades 1–5</p>
+  <h1>Revisão Connectivity 2</h1>
+  <p class="lead">Cada unidade tem a gramática explicada em português, o vocabulário e as expressões do livro, os áudios do livro com transcrição e gabarito, e um exercício que corrige na hora e explica o porquê. Comece pela unidade que você acha mais difícil.</p>
+</div></header>
+
+<nav class="tabs" aria-label="Unidades"><div class="wrap">
+ <div class="tablist">
+  <a href="#u1"><small>U1</small>Making New Friends</a>
+  <a href="#u2"><small>U2</small>Life Experiences</a>
+  <a href="#u3"><small>U3</small>Movies</a>
+  <a href="#u4"><small>U4</small>Away from Home</a>
+  <a href="#u5"><small>U5</small>Looking Good</a>
+  <a href="#erros"><small>★</small>Seus erros</a>
+  <a href="#quiz"><small>∑</small>Simulado</a>
+ </div>
+ <div class="prefs" role="group" aria-label="Preferências de leitura">
+  <div class="grp"><span class="lbl">Tema</span>
+   <div class="seg"><button type="button" id="th-light" data-th="light" aria-pressed="false">Claro</button><button type="button" id="th-dark" data-th="dark" aria-pressed="false">Escuro</button></div>
+  </div>
+  <div class="grp"><span class="lbl">Letra</span>
+   <div class="seg"><button type="button" id="fs-down" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" aria-label="Aumentar a letra">A+</button></div>
+   <span class="fsv" id="fs-val" aria-live="polite">100%</span>
+  </div>
+ </div>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ UNIT 1 ============ -->
+<section class="view" id="v-u1">
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 1 · livro p. 1–12</p>
+    <h2>Making New Friends</h2>
+    <p>Conhecer alguém · animar um amigo · diferenças entre irmãos · tipos de amizade</p>
+  </div>
+
+  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Gerúndio ou infinitivo depois de um verbo?</h4>
+      <p><b>Gerúndio</b> = verbo + <mark>-ing</mark> funcionando como substantivo. <b>Infinitivo</b> = <mark>to</mark> + verbo. Qual usar depende do verbo que vem antes, e isso precisa ser decorado.</p>
+      <div class="cols3">
+        <div><h5>Só -ing</h5><p>avoid, discuss, dislike, don't mind, enjoy, feel like, keep, practice, quit, suggest</p></div>
+        <div><h5>Só to + verbo</h5><p>agree, choose, decide, expect, hope, learn, need, seem, want, wish, would like</p></div>
+        <div><h5>Os dois</h5><p>begin, can't stand, continue, hate, like, love, prefer, start, try</p></div>
+      </div>
+      <div class="ex"><span>She enjoys <mark>making</mark> new friends.</span><span>He wants <mark>to make</mark> a lot of new friends.</span><span>I love <mark>to talk</mark> / I love <mark>talking</mark>. (os dois certos)</span></div>
+      <p class="tip"><b>Dica:</b> os verbos de infinitivo quase sempre apontam para algo que ainda vai acontecer (want, hope, decide, need, would like). Os de -ing falam de uma atividade em si (enjoy, avoid, keep, practice, quit).</p>
+    </article>
+
+    <article class="rule">
+      <h4>Depois de preposição, sempre -ing</h4>
+      <p>Se a palavra antes do verbo é uma preposição (<i>about, of, with, for, in, to</i>), o verbo vai para o <mark>-ing</mark>. Nunca infinitivo.</p>
+      <div class="cols3">
+        <div><h5>Adjetivo + preposição</h5><p>angry about, crazy about, excited about, happy about, unhappy about, sad about, upset about, afraid of, sick and tired of, bored with</p></div>
+        <div><h5>Verbo + preposição</h5><p>complain about, talk about, think about, worry about, apologize for, believe in, object to</p></div>
+      </div>
+      <div class="ex"><span>I'm crazy about <mark>cooking</mark>.</span><span>They apologized for <mark>being</mark> late.</span><span>What about <mark>going</mark> to a movie instead of <mark>staying</mark> home?</span></div>
+      <p class="warn"><b>Pegadinha: object to</b> Aqui o <i>to</i> é preposição, não parte do infinitivo. ✓ She doesn't object to <mark>staying</mark> late. ✗ object to stay</p>
+    </article>
+
+    <article class="rule">
+      <h4>Forma negativa</h4>
+      <p>O <b>not</b> vem antes do gerúndio ou antes do <i>to</i>.</p>
+      <div class="ex"><span>He's unhappy about <mark>not spending</mark> time with his kids.</span><span>She decided <mark>not to go</mark> to the party.</span></div>
+      <p class="warn"><b>Errado:</b> decided to not going · decided don't go</p>
+    </article>
+
+    <article class="rule">
+      <h4>Ortografia do -ing</h4>
+      <ul>
+        <li>Termina em <b>-e</b> mudo: tira o e. make → <mark>making</mark>, exercise → <mark>exercising</mark></li>
+        <li>Consoante + vogal + consoante, sílaba tônica: dobra. run → <mark>running</mark>, get → <mark>getting</mark>, shop → <mark>shopping</mark></li>
+        <li>Termina em <b>-ie</b>: vira y. lie → <mark>lying</mark></li>
+        <li><b>-ee</b> fica igual: see → seeing</li>
+      </ul>
+      <p class="tip"><b>Atividades com go + -ing:</b> go shopping, go swimming, go fishing, go sightseeing.</p>
+    </article>
+  </div></section>
+
+  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Tipos de amigos <span>p. 10</span></summary><div class="wl">
+      <div><b>an acquaintance</b><i>um conhecido</i></div>
+      <div><b>a close friend</b><i>amigo próximo</i></div>
+      <div><b>a best friend</b><i>melhor amigo</i></div>
+      <div><b>a fair-weather friend</b><i>amigo só das horas boas</i></div>
+      <div><b>a soul mate</b><i>alma gêmea</i></div>
+      <div><b>a social-media friend</b><i>amigo de rede social</i></div>
+      <div><b>a family friend</b><i>amigo da família</i></div>
+      <div><b>a secret</b><i>um segredo</i></div>
+      <div><b>in confidence</b><i>em confiança, em segredo</i></div>
+      <div><b>trust</b><i>confiar</i></div>
+      <div><b>betray</b><i>trair</i></div>
+      <div><b>find out</b><i>descobrir (algo que não sabia)</i></div>
+    </div></details>
+    <details class="vocab"><summary>Ordem de nascimento e personalidade <span>p. 2, 8–9</span></summary><div class="wl">
+      <div><b>an extrovert / an introvert</b><i>extrovertido / introvertido</i></div>
+      <div><b>siblings</b><i>irmãos (em geral)</i></div>
+      <div><b>birth order</b><i>ordem de nascimento</i></div>
+      <div><b>the first child / an only child</b><i>primogênito / filho único</i></div>
+      <div><b>the middle child</b><i>filho do meio</i></div>
+      <div><b>the baby</b><i>o caçula</i></div>
+      <div><b>self-critical</b><i>autocrítico</i></div>
+      <div><b>a rebel</b><i>rebelde</i></div>
+      <div><b>a clown</b><i>palhaço, engraçado</i></div>
+      <div><b>jealous of</b><i>com ciúme / inveja de</i></div>
+      <div><b>play by the rules</b><i>seguir as regras</i></div>
+      <div><b>seek excitement / peace</b><i>buscar emoção / paz</i></div>
+      <div><b>keep ideas to themselves</b><i>guardar as ideias para si</i></div>
+    </div></details>
+    <details class="vocab"><summary>Hobbies <span>p. 5</span></summary><div class="wl">
+      <div><b>repairing motorcycles</b><i>consertar motos</i></div>
+      <div><b>gardening</b><i>jardinagem</i></div>
+      <div><b>playing video games</b><i>jogar videogame</i></div>
+      <div><b>baking</b><i>fazer bolos, pães</i></div>
+      <div><b>collecting coins</b><i>colecionar moedas</i></div>
+    </div></details>
+  </div></section>
+
+  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <div class="phr">
+    <div><b>It's pretty short notice.</b><span>É meio em cima da hora.</span></div>
+    <div><b>Are you up for that?</b><span>Vocês estão a fim? Topam?</span></div>
+    <div><b>I'm feeling a little blue.</b><span>Estou meio pra baixo, meio triste.</span></div>
+    <div><b>Are you not getting along?</b><span>Vocês não estão se dando bem?</span><small><i>get along</i> = se dar bem. Na sua anotação está "não estão bem", mas o sentido é de relacionamento entre pessoas.</small></div>
+    <div><b>I thank my lucky stars for him.</b><span>Agradeço aos céus por ele.</span></div>
+    <div><b>I don't know what I'd do without him.</b><span>Não sei o que faria sem ele.</span></div>
+    <div><b>So what's up?</b><span>Então, o que está acontecendo?</span></div>
+    <div><b>Two heads are better than one.</b><span>Duas cabeças pensam melhor que uma.</span></div>
+    <div><b>put our heads together / figure it out</b><span>pensar juntos / resolver, descobrir</span></div>
+    <div><b>Well, for example…</b><span>Esclarecer um pedido de informação.</span></div>
+    <div><b>Let me think…</b><span>Ganhar tempo para responder.</span></div>
+    <div><b>What a coincidence!</b><span>Quando descobre um interesse em comum.</span></div>
+    <div><b>You look down.</b><span>Você parece pra baixo.</span></div>
+    <div><b>Are you sure?</b><span>Reforça que você quer ajudar.</span></div>
+    <div><b>I appreciate your concern.</b><span>Agradeço a preocupação.</span></div>
+    <div><b>That might cheer you up.</b><span>Isso pode te animar.</span></div>
+  </div></section>
+
+  <section class="block"><h3>Áudios <span class="tag">listening · unidade 1</span></h3>
+    <div class="audio-unit" data-u="1"><p class="loading">Carregando os áudios da unidade…</p></div>
+  </section>
+
+  <section class="block"><h3>Pratique <span class="tag">unidade 1</span></h3>
+    <div class="quiz" data-units="1" data-id="u1"></div>
+  </section>
+</section>
+
+<!-- ============ UNIT 2 ============ -->
+<section class="view" id="v-u2" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 2 · livro p. 13–24</p>
+    <h2>Sharing Life Experiences</h2>
+    <p>Reencontrar um velho amigo · sugerir passeios · costumes de cumprimento · uma experiência marcante</p>
+  </div>
+
+  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Simple past × present perfect</h4>
+      <p><b>Simple past</b>: o momento está definido (yesterday, last Sunday, in 2015, two days ago).<br><b>Present perfect</b>: aconteceu em algum momento, e quando não importa.</p>
+      <div class="ex"><span>Hana and I <mark>met</mark> at Carla's Café <u>last Sunday</u>.</span><span>Hana and I <mark>have met</mark> at Carla's Café many times.</span></div>
+      <p><b>Forma:</b> have / has + particípio passado.</p>
+      <div class="ex"><span>They<mark>'ve called</mark> a few times. · He <mark>hasn't left</mark> the office.</span><span><mark>Has</mark> she <mark>gone</mark> to the airport? Yes, she <mark>has</mark>. / No, she <mark>hasn't</mark>.</span></div>
+      <p class="warn"><b>Cuidado:</b> resposta curta nunca contrai. ✓ Yes, he has. ✗ Yes, he's.</p>
+      <p class="warn"><b>Cuidado:</b> nunca present perfect com tempo definido. ✗ I've seen him yesterday. ✓ I <mark>saw</mark> him yesterday.</p>
+    </article>
+
+    <article class="rule">
+      <h4>ever, never, before, yet, already</h4>
+      <div class="scroll"><table>
+        <tr><th>palavra</th><th>uso</th><th>exemplo</th></tr>
+        <tr><td>ever</td><td>pergunta: "alguma vez?"</td><td>Have you <mark>ever</mark> been on a cruise?</td></tr>
+        <tr><td>never</td><td>"nunca" (já é negativo)</td><td>I've <mark>never</mark> tried Thai food.</td></tr>
+        <tr><td>before</td><td>"antes", sempre no fim</td><td>Have you been here <mark>before</mark>?</td></tr>
+        <tr><td>yet</td><td>pergunta ("já?") e negativa ("ainda não"), no fim</td><td>We haven't bought tickets <mark>yet</mark>.</td></tr>
+        <tr><td>already</td><td>afirmativa: "já"</td><td>We've <mark>already</mark> been to the top.</td></tr>
+      </table></div>
+      <p class="tip"><b>Posição:</b> ever, never e already ficam antes do particípio. Before e yet vão para o fim.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Adjetivos -ing × -ed</h4>
+      <p><mark>-ing</mark> = a coisa que <b>causa</b> o sentimento. <mark>-ed</mark> = a pessoa que <b>sente</b>.</p>
+      <div class="ex"><span>The hike was <mark>tiring</mark>. Zack is <mark>tired</mark> now.</span><span>The news was <mark>surprising</mark>. They were <mark>surprised</mark>.</span></div>
+      <p>tiring/tired · depressing/depressed · disappointing/disappointed · confusing/confused · embarrassing/embarrassed · surprising/surprised · terrifying/terrified · amazing/amazed · relaxing/relaxed · boring/bored · exciting/excited · interesting/interested</p>
+      <p class="warn"><b>Atenção:</b> "I'm boring" = eu sou chato. "I'm bored" = estou entediado.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Particípios que mais caem</h4>
+      <div class="scroll"><table class="verbs">
+        <tr><th>verbo</th><th>passado</th><th>particípio</th></tr>
+        <tr><td>be</td><td>was / were</td><td>been</td></tr>
+        <tr><td>do</td><td>did</td><td>done</td></tr>
+        <tr><td>eat</td><td>ate</td><td>eaten</td></tr>
+        <tr><td>go</td><td>went</td><td>gone</td></tr>
+        <tr><td>ride</td><td>rode</td><td>ridden</td></tr>
+        <tr><td>see</td><td>saw</td><td>seen</td></tr>
+        <tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
+        <tr><td>take</td><td>took</td><td>taken</td></tr>
+        <tr><td>write</td><td>wrote</td><td>written</td></tr>
+        <tr><td>fall</td><td>fell</td><td>fallen</td></tr>
+        <tr><td>fly</td><td>flew</td><td>flown</td></tr>
+        <tr><td>get</td><td>got</td><td>gotten</td></tr>
+        <tr><td>know</td><td>knew</td><td>known</td></tr>
+        <tr><td>meet</td><td>met</td><td>met</td></tr>
+      </table></div>
+      <p class="tip"><b>Lista completa:</b> livro p. 123. Verbos regulares têm o particípio igual ao passado (walked, tried).</p>
+    </article>
+  </div></section>
+
+  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Atividades turísticas <span>p. 14</span></summary><div class="wl">
+      <div><b>take a tour of</b><i>fazer um tour por</i></div>
+      <div><b>climb Mount Fuji</b><i>escalar o Monte Fuji</i></div>
+      <div><b>go sightseeing</b><i>passear, conhecer pontos turísticos</i></div>
+      <div><b>walk along the Great Wall</b><i>caminhar pela Muralha</i></div>
+      <div><b>try Greek food</b><i>experimentar comida grega</i></div>
+      <div><b>go to the top of a skyscraper</b><i>subir ao topo de um arranha-céu</i></div>
+      <div><b>ride a cable car</b><i>andar de bondinho</i></div>
+      <div><b>take pictures of</b><i>tirar fotos de</i></div>
+      <div><b>awesome / terrific</b><i>incrível / excelente</i></div>
+      <div><b>scary</b><i>assustador</i></div>
+      <div><b>scenic</b><i>de paisagem bonita</i></div>
+      <div><b>relaxing</b><i>relaxante</i></div>
+    </div></details>
+    <details class="vocab"><summary>Cumprimentos <span>p. 13, 20</span></summary><div class="wl">
+      <div><b>bow</b><i>curvar-se, fazer reverência</i></div>
+      <div><b>shake hands</b><i>apertar as mãos</i></div>
+      <div><b>a firm handshake / a tight grip</b><i>aperto firme / forte</i></div>
+      <div><b>hug</b><i>abraçar</i></div>
+      <div><b>kiss on the cheek</b><i>beijar no rosto</i></div>
+      <div><b>an air kiss</b><i>beijo no ar</i></div>
+      <div><b>a fist bump</b><i>soquinho</i></div>
+      <div><b>a slap on the back</b><i>tapinha nas costas</i></div>
+      <div><b>wave</b><i>acenar</i></div>
+    </div></details>
+  </div>
+  <p class="intro">Leitura da p. 20, que pode cair: EUA, aperto de mão curto e firme olhando nos olhos. Turquia, aperto menos forte e mais longo. Paris, 2 beijos; Langeac, 3; Córsega, 5. Itália, <i>air kiss</i>. Japão, reverência, mais profunda para pessoas mais velhas ou chefes. Filipinas, a mão do mais velho é levada à testa. Tailândia e Índia, palmas juntas e uma leve reverência. EUA e Canadá, novos costumes informais como o <i>fist bump</i>.</p>
+  </section>
+
+  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <div class="phr">
+    <div><b>You look familiar.</b><span>Seu rosto não me é estranho.</span></div>
+    <div><b>Have we met somewhere before?</b><span>A gente já se conheceu?</span></div>
+    <div><b>As a matter of fact, …</b><span>Na verdade, …</span></div>
+    <div><b>Now I recognize you!</b><span>Agora te reconheci!</span></div>
+    <div><b>By the way, …</b><span>A propósito, …</span></div>
+    <div><b>If you don't mind my asking, …</b><span>Se não se importa que eu pergunte, …</span></div>
+    <div><b>I'd love to show you around!</b><span>Adoraria te mostrar a cidade!</span></div>
+    <div><b>Look me up.</b><span>Me procura / entra em contato.</span></div>
+    <div><b>Don't mention it.</b><span>Imagina, não há de quê.</span></div>
+    <div><b>It's been a long time! / It's been too long!</b><span>Quanto tempo!</span></div>
+    <div><b>Nice to see you again!</b><span>Que bom te ver de novo!</span></div>
+    <div><b>What have you been up to?</b><span>O que você tem feito?</span><small>Não confundir: <i>up to</i> (o que anda fazendo) × <i>up for</i> (a fim de), da Unidade 1.</small></div>
+    <div><b>Listen, I've got to go.</b><span>Olha, preciso ir.</span></div>
+    <div><b>I'd love to catch up some time.</b><span>Adoraria colocar o papo em dia.</span></div>
+    <div><b>Absolutely.</b><span>Com certeza.</span></div>
+    <div><b>I hope you don't mind my asking, but…</b><span>Espero que não se importe, mas…</span></div>
+  </div></section>
+
+  <section class="block"><h3>Áudios <span class="tag">listening · unidade 2</span></h3>
+    <div class="audio-unit" data-u="2"><p class="loading">Carregando os áudios da unidade…</p></div>
+  </section>
+
+  <section class="block"><h3>Pratique <span class="tag">unidade 2</span></h3>
+    <div class="quiz" data-units="2" data-id="u2"></div>
+  </section>
+</section>
+
+<!-- ============ UNIT 3 ============ -->
+<section class="view" id="v-u3" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 3 · livro p. 25–36</p>
+    <h2>Talking about Movies</h2>
+    <p>Pedir desculpas pelo atraso · escolher um filme · dar opinião · o que faz um filme ser bom</p>
+  </div>
+
+  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Present perfect com for e since</h4>
+      <p>Para algo que <b>começou no passado e continua agora</b>.</p>
+      <div class="cols3">
+        <div><h5>for + duração</h5><p>for three years, for two weeks, for a long time, for a few months, for an hour</p></div>
+        <div><h5>since + ponto de início</h5><p>since 2015, since 7:00, since last month, since I was eight, since they were teenagers</p></div>
+      </div>
+      <div class="ex"><span>I've worked at the bank <mark>for</mark> three years.</span><span>She's worked there <mark>since</mark> 2015.</span><span><mark>How long</mark> have you known Marcy?</span></div>
+      <p class="warn"><b>Cuidado:</b> ✗ They've been here since an hour. ✓ for an hour. Since nunca vem com duração.</p>
+      <p class="tip"><b>Teste rápido:</b> se cabe "desde" → since. Se cabe "há / durante" → for.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Outros usos do present perfect</h4>
+      <div class="scroll"><table>
+        <tr><th>com</th><th>exemplo</th></tr>
+        <tr><td>ordinais</td><td>This is <mark>the second time</mark> we've seen it.</td></tr>
+        <tr><td>superlativos</td><td>It's <mark>the most amazing</mark> film I've <mark>ever</mark> seen.</td></tr>
+        <tr><td>always</td><td>I've <mark>always</mark> wanted to see that movie.</td></tr>
+        <tr><td>recently / just</td><td>We've <mark>just</mark> seen it. Seen any good movies <mark>recently</mark>?</td></tr>
+        <tr><td>still / so far</td><td>I <mark>still</mark> haven't seen it. I've seen it three times <mark>so far</mark>.</td></tr>
+      </table></div>
+      <p class="tip"><b>Diferença:</b> <i>still</i> vem antes do haven't. <i>Yet</i> vai no fim: I haven't seen it yet.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Would rather (preferir)</h4>
+      <p><b>would rather + verbo sem to</b>. A contração é <b>'d rather</b>.</p>
+      <div class="ex"><span>I<mark>'d rather see</mark> a new movie.</span><span>I<mark>'d rather not get</mark> stuck in traffic again.</span><span>My wife would rather watch TV <mark>than</mark> go out.</span><span><mark>Would</mark> you <mark>rather</mark> see an action film or a romance?</span></div>
+      <p><b>Respostas curtas:</b> Yes, I would. / No, I'd rather not.</p>
+      <p class="warn"><b>Errado:</b> ✗ Yes, I'd rather. ✗ No, I wouldn't rather. ✗ I'd rather to see.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Prefer × would rather</h4>
+      <div class="ex"><span>I <mark>prefer</mark> watching / to watch comedies. (prefer aceita os dois)</span><span>I <mark>prefer</mark> comedies <mark>to</mark> dramas. (prefer A to B)</span><span>I<mark>'d prefer to</mark> stay home tonight.</span><span>I<mark>'d rather</mark> stay home tonight. (sem to)</span></div>
+    </article>
+  </div></section>
+
+  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Desculpas por atraso <span>p. 28</span></summary><div class="wl">
+      <div><b>I overslept.</b><i>Perdi a hora.</i></div>
+      <div><b>I missed the bus / train / plane.</b><i>Perdi o ônibus / trem / avião.</i></div>
+      <div><b>I couldn't get a taxi.</b><i>Não consegui um táxi.</i></div>
+      <div><b>I couldn't find parking.</b><i>Não achei vaga.</i></div>
+      <div><b>I got stuck in traffic.</b><i>Fiquei preso no trânsito.</i></div>
+    </div></details>
+    <details class="vocab"><summary>Gêneros de filme <span>p. 26</span></summary><div class="wl">
+      <div><b>an action movie</b><i>ação</i></div>
+      <div><b>a horror movie</b><i>terror</i></div>
+      <div><b>a science-fiction movie</b><i>ficção científica</i></div>
+      <div><b>an animated movie</b><i>animação</i></div>
+      <div><b>a comedy</b><i>comédia</i></div>
+      <div><b>a drama</b><i>drama</i></div>
+      <div><b>a musical</b><i>musical</i></div>
+      <div><b>a documentary</b><i>documentário</i></div>
+    </div></details>
+    <details class="vocab"><summary>Adjetivos para filmes <span>p. 32</span></summary><div class="wl">
+      <div><b>hilarious</b><i>hilário (muito engraçado)</i></div>
+      <div><b>unforgettable</b><i>inesquecível</i></div>
+      <div><b>thought-provoking</b><i>que faz pensar</i></div>
+      <div><b>romantic</b><i>romântico</i></div>
+      <div><b>silly</b><i>bobo, sem graça</i></div>
+      <div><b>violent</b><i>violento</i></div>
+      <div><b>weird</b><i>estranho</i></div>
+      <div><b>scary / terrifying</b><i>assustador / aterrorizante</i></div>
+    </div></details>
+    <details class="vocab"><summary>Fazer cinema <span>p. 34–35</span></summary><div class="wl">
+      <div><b>screenplay</b><i>roteiro</i></div>
+      <div><b>screenwriter</b><i>roteirista</i></div>
+      <div><b>characters</b><i>personagens</i></div>
+      <div><b>director</b><i>diretor</i></div>
+      <div><b>cinematographer</b><i>diretor de fotografia</i></div>
+      <div><b>special effects</b><i>efeitos especiais</i></div>
+      <div><b>audiences</b><i>o público</i></div>
+      <div><b>performance</b><i>atuação</i></div>
+      <div><b>close-up</b><i>close, plano fechado</i></div>
+    </div></details>
+  </div></section>
+
+  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <div class="phr">
+    <div><b>I'm beat.</b><span>Estou morto de cansado.</span></div>
+    <div><b>It's a classic.</b><span>É um clássico: antigo, mas todo mundo ainda gosta.</span></div>
+    <div><b>What the heck!</b><span>Ah, por que não? (não tinha certeza, mas topa)</span><small>Na sua anotação está "heak". O certo é <i>heck</i>.</small></div>
+    <div><b>I could use a good laugh.</b><span>Uma boa risada cairia bem.</span></div>
+    <div><b>Our treat. / My treat.</b><span>É por nossa / minha conta.</span></div>
+    <div><b>We insist. / I insist!</b><span>Fazemos questão. / Faço questão!</span></div>
+    <div><b>The tickets are on me.</b><span>Os ingressos são por minha conta.</span></div>
+    <div><b>That's really not necessary.</b><span>Não precisa, sério. (recusar uma oferta)</span></div>
+    <div><b>That works for me.</b><span>Por mim, tudo bem.</span></div>
+    <div><b>No offense, but…</b><span>Sem querer ofender, mas…</span></div>
+    <div><b>I can't stand…</b><span>Não suporto…</span></div>
+    <div><b>I wouldn't mind seeing…</b><span>Eu até veria…</span></div>
+    <div><b>That's way past my bedtime.</b><span>É muito tarde pra mim.</span></div>
+    <div><b>Have you been here long?</b><span>Faz tempo que você chegou?</span></div>
+  </div></section>
+
+  <section class="block"><h3>Áudios <span class="tag">listening · unidade 3</span></h3>
+    <div class="audio-unit" data-u="3"><p class="loading">Carregando os áudios da unidade…</p></div>
+  </section>
+
+  <section class="block"><h3>Pratique <span class="tag">unidade 3</span></h3>
+    <div class="quiz" data-units="3" data-id="u3"></div>
+  </section>
+</section>
+
+<!-- ============ UNIT 4 ============ -->
+<section class="view" id="v-u4" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 4 · livro p. 37–48</p>
+    <h2>Away from Home</h2>
+    <p>Recados por telefone · check-in e check-out · pedir serviços no hotel · escolher hospedagem</p>
+  </div>
+
+  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Futuro com will</h4>
+      <p><b>will / won't + verbo sem to</b>. Igual para todas as pessoas: sem -s na 3ª pessoa.</p>
+      <div class="ex"><span>She<mark>'ll call</mark> back tomorrow. · We <mark>won't be</mark> at the meeting.</span><span><mark>Will</mark> you <mark>meet</mark> us? Yes, we will. / No, we won't.</span><span>Who <mark>will call</mark> her parents? · Who will Bella call?</span></div>
+      <p class="warn"><b>Cuidado:</b> na resposta curta afirmativa, nada de contração. ✓ Yes, I will. ✗ Yes, I'll.</p>
+      <p class="warn"><b>Errado:</b> ✗ She will calls. ✗ He will to call.</p>
+    </article>
+
+    <article class="rule">
+      <h4>Outras formas de futuro</h4>
+      <div class="scroll"><table>
+        <tr><th>forma</th><th>quando</th><th>exemplo</th></tr>
+        <tr><td>will</td><td>decisão na hora, promessa, oferta, previsão</td><td>I<mark>'ll get</mark> it!</td></tr>
+        <tr><td>be going to</td><td>plano já decidido, previsão com evidência</td><td>I<mark>'m going to call</mark> again at 2:00.</td></tr>
+        <tr><td>present continuous</td><td>compromisso marcado</td><td>They<mark>'re meeting</mark> at noon.</td></tr>
+        <tr><td>simple present</td><td>horários fixos</td><td>Our flight <mark>leaves</mark> in an hour.</td></tr>
+        <tr><td>can / should / have to</td><td>com sentido de futuro</td><td>You <mark>can</mark> check in tomorrow. Will I <mark>have to</mark> come in early?</td></tr>
+      </table></div>
+    </article>
+
+    <article class="rule">
+      <h4>Real conditional (if)</h4>
+      <p>Oração com <b>if</b> (condição) + oração de resultado.</p>
+      <div class="scroll"><table>
+        <tr><th>tipo</th><th>forma</th><th>exemplo</th></tr>
+        <tr><td>fato, sempre acontece</td><td>if + presente, presente</td><td>If you <mark>reserve</mark> a suite, you <mark>get</mark> a living room.</td></tr>
+        <tr><td>resultado futuro</td><td>if + presente, will + verbo</td><td>If he <mark>calls</mark> before noon, she<mark>'ll</mark> still <mark>be</mark> home.</td></tr>
+      </table></div>
+      <p class="warn"><b>Regra de ouro:</b> nunca will na parte do if. ✗ If you will check your voicemail… ✓ If you <mark>check</mark> your voicemail, you'll hear the message.</p>
+      <p class="tip"><b>Vírgula:</b> quando o if vem primeiro, use vírgula. As partes podem trocar de lugar sem mudar o sentido: I'll have dinner in the hotel if the restaurant is still open.</p>
+    </article>
+  </div></section>
+
+  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Hospedagem, quartos e camas <span>p. 37, 42</span></summary><div class="wl">
+      <div><b>a youth hostel</b><i>albergue</i></div>
+      <div><b>a short-term vacation rental</b><i>aluguel por temporada</i></div>
+      <div><b>a bed and breakfast (B&amp;B)</b><i>pousada com café da manhã</i></div>
+      <div><b>a campground</b><i>área de camping</i></div>
+      <div><b>a single / double room</b><i>quarto de solteiro / casal ou duplo</i></div>
+      <div><b>a suite</b><i>suíte (com sala de estar)</i></div>
+      <div><b>a twin bed</b><i>cama de solteiro</i></div>
+      <div><b>a queen-size / king-size bed</b><i>cama queen / king</i></div>
+      <div><b>a rollaway bed</b><i>cama extra dobrável, com rodinhas</i></div>
+    </div></details>
+    <details class="vocab"><summary>Instalações e comodidades <span>p. 38</span></summary><div class="wl">
+      <div><b>a fitness center</b><i>academia</i></div>
+      <div><b>a pool / a sauna</b><i>piscina / sauna</i></div>
+      <div><b>a gift shop</b><i>loja de souvenirs</i></div>
+      <div><b>a business center</b><i>centro de negócios</i></div>
+      <div><b>a concierge</b><i>concierge (ajuda com reservas e informações)</i></div>
+      <div><b>extra towels</b><i>toalhas extras</i></div>
+      <div><b>hangers / skirt hangers</b><i>cabides / cabides de saia</i></div>
+      <div><b>a bathrobe</b><i>roupão</i></div>
+      <div><b>a hair dryer</b><i>secador de cabelo</i></div>
+      <div><b>a safe</b><i>cofre</i></div>
+      <div><b>a minibar</b><i>frigobar</i></div>
+      <div><b>an iron and ironing board</b><i>ferro e tábua de passar</i></div>
+    </div></details>
+    <details class="vocab"><summary>Recados por telefone <span>p. 40</span></summary><div class="wl">
+      <div><b>an answering machine</b><i>secretária eletrônica</i></div>
+      <div><b>a greeting</b><i>mensagem gravada de saudação</i></div>
+      <div><b>a voicemail</b><i>recado de voz deixado</i></div>
+      <div><b>an answering service</b><i>serviço que atende e repassa recados</i></div>
+      <div><b>an operator</b><i>telefonista</i></div>
+    </div></details>
+    <details class="vocab"><summary>Pedir serviços no hotel <span>p. 44</span></summary><div class="wl">
+      <div><b>I'd like to order room service.</b><i>pedir comida no quarto</i></div>
+      <div><b>Could someone please take away the dishes?</b><i>recolher a louça</i></div>
+      <div><b>I'd like a wake-up call, please.</b><i>serviço de despertar</i></div>
+      <div><b>Could someone please pick up the laundry?</b><i>buscar a roupa para lavar</i></div>
+      <div><b>Could someone please make up the room?</b><i>arrumar o quarto</i></div>
+      <div><b>Could we get some extra pillows?</b><i>travesseiros extras</i></div>
+      <div><b>… isn't working / is broken / is clogged</b><i>não funciona / quebrado / entupido</i></div>
+      <div><b>… is making a weird sound</b><i>fazendo um barulho estranho</i></div>
+    </div></details>
+  </div></section>
+
+  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <div class="phr">
+    <div><b>I'm with you.</b><span>Concordo com você.</span></div>
+    <div><b>It costs an arm and a leg.</b><span>Custa os olhos da cara.</span></div>
+    <div><b>make small talk</b><span>jogar conversa fora com desconhecidos</span></div>
+    <div><b>I like my privacy.</b><span>Gosto da minha privacidade.</span></div>
+    <div><b>upsides and downsides</b><span>prós e contras</span></div>
+    <div><b>Look at the fine print.</b><span>Leia as letras miúdas (leia com atenção).</span></div>
+    <div><b>a fee</b><span>uma taxa (que o hóspede paga)</span></div>
+    <div><b>Good point.</b><span>Bem lembrado.</span></div>
+    <div><b>It's got a lot of downsides.</b><span>Tem muitos pontos negativos.</span></div>
+    <div><b>Is that all?</b><span>Mais alguma coisa? (mostra que você está disposto a ajudar)</span></div>
+    <div><b>Here you go.</b><span>Aqui está. (ao entregar algo)</span></div>
+    <div><b>By the way, …</b><span>Introduz um assunto novo.</span></div>
+    <div><b>I'll ring that room for you.</b><span>Vou ligar para o quarto.</span></div>
+    <div><b>Would you like to leave a message?</b><span>Quer deixar recado?</span></div>
+    <div><b>Could you spell your last name?</b><span>Pode soletrar seu sobrenome?</span></div>
+  </div></section>
+
+  <section class="block"><h3>Áudios <span class="tag">listening · unidade 4</span></h3>
+    <div class="audio-unit" data-u="4"><p class="loading">Carregando os áudios da unidade…</p></div>
+  </section>
+
+  <section class="block"><h3>Pratique <span class="tag">unidade 4</span></h3>
+    <div class="quiz" data-units="4" data-id="u4"></div>
+  </section>
+</section>
+
+<!-- ============ UNIT 5 ============ -->
+<section class="view" id="v-u5" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 5 · livro p. 49–60</p>
+    <h2>Looking Good</h2>
+    <p>Pedir algo numa loja · marcar horário · procedimentos estéticos · beleza interior e exterior</p>
+  </div>
+
+  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Contável × incontável</h4>
+      <div class="cols3">
+        <div><h5>Count (tem plural)</h5><p>a comb, a brush, a toothbrush, a razor, a nail clipper, a nail file</p></div>
+        <div><h5>Non-count (sem plural)</h5><p>soap, deodorant, aftershave, toothpaste, shampoo, hairspray, hair gel, sunscreen, dental floss, lotion, lipstick, makeup, mascara, eye shadow, face powder, nail polish, shaving cream</p></div>
+      </div>
+      <p class="tip"><b>Dica:</b> substâncias (líquidos, cremes, pós) são incontáveis. Objetos/ferramentas são contáveis.</p>
+    </article>
+
+    <article class="rule">
+      <h4>some × any</h4>
+      <div class="scroll"><table>
+        <tr><th>frase</th><th>use</th><th>exemplo</th></tr>
+        <tr><td>afirmativa</td><td>some</td><td>She bought <mark>some</mark> razors.</td></tr>
+        <tr><td>negativa</td><td>any</td><td>I don't have <mark>any</mark> nail clippers.</td></tr>
+        <tr><td>pergunta</td><td>some ou any</td><td>Do you have <mark>some / any</mark> small combs?</td></tr>
+      </table></div>
+      <p>Funciona com plural contável e com incontável. Pode ficar sem o substantivo: <i>He needs some. We don't want any.</i></p>
+    </article>
+
+    <article class="rule">
+      <h4>a lot of / lots of · many · much</h4>
+      <ul>
+        <li><b>a lot of / lots of</b>: qualquer substantivo, em qualquer tipo de frase. I have <mark>a lot of</mark> combs. Do you have <mark>lots of</mark> hairspray?</li>
+        <li><b>many</b> + plural contável, em negativas: The store doesn't have <mark>many</mark> brands.</li>
+        <li><b>much</b> + incontável, em negativas: It doesn't have <mark>much</mark> toothpaste.</li>
+      </ul>
+      <div class="ex"><span>Do you have any dental floss? Yes, I have some. But I don't have much.</span></div>
+    </article>
+
+    <article class="rule">
+      <h4>too many, too much, enough, fewer, less</h4>
+      <ul>
+        <li><b>too many</b> + contável: there are <mark>too many</mark> people (demais).</li>
+        <li><b>too much</b> + incontável: I used <mark>too much</mark> shampoo.</li>
+        <li><b>enough</b> (o suficiente), com os dois: I don't have <mark>enough</mark> money / towels.</li>
+        <li><b>fewer</b> + contável, <b>less</b> + incontável: <mark>fewer</mark> razors, <mark>less</mark> soap.</li>
+      </ul>
+    </article>
+
+    <article class="rule">
+      <h4>someone, no one, anyone (e something…)</h4>
+      <div class="scroll"><table>
+        <tr><th>frase</th><th>pessoa</th><th>coisa</th></tr>
+        <tr><td>afirmativa</td><td>someone / no one</td><td>something / nothing / everything</td></tr>
+        <tr><td>negativa</td><td>anyone</td><td>anything</td></tr>
+        <tr><td>pergunta</td><td>anyone / someone</td><td>anything / something</td></tr>
+      </table></div>
+      <div class="ex"><span><mark>Someone</mark> is at the front desk. · <mark>No one</mark> is waiting.</span><span>There isn't <mark>anyone</mark> calling. · Can <mark>anyone</mark> give me a pedicure?</span></div>
+      <p class="warn"><b>Sem dupla negação:</b> ✓ I didn't speak to <mark>anyone</mark>. ✗ I didn't speak to no one.</p>
+    </article>
+  </div></section>
+
+  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Ferramentas e produtos <span>p. 50</span></summary><div class="wl">
+      <div><b>a comb / a brush</b><i>pente / escova de cabelo</i></div>
+      <div><b>a toothbrush</b><i>escova de dentes</i></div>
+      <div><b>a nail clipper / a nail file</b><i>cortador de unha / lixa</i></div>
+      <div><b>a razor</b><i>lâmina, aparelho de barbear</i></div>
+      <div><b>soap / deodorant</b><i>sabonete / desodorante</i></div>
+      <div><b>shaving cream / aftershave</b><i>creme de barbear / loção pós-barba</i></div>
+      <div><b>toothpaste / dental floss</b><i>pasta de dente / fio dental</i></div>
+      <div><b>shampoo / hairspray / hair gel</b><i>xampu / laquê / gel</i></div>
+      <div><b>hand and body lotion</b><i>hidratante</i></div>
+      <div><b>sunscreen</b><i>protetor solar</i></div>
+      <div><b>mascara / lipstick / eye shadow</b><i>rímel / batom / sombra</i></div>
+      <div><b>face powder / nail polish</b><i>pó facial / esmalte</i></div>
+    </div></details>
+    <details class="vocab"><summary>Serviços e procedimentos <span>p. 49, 54, 56</span></summary><div class="wl">
+      <div><b>a haircut</b><i>corte de cabelo</i></div>
+      <div><b>a manicure / a pedicure</b><i>manicure (mãos) / pedicure (pés)</i></div>
+      <div><b>a shave</b><i>barba feita</i></div>
+      <div><b>a facial</b><i>limpeza de pele</i></div>
+      <div><b>a massage</b><i>massagem</i></div>
+      <div><b>get a tattoo</b><i>fazer tatuagem</i></div>
+      <div><b>pierce my ears / nose / eyebrow</b><i>furar orelha / nariz / sobrancelha</i></div>
+      <div><b>shave my head</b><i>raspar a cabeça</i></div>
+      <div><b>have a hair transplant</b><i>fazer implante capilar</i></div>
+      <div><b>dye my hair</b><i>pintar o cabelo</i></div>
+      <div><b>have cosmetic surgery</b><i>fazer cirurgia plástica</i></div>
+      <div><b>colored contact lenses</b><i>lentes de contato coloridas</i></div>
+    </div></details>
+  </div>
+  <p class="intro">Pronúncia (p. 54): a vogal da sílaba sem acento vira /ə/: m<b>a</b>ssage, f<b>a</b>cial, man<b>i</b>cure, ped<b>i</b>cure, d<b>e</b>od<b>o</b>rant.</p>
+  </section>
+
+  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <div class="phr">
+    <div><b>salt and pepper hair</b><span>cabelo grisalho</span></div>
+    <div><b>distinguished / gorgeous</b><span>distinto, elegante / lindo</span></div>
+    <div><b>While we're at it, …</b><span>Já que estamos falando nisso, …</span></div>
+    <div><b>go bald</b><span>ficar careca</span></div>
+    <div><b>I don't care if…</b><span>Não me importo se…</span></div>
+    <div><b>take the plunge</b><span>criar coragem e fazer</span></div>
+    <div><b>Go for it!</b><span>Vai fundo! (apoiar a decisão de alguém)</span></div>
+    <div><b>Excuse me. I'm looking for…</b><span>Chamar o vendedor.</span></div>
+    <div><b>That should be in aisle 4.</b><span>Deve estar no corredor 4.</span></div>
+    <div><b>Let me get you some from the back.</b><span>Vou pegar no estoque.</span></div>
+    <div><b>I appreciate it.</b><span>Agradeço o esforço.</span></div>
+    <div><b>…, if possible.</b><span>…, se possível.</span></div>
+    <div><b>Let me check.</b><span>Deixa eu ver.</span></div>
+    <div><b>That won't work.</b><span>Esse horário não dá.</span></div>
+    <div><b>have a good handle on</b><span>entender bem, ter domínio de</span></div>
+    <div><b>beauty isn't skin deep</b><span>beleza não é só aparência</span></div>
+    <div><b>A picture is worth a thousand words.</b><span>Uma imagem vale mais que mil palavras.</span></div>
+  </div></section>
+
+  <section class="block"><h3>Áudios <span class="tag">listening · unidade 5</span></h3>
+    <div class="audio-unit" data-u="5"><p class="loading">Carregando os áudios da unidade…</p></div>
+  </section>
+
+  <section class="block"><h3>Pratique <span class="tag">unidade 5</span></h3>
+    <div class="quiz" data-units="5" data-id="u5"></div>
+  </section>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<section class="view" id="v-erros" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Tirado das suas anotações</p>
+    <h2>Seus erros, corrigidos</h2>
+    <p>Esses são os pontos em que você já tropeçou nos exercícios. Costumam ser os que mais caem de novo.</p>
+  </div>
+
+  <section class="block"><h3>Gerúndio e infinitivo <span class="tag">unidade 1</span></h3>
+  <div class="mist">
+    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I hope getting out</span> → <span class="r">I hope to get out</span></p><p class="why">hope pede infinitivo.</p></div>
+    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I like to listening</span> → <span class="r">I like listening / I like to listen</span></p><p class="why">Ou -ing, ou to + verbo. Os dois juntos, nunca.</p></div>
+    <div><p class="src">Workbook L1 ex. 1</p><p><span class="w">to shop</span> → <span class="r">shopping</span></p><p class="why">Atividades com go levam -ing: go shopping, go swimming.</p></div>
+    <div><p class="src">Livro p. 4 ex. C</p><p><span class="w">would like to became</span> → <span class="r">would like to become</span></p><p class="why">Depois de to vem o verbo na forma base, nunca no passado.</p></div>
+    <div><p class="src">Livro p. 6 ex. D</p><p><span class="w">doesn't object to stay</span> → <span class="r">doesn't object to staying</span></p><p class="why">O to de "object to" é preposição, então o verbo vai para -ing.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't believes saying</span> → <span class="r">doesn't believe in saying</span></p><p class="why">Depois de doesn't, o verbo fica sem -s. E é believe <b>in</b>.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't object to talk</span> → <span class="r">doesn't object to talking</span></p><p class="why">Mesma regra do object to.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">think is about taking</span> → <span class="r">is thinking about taking</span></p><p class="why">Present continuous: is + verbo-ing. "Charlotte is thinking about taking a vacation."</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">excited about / for going</span> → <span class="r">excited about going</span></p><p class="why">A combinação do livro é excited about.</p></div>
+  </div></section>
+
+  <section class="block"><h3>Ortografia <span class="tag">spelling</span></h3>
+  <div class="mist">
+    <div><p class="src">Livro p. 6</p><p><span class="w">exerciseing</span> → <span class="r">exercising</span></p><p class="why">Termina em -e: tira o e antes do -ing.</p></div>
+    <div><p class="src">Livro p. 7</p><p><span class="w">worries abount</span> → <span class="r">worries about</span></p></div>
+    <div><p class="src">Livro p. 7</p><p><span class="w">sick an tired of</span> → <span class="r">sick and tired of</span></p></div>
+    <div><p class="src">Livro p. 6–7</p><p><span class="w">does'nt</span> → <span class="r">doesn't</span></p><p class="why">O apóstrofo fica no lugar do o que saiu: does not → doesn't.</p></div>
+    <div><p class="src">Livro p. 18</p><p><span class="w">hasant / hasent</span> → <span class="r">hasn't</span></p><p class="why">has not → hasn't. Pronúncia: "HAZ-ent".</p></div>
+    <div><p class="src">Livro p. 27</p><p><span class="w">what the heak</span> → <span class="r">what the heck</span></p></div>
+    <div><p class="src">Workbook warm-up</p><p><span class="w">totaly, litle, positioin</span> → <span class="r">totally, little, position</span></p></div>
+  </div></section>
+
+  <section class="block"><h3>Sentido das expressões <span class="tag">meaning</span></h3>
+  <div class="mist">
+    <div><p class="src">Livro p. 3</p><p><b>getting along</b>: você anotou "não estão bem".</p><p class="r">get along = se dar bem com alguém</p><p class="why">"Are you not getting along?" = vocês não estão se dando bem?</p></div>
+    <div><p class="src">Livro p. 3</p><p><b>feeling a little blue</b>: você anotou "desconforto".</p><p class="r">= meio triste, pra baixo</p></div>
+    <div><p class="src">Livro p. 3</p><p><b>featured</b>: você anotou "recurso".</p><p class="r">featured words = palavras em destaque</p><p class="why">Feature como substantivo pode ser "recurso", mas aqui é o adjetivo "em destaque".</p></div>
+  </div></section>
+
+  <section class="block"><h3>Frases mais naturais <span class="tag">writing</span></h3>
+  <div class="mist">
+    <div><p class="src">Workbook L1 ex. 5</p><p>Para comparar gostos sem repetir o verbo, use o auxiliar:</p><p class="r">I enjoy reading books, and my friend does too.</p><p class="r">I don't enjoy running, but my friend does.</p><p class="r">I dislike fishing, but my friend likes it.</p><p class="why">Cuidado com o último. Você escreveu "I dislike fishing, but my friend does". O "does" repete o verbo anterior, então a frase diz que o amigo também NÃO gosta. Com dislike, escreva o verbo oposto: "but my friend likes it".</p></div>
+    <div><p class="src">Workbook warm-up</p><p><span class="w">in scale from 1 to 5</span> → <span class="r">on a scale from 1 to 5</span></p></div>
+    <div><p class="src">Workbook L3</p><p><span class="w">In aspect "emotions", I am some rational</span> → <span class="r">When it comes to emotions, I'm somewhat rational.</span></p><p class="why">"somewhat" = um pouco, de certa forma. "some" não modifica adjetivo.</p></div>
+  </div></section>
+
+  <section class="block"><h3>Treine só os seus pontos fracos</h3>
+    <div class="quiz" data-units="1,2,3,4,5" data-mine="1" data-id="mine"></div>
+  </section>
+</section>
+
+<!-- ============ GENERAL QUIZ ============ -->
+<section class="view" id="v-quiz" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Todas as unidades</p>
+    <h2>Simulado</h2>
+    <p>Escolha as unidades e o número de questões. As questões e as alternativas são embaralhadas a cada vez.</p>
+  </div>
+  <form class="setup" id="setup">
+    <fieldset><legend>Unidades</legend>
+      <label><input type="checkbox" id="su1" value="1" checked> Unidade 1</label>
+      <label><input type="checkbox" id="su2" value="2" checked> Unidade 2</label>
+      <label><input type="checkbox" id="su3" value="3" checked> Unidade 3</label>
+      <label><input type="checkbox" id="su4" value="4" checked> Unidade 4</label>
+      <label><input type="checkbox" id="su5" value="5" checked> Unidade 5</label>
+    </fieldset>
+    <fieldset><legend>Quantidade</legend>
+      <label><input type="radio" name="n" id="n15" value="15"> 15</label>
+      <label><input type="radio" name="n" id="n25" value="25" checked> 25</label>
+      <label><input type="radio" name="n" id="n40" value="40"> 40</label>
+      <label><input type="radio" name="n" id="nall" value="999"> Todas</label>
+    </fieldset>
+    <div class="qactions"><button class="btn" type="submit">Começar novo simulado</button></div>
+  </form>
+  <div class="quiz" id="general" data-units="1,2,3,4,5" data-n="25" data-id="geral"></div>
+</section>
+
+</main>
+
+<script>
+/* Each question: u = unit, t = topic, q = prompt, o = options (first one is correct; they get shuffled), e = explanation, m = 1 if it matches a mistake from the student's notes */
+const Q = [
+// ---------- UNIT 1 ----------
+{u:1,t:"Gerúndio/infinitivo",q:"She suggested ___ to the late show with their new friends.",o:["going","to go","go"],e:"suggest pede gerúndio (-ing)."},
+{u:1,t:"Gerúndio/infinitivo",q:"Lisa hopes ___ her job and study nursing next year.",o:["to quit","quitting","quit"],e:"hope pede infinitivo (to + verbo). Você já errou esse no workbook: hope TO get out.",m:1},
+{u:1,t:"Gerúndio/infinitivo",q:"If you don't mind ___ me at the restaurant, I can be there at 1:00.",o:["meeting","to meet","meet"],e:"don't mind pede gerúndio."},
+{u:1,t:"Gerúndio/infinitivo",q:"If they decide ___ Millie to the party, I can drive her there.",o:["to invite","inviting","invite"],e:"decide pede infinitivo."},
+{u:1,t:"Gerúndio/infinitivo",q:"I really enjoy ___ out with my friends on weekends.",o:["hanging","to hang","hang"],e:"enjoy pede gerúndio."},
+{u:1,t:"Gerúndio/infinitivo",q:"You'd like ___ real friends with him. Which is correct?",o:["to become","to became","becoming"],e:"would like + to + forma base. Depois de to, nunca use passado (became).",m:1},
+{u:1,t:"Gerúndio/infinitivo",q:"Which sentence is correct?",o:["I like listening to music.","I like to listening to music.","I like listen to music."],e:"like aceita -ing ou to + verbo, mas nunca os dois juntos (to listening).",m:1},
+{u:1,t:"Gerúndio/infinitivo",q:"Introverts usually ___ talking too much about themselves.",o:["avoid","want","hope"],e:"Só avoid funciona com -ing. want e hope pediriam infinitivo (to talk)."},
+{u:1,t:"Gerúndio/infinitivo",q:"Ask questions and keep ___, \"What about you?\"",o:["asking","to ask","ask"],e:"keep pede gerúndio."},
+{u:1,t:"Gerúndio/infinitivo",q:"Which verb can be followed by BOTH -ing and to + verb?",o:["love","enjoy","decide"],e:"love, like, hate, begin, start, continue, prefer, try e can't stand aceitam os dois."},
+{u:1,t:"Preposição + -ing",q:"I'm crazy about ___.",o:["cooking","to cook","cook"],e:"Depois de preposição (about), sempre -ing."},
+{u:1,t:"Preposição + -ing",q:"Suzanne doesn't object ___ late at the office.",o:["to staying","to stay","staying"],e:"Em object to, o to é preposição. Por isso vem -ing: object to staying.",m:1},
+{u:1,t:"Preposição + -ing",q:"What about going to a movie instead of ___ home?",o:["staying","to stay","stay"],e:"instead of é preposição, então vem -ing."},
+{u:1,t:"Preposição + -ing",q:"He's sick and tired ___ housework.",o:["of","with","about"],e:"A combinação é sick and tired OF."},
+{u:1,t:"Preposição + -ing",q:"She's bored ___ her job.",o:["with","of","about"],e:"No livro: bored WITH."},
+{u:1,t:"Preposição + -ing",q:"They apologized ___ late.",o:["for being","to be","about be"],e:"apologize FOR + -ing."},
+{u:1,t:"Preposição + -ing",q:"Charlotte doesn't ___ saying what's on her mind.",o:["believe in","believes in","believe"],e:"Depois de doesn't, o verbo fica na forma base (sem -s). E a preposição é believe IN.",m:1},
+{u:1,t:"Negativa",q:"She was tired, so she decided ___ to the party.",o:["not to go","to not going","don't go"],e:"Infinitivo negativo: not + to + verbo."},
+{u:1,t:"Negativa",q:"He's unhappy about ___ enough time with his family.",o:["not spending","don't spend","not to spend"],e:"Depois de preposição (about), gerúndio negativo: not + -ing."},
+{u:1,t:"Ortografia",q:"She's crazy about ___ and working at the same time.",o:["exercising","exerciseing","exercizing"],e:"Verbo terminado em -e mudo: tira o e e põe -ing.",m:1},
+{u:1,t:"Vocabulário",q:"A person who likes being with you when things are good, but stays away when you have problems, is…",o:["a fair-weather friend","a close friend","a soul mate","an acquaintance"],e:"fair-weather friend = amigo só das horas boas."},
+{u:1,t:"Vocabulário",q:"A person you know, but don't know well, is…",o:["an acquaintance","a best friend","a family friend","a soul mate"],e:"acquaintance = um conhecido."},
+{u:1,t:"Vocabulário",q:"If someone tells you something ___, you should keep it to yourself.",o:["in confidence","in friendship","in trust"],e:"in confidence = em segredo, em confiança."},
+{u:1,t:"Vocabulário",q:"People who don't do what others expect or want them to do are called…",o:["rebels","clowns","self-critical"],e:"rebel = rebelde."},
+{u:1,t:"Vocabulário",q:"People who always think they should do better are…",o:["self-critical","jealous","middle"],e:"self-critical = autocrítico. No texto, Grace."},
+{u:1,t:"Expressões",q:"When Amanda says she's \"feeling a little blue,\" she feels…",o:["unhappy","cold","angry"],e:"feel blue = estar triste, pra baixo.",m:1},
+{u:1,t:"Expressões",q:"\"Are you and Peter not getting along?\" means…",o:["Are you disagreeing about things?","Are you not feeling well?","Are you not going out?"],e:"get along = se dar bem. Not getting along = brigando, sem se entender.",m:1},
+{u:1,t:"Expressões",q:"\"Are you up for that?\" means…",o:["Are you in the mood for that?","Is it past your bedtime?","Are you awake?"],e:"be up for = estar a fim, topar."},
+{u:1,t:"Expressões",q:"\"Two heads are better than one\" means…",o:["It's easier to solve a problem if two people work on it.","Two bosses are better than one.","You should ask for a second opinion from a doctor."],e:"Duas cabeças pensam melhor que uma."},
+{u:1,t:"Expressões",q:"Which phrase do you use when you discover you and someone share an interest?",o:["What a coincidence!","Let me think…","Are you sure?"],e:"What a coincidence! = que coincidência!"},
+
+// ---------- UNIT 2 ----------
+{u:2,t:"Past × perfect",q:"Hana and I ___ at Carla's Café last Sunday.",o:["met","have met","has met"],e:"last Sunday é tempo definido → simple past."},
+{u:2,t:"Past × perfect",q:"I haven't seen Bob in a long time. Have you? — Actually, I ___ him yesterday.",o:["saw","have seen","seen"],e:"yesterday é tempo definido → simple past. Nunca 'I've seen him yesterday'."},
+{u:2,t:"Past × perfect",q:"We ___ at Carla's Café many times. The food is great.",o:["'ve had lunch","had lunch yesterday","has had lunch"],e:"many times, sem data definida → present perfect. Com I/we/you/they usamos have ('ve)."},
+{u:2,t:"Past × perfect",q:"A month ago, I ___ my new job in Rio.",o:["started","'ve started","have start"],e:"a month ago é tempo definido → simple past."},
+{u:2,t:"Past × perfect",q:"I ___ a lot of very nice people in the office since I moved here.",o:["'ve met","met","meet"],e:"Período que continua até agora (since I moved) → present perfect."},
+{u:2,t:"Respostas curtas",q:"Has she gone to the airport? — Yes, ___.",o:["she has","she's","she did"],e:"Resposta curta afirmativa não contrai: Yes, she has."},
+{u:2,t:"Respostas curtas",q:"Has she ever tried bulgogi? — No, ___.",o:["she hasn't","she hasent","she didn't"],e:"has not = hasn't. Cuidado com a grafia (você escreveu 'hasent').",m:1},
+{u:2,t:"ever/yet/already",q:"Have you ___ been on a cruise?",o:["ever","yet","already"],e:"ever em perguntas = alguma vez."},
+{u:2,t:"ever/yet/already",q:"Uh-oh. We haven't bought tickets for the museum tour ___.",o:["yet","already","ever"],e:"yet em negativas, no fim da frase = ainda não."},
+{u:2,t:"ever/yet/already",q:"We've ___ been to the top of the Empire State Building.",o:["already","yet","ever"],e:"already em afirmativas, antes do particípio = já."},
+{u:2,t:"ever/yet/already",q:"Welcome to Los Angeles! Have you been here ___?",o:["before","already","never"],e:"before no fim: pergunta se é a primeira vez."},
+{u:2,t:"ever/yet/already",q:"I've ___ tried Thai food. Have you?",o:["never","ever","yet"],e:"never = nunca. 'I've ever tried' está errado em afirmativa."},
+{u:2,t:"ever/yet/already",q:"Which question uses yet correctly?",o:["Has he gone to the top of Taipei 101 yet?","Has he yet gone to the top of Taipei 101?","Has he gone yet to the top of Taipei 101?"],e:"yet vai no fim da pergunta."},
+{u:2,t:"Particípios",q:"Past participle of TAKE:",o:["taken","took","taked"],e:"take – took – taken."},
+{u:2,t:"Particípios",q:"Past participle of RIDE:",o:["ridden","rode","rided"],e:"ride – rode – ridden."},
+{u:2,t:"Particípios",q:"Past participle of GO:",o:["gone","went","goed"],e:"go – went – gone."},
+{u:2,t:"Particípios",q:"Past participle of EAT:",o:["eaten","ate","eated"],e:"eat – ate – eaten."},
+{u:2,t:"Particípios",q:"Past participle of WRITE:",o:["written","wrote","writed"],e:"write – wrote – written."},
+{u:2,t:"Particípios",q:"Past participle of FALL:",o:["fallen","fell","falled"],e:"fall – fell – fallen. (I've fallen in love with my neighborhood.)"},
+{u:2,t:"-ing × -ed",q:"The movie we were watching last night was so ___! We both fell asleep.",o:["boring","bored"],e:"O filme causa o tédio → -ing."},
+{u:2,t:"-ing × -ed",q:"When their flight to Rome was canceled, they were so ___.",o:["disappointed","disappointing"],e:"As pessoas sentem → -ed."},
+{u:2,t:"-ing × -ed",q:"I'm not really ___ in traveling abroad.",o:["interested","interesting"],e:"A pessoa sente interesse → -ed. 'I'm interesting' = eu sou interessante."},
+{u:2,t:"-ing × -ed",q:"I want to use my new virtual assistant, but the instructions are too ___.",o:["confusing","confused"],e:"As instruções causam confusão → -ing."},
+{u:2,t:"-ing × -ed",q:"My dad was really ___ when he couldn't remember his neighbor's name.",o:["embarrassed","embarrassing"],e:"O pai sente vergonha → -ed."},
+{u:2,t:"Expressões",q:"When Ping says \"you look familiar,\" she thinks…",o:["she knows Marta from somewhere","Marta is famous","Marta looks like a family member"],e:"look familiar = parecer conhecido."},
+{u:2,t:"Expressões",q:"When Marta says \"Look me up,\" she means Ping should…",o:["contact her","think of her","look at her"],e:"look someone up = procurar, entrar em contato."},
+{u:2,t:"Expressões",q:"\"I'd love to show you around\" means…",o:["I'd like to take you on a tour.","I'd like to visit you.","I'd like to see your photos."],e:"show around = mostrar o lugar, levar para conhecer."},
+{u:2,t:"Expressões",q:"It's been a long time! So what have you been ___?",o:["up to","up for","about"],e:"What have you been up to? = o que você tem feito? (up for = a fim de, da Unidade 1)"},
+{u:2,t:"Expressões",q:"If you're worried a question may not be polite, say…",o:["I hope you don't mind my asking, but…","Don't mention it.","As a matter of fact…"],e:"Espero que não se importe que eu pergunte, mas…"},
+{u:2,t:"Leitura",q:"According to the article, in Japan, when you greet someone older or a boss, you…",o:["bow down even more","give three kisses","touch their hand to your forehead"],e:"Japão: reverência mais profunda. A mão na testa é nas Filipinas."},
+{u:2,t:"Leitura",q:"In which place does a greeting include more than four kisses?",o:["Corsica","Paris","Italy"],e:"Córsega: cinco beijos. Paris: dois. Itália: air kiss."},
+
+// ---------- UNIT 3 ----------
+{u:3,t:"for × since",q:"I've worked at the bank ___ three years.",o:["for","since"],e:"three years é duração → for."},
+{u:3,t:"for × since",q:"She's worked there ___ 2015.",o:["since","for"],e:"2015 é o ponto de início → since."},
+{u:3,t:"for × since",q:"They've been here ___ an hour.",o:["for","since"],e:"an hour é duração → for. Nunca 'since an hour'."},
+{u:3,t:"for × since",q:"I've loved animated films ___ I was eight years old.",o:["since","for"],e:"I was eight marca o início → since."},
+{u:3,t:"for × since",q:"We've wanted to see that new movie ___ it opened last month.",o:["since","for"],e:"Ponto de início (quando estreou) → since."},
+{u:3,t:"for × since",q:"Lena hasn't been to a movie theater ___ a few months.",o:["for","since"],e:"a few months é duração → for."},
+{u:3,t:"for × since",q:"___ have you known Marcy? — For more than ten years.",o:["How long","How much","Since when long"],e:"How long have you…? = há quanto tempo você…?"},
+{u:3,t:"Past × perfect",q:"Greta Gerwig ___ in New York City since she was 19.",o:["has lived","lived","lives"],e:"since + algo que continua → present perfect."},
+{u:3,t:"Past × perfect",q:"It wasn't until 2017 that she made it big with Ladybird, which she ___ and directed.",o:["wrote","has written","writes"],e:"2017 é tempo definido → simple past."},
+{u:3,t:"Outros usos",q:"This is the second time we ___ The Avengers.",o:["'ve seen","saw","see"],e:"Com ordinais (the second time) usa-se present perfect."},
+{u:3,t:"Outros usos",q:"Black Car is the most amazing film I've ___ seen.",o:["ever","never","yet"],e:"Superlativo + present perfect + ever."},
+{u:3,t:"Outros usos",q:"I ___ haven't seen La La Land. I've always wanted to see it.",o:["still","yet","already"],e:"still antes do haven't = ainda não. (yet iria no fim)"},
+{u:3,t:"Outros usos",q:"Really? I've seen it three times ___.",o:["so far","still","yet"],e:"so far = até agora."},
+{u:3,t:"Would rather",q:"I'd rather ___ a new movie.",o:["see","to see","seeing"],e:"would rather + verbo sem to."},
+{u:3,t:"Would rather",q:"Would you rather see a comedy? — No, ___.",o:["I'd rather not","I wouldn't rather","I'd not rather"],e:"Resposta negativa: No, I'd rather not."},
+{u:3,t:"Would rather",q:"Would you rather see a comedy? — Yes, ___.",o:["I would","I'd rather","I'd"],e:"Resposta afirmativa: Yes, I would. ('Yes, I'd rather' está errado)"},
+{u:3,t:"Would rather",q:"My wife would rather watch TV ___ go out tonight.",o:["than","that","to"],e:"would rather A than B."},
+{u:3,t:"Would rather",q:"Would you like to go out tonight? — Actually, ___. I'm totally beat.",o:["I'd rather not","I wouldn't rather","I don't rather"],e:"Preferência negativa: I'd rather not."},
+{u:3,t:"Expressões",q:"\"I'm beat\" means…",o:["I'm really tired.","I lost the game.","I'm hungry."],e:"beat = exausto."},
+{u:3,t:"Expressões",q:"Which expression do you use when you'd like to see something funny?",o:["I could use a good laugh.","It's a classic.","What the heck!"],e:"Uma boa risada cairia bem."},
+{u:3,t:"Expressões",q:"\"What the heck!\" is used when…",o:["you're not sure you want to do something, but you decide to do it anyway","you want to pay the bill","you're angry at someone"],e:"Algo como 'ah, por que não?'."},
+{u:3,t:"Expressões",q:"Which phrase is an offer to pay?",o:["The tickets are on me.","That works for me.","No offense, but…"],e:"on me = por minha conta. Também: My treat. / Let me get the tickets."},
+{u:3,t:"Expressões",q:"Someone offers to pay. You want to politely decline. You say:",o:["That's really not necessary.","I insist.","Our treat."],e:"I insist e Our treat são de quem quer pagar."},
+{u:3,t:"Expressões",q:"\"That works for me\" is used to…",o:["agree to a plan","describe a job","offer to pay"],e:"Por mim, tudo bem."},
+{u:3,t:"Vocabulário",q:"Sorry I'm late. My alarm didn't go off and I ___.",o:["overslept","got stuck in traffic","couldn't find parking"],e:"oversleep (overslept) = perder a hora dormindo."},
+{u:3,t:"Vocabulário",q:"A movie that makes you think a lot is…",o:["thought-provoking","silly","hilarious"],e:"thought-provoking = que faz pensar."},
+{u:3,t:"Vocabulário",q:"A movie that is extremely funny is…",o:["hilarious","violent","romantic"],e:"hilarious = hilário."},
+{u:3,t:"Vocabulário",q:"The person who writes the screenplay is the…",o:["screenwriter","cinematographer","director"],e:"screenwriter = roteirista. Cinematographer cuida de luz e câmera."},
+{u:3,t:"Vocabulário",q:"A movie with real facts about nature, people, or events is…",o:["a documentary","a musical","a drama"],e:"documentary = documentário."},
+
+// ---------- UNIT 4 ----------
+{u:4,t:"Will",q:"Please tell Tom I ___ back in fifteen minutes.",o:["'ll call","will calls","calling"],e:"will + verbo base, sem -s."},
+{u:4,t:"Will",q:"Will you meet us at the coffee shop? — Yes, ___.",o:["I will","I'll","I do"],e:"Resposta curta afirmativa sem contração: Yes, I will."},
+{u:4,t:"Will",q:"Your husband's flight is delayed. He ___ from the airport before 6:00.",o:["won't arrive","willn't arrive","doesn't will arrive"],e:"Negativa: won't (= will not) + verbo."},
+{u:4,t:"Will",q:"Who ___ us to the airport after the meeting?",o:["will drive","will drives","does will drive"],e:"Who como sujeito + will + verbo base."},
+{u:4,t:"Will",q:"Where ___ us tomorrow morning?",o:["will you meet","you will meet","will you meets"],e:"Pergunta: Wh- + will + sujeito + verbo."},
+{u:4,t:"Futuro",q:"Our flight ___ in an hour. (horário fixo)",o:["leaves","is leave","will leaving"],e:"Horários e programações: simple present."},
+{u:4,t:"Futuro",q:"The phone is ringing. — I ___ it!",o:["'ll get","'m going to get","get"],e:"Decisão tomada na hora → will."},
+{u:4,t:"Real conditional",q:"If he ___ her before noon, she'll still be home.",o:["calls","will call","called"],e:"Nunca will na oração com if: if + presente."},
+{u:4,t:"Real conditional",q:"If you reserve a suite, you ___ a living room. (um fato)",o:["get","got","will got"],e:"Fato que sempre acontece: presente nas duas partes."},
+{u:4,t:"Real conditional",q:"If the Atlantic Hotel doesn't have a room, I ___ the Pacific.",o:["'ll call","called","calls"],e:"Resultado futuro: will + verbo."},
+{u:4,t:"Real conditional",q:"Where will you stay if they ___ a room for tonight?",o:["don't have","won't have","didn't have"],e:"A parte do if fica no presente."},
+{u:4,t:"Real conditional",q:"Which sentence is correct?",o:["If you check your voicemail, you'll hear the message.","If you will check your voicemail, you'll hear the message.","If you check your voicemail, you hear will the message."],e:"Regra de ouro: sem will na parte do if."},
+{u:4,t:"Vocabulário",q:"A device that answers a call and records the caller's message is…",o:["an answering machine","an operator","a greeting"],e:"answering machine = secretária eletrônica."},
+{u:4,t:"Vocabulário",q:"An audio message that a caller leaves when no one answers is…",o:["a voicemail","a greeting","an answering service"],e:"voicemail = recado de voz. Greeting é a mensagem gravada de quem recebe."},
+{u:4,t:"Vocabulário",q:"An extra bed the hotel can bring to your room is…",o:["a rollaway bed","a king-size bed","a suite"],e:"rollaway bed = cama extra dobrável."},
+{u:4,t:"Vocabulário",q:"A room with a separate living area is…",o:["a suite","a single room","a double room"],e:"suite = suíte (com sala)."},
+{u:4,t:"Vocabulário",q:"A cheap place where young travelers often share rooms with bunk beds is…",o:["a youth hostel","a bed and breakfast","a campground"],e:"youth hostel = albergue."},
+{u:4,t:"Vocabulário",q:"You want to keep your passport locked in your room. You need…",o:["a safe","a minibar","a concierge"],e:"safe = cofre."},
+{u:4,t:"Serviços",q:"It's 4:00 and your room is a mess. You call and say:",o:["Could someone please make up the room?","Could someone please pick up the laundry?","I'd like a wake-up call, please."],e:"make up the room = arrumar o quarto."},
+{u:4,t:"Serviços",q:"You have an early meeting and you're afraid your alarm won't work. You say:",o:["I'd like a wake-up call, please.","I'd like to order room service.","Could someone take away the dishes?"],e:"wake-up call = ligação para despertar."},
+{u:4,t:"Expressões",q:"When Brad says room service \"costs an arm and a leg,\" he means…",o:["it's very expensive","he doesn't like calling for things","it's very slow"],e:"Custa os olhos da cara."},
+{u:4,t:"Expressões",q:"When Brad says \"Look at the fine print,\" he means…",o:["You should read it carefully.","It looks good.","The letters are too big."],e:"fine print = letras miúdas, detalhes do contrato."},
+{u:4,t:"Expressões",q:"When Brad says \"I'm with you,\" he means…",o:["He agrees.","He wants to travel with her.","He's in the same room."],e:"I'm with you = concordo."},
+{u:4,t:"Expressões",q:"When Brad says there's \"a fee\" for cleaning, he means…",o:["Guests have to pay for cleaning.","Guests have to clean the house.","Cleaning is free."],e:"fee = taxa."},
+{u:4,t:"Expressões",q:"Which phrase introduces a new thought?",o:["By the way, …","Here you go.","Is that all?"],e:"By the way = a propósito."},
+
+// ---------- UNIT 5 ----------
+{u:5,t:"some × any",q:"She bought ___ razors. Now she has some.",o:["some","any"],e:"Afirmativa → some."},
+{u:5,t:"some × any",q:"I don't have ___ nail clippers.",o:["any","some"],e:"Negativa → any."},
+{u:5,t:"some × any",q:"Please get ___ shaving cream when you go to the store. There isn't any.",o:["some","any"],e:"Pedido afirmativo → some."},
+{u:5,t:"some × any",q:"Which question is correct?",o:["Both are correct.","Only: Do you have some small combs?","Only: Do you have any small combs?"],e:"Em perguntas, some e any estão certos."},
+{u:5,t:"many × much",q:"The store doesn't have ___ brands of lotion.",o:["many","much"],e:"brands é contável no plural → many."},
+{u:5,t:"many × much",q:"It doesn't have ___ toothpaste either.",o:["much","many"],e:"toothpaste é incontável → much."},
+{u:5,t:"many × much",q:"Wow, you're using ___ shaving cream!",o:["a lot of","many","much"],e:"Afirmativa: a lot of / lots of. Many e much ficam nas negativas."},
+{u:5,t:"Contável",q:"Which one is a NON-count noun?",o:["shampoo","razor","comb","nail file"],e:"Produtos líquidos/cremosos são incontáveis: shampoo, soap, toothpaste…"},
+{u:5,t:"Contável",q:"Which one is a COUNT noun?",o:["toothbrush","makeup","sunscreen","dental floss"],e:"Ferramentas/objetos são contáveis: a toothbrush, two toothbrushes."},
+{u:5,t:"Quantificadores",q:"There are ___ people in line. Let's come back later.",o:["too many","too much","enough"],e:"people é contável → too many."},
+{u:5,t:"Quantificadores",q:"I don't have ___ money for a massage today.",o:["enough","too many","many"],e:"enough = o suficiente."},
+{u:5,t:"Quantificadores",q:"This new store has ___ brands than the old one.",o:["fewer","less"],e:"brands é contável → fewer. Incontável → less."},
+{u:5,t:"Quantificadores",q:"You should use ___ hairspray. It's too strong.",o:["less","fewer"],e:"hairspray é incontável → less."},
+{u:5,t:"Pronomes",q:"I didn't speak to ___ about this terrible manicure.",o:["anyone","no one","someone"],e:"Com verbo negativo (didn't) use anyone. Nada de dupla negação."},
+{u:5,t:"Pronomes",q:"___ is at the front desk. Can you see who it is?",o:["Someone","Anyone","No one"],e:"Afirmativa, pessoa desconhecida → someone."},
+{u:5,t:"Pronomes",q:"There isn't ___ calling.",o:["anyone","no one","someone"],e:"There isn't (negativo) → anyone. Seria certo também: There's no one calling."},
+{u:5,t:"Pronomes",q:"There's ___ at the front desk. It's empty.",o:["no one","anyone","someone"],e:"Frase afirmativa com sentido de ninguém → no one."},
+{u:5,t:"Pronomes",q:"Is there ___ I can do to help?",o:["anything","nothing","everything"],e:"Pergunta → anything (ou something)."},
+{u:5,t:"Vocabulário",q:"If you're going bald and don't want to be bald, you can…",o:["have a hair transplant","shave your head","dye your hair"],e:"hair transplant = implante capilar."},
+{u:5,t:"Vocabulário",q:"A beauty treatment for your feet and toenails is…",o:["a pedicure","a manicure","a facial"],e:"pedi = pé. mani = mão."},
+{u:5,t:"Vocabulário",q:"If you'd like pink hair, you can…",o:["dye your hair","pierce your ears","get a tattoo"],e:"dye = tingir, pintar."},
+{u:5,t:"Expressões",q:"When you want to enthusiastically support someone's decision, you say…",o:["Go for it!","While we're at it…","I don't care."],e:"Go for it! = vai fundo!"},
+{u:5,t:"Expressões",q:"When you announce that you've decided to act, you say you're going to…",o:["take the plunge","go bald","go for a shave"],e:"take the plunge = criar coragem e fazer."},
+{u:5,t:"Expressões",q:"To continue discussing a topic from a slightly different perspective, you say…",o:["While we're at it…","That won't work.","Let me check."],e:"Já que estamos falando nisso…"},
+{u:5,t:"Expressões",q:"The salon suggests 12:30, but you have lunch at 1:00. You say:",o:["Actually, that won't work.","I appreciate it.","Go for it."],e:"That won't work = esse horário não dá."},
+{u:5,t:"Expressões",q:"\"Salt and pepper hair\" is…",o:["dark hair that is beginning to turn gray","very short hair","hair with two colors of dye"],e:"Cabelo grisalho."},
+{u:5,t:"Leitura",q:"If you have a good handle on something, you…",o:["understand it","disagree with it","hold it"],e:"have a good handle on = entender bem."},
+{u:5,t:"Leitura",q:"If something is idealized, it appears…",o:["more beautiful than reality","equally beautiful as reality","less beautiful than reality"],e:"idealized = idealizado, melhor que a realidade."}
+];
+
+const LS = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fmt(s){ return esc(s).replace(/___/g,'<span class="blank" aria-label="lacuna"></span>'); }
+
+function pool(units, mine){
+  return Q.filter(q => units.includes(q.u) && (!mine || q.m));
+}
+
+function Quiz(el, questions, id, n){
+  let list, i, score, wrong, answered;
+  function start(qs){
+    list = shuffle(qs).slice(0, n || qs.length).map(q => ({...q, opts: shuffle(q.o)}));
+    i = 0; score = 0; wrong = []; render();
+  }
+  function render(){
+    if(i >= list.length) return finish();
+    const q = list[i]; answered = false;
+    const best = LS.get("c2best-"+id);
+    el.innerHTML = `
+      <div class="qmeta"><span>Questão ${i+1} de ${list.length}</span><span class="chip">${esc(q.t)} · U${q.u}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
+      <div class="bar"><span style="width:${(i/list.length)*100}%"></span></div>
+      <p class="qtext">${fmt(q.q)}</p>
+      <div class="opts">${q.opts.map((o,k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span></button>`).join("")}</div>
+      <div class="fb" hidden></div>
+      <div class="qactions"><button type="button" class="btn next" hidden>${i+1<list.length?"Próxima":"Ver resultado"}</button></div>`;
+    el.querySelectorAll(".opts button").forEach(b => b.addEventListener("click", () => answer(+b.dataset.k)));
+    el.querySelector(".next").addEventListener("click", () => { i++; render(); el.querySelector(".opts button, .btn")?.focus({preventScroll:true}); });
+  }
+  function answer(k){
+    if(answered) return; answered = true;
+    const q = list[i], correct = q.o[0], chosen = q.opts[k], ok = chosen === correct;
+    if(ok) score++; else wrong.push(q);
+    el.querySelectorAll(".opts button").forEach((b,j) => {
+      b.disabled = true;
+      if(q.opts[j] === correct) b.classList.add("ok");
+      else if(j === k) b.classList.add("bad");
+    });
+    const fb = el.querySelector(".fb");
+    fb.className = "fb " + (ok ? "ok" : "bad");
+    fb.innerHTML = ok ? `<strong>Certo!</strong><span>${esc(q.e)}</span>` : `<strong>Resposta: ${esc(correct)}</strong><span>${esc(q.e)}</span>`;
+    fb.hidden = false;
+    el.querySelector(".qmeta .score").firstChild.textContent = "Acertos: " + score;
+    const nx = el.querySelector(".next"); nx.hidden = false; nx.focus({preventScroll:true});
+  }
+  function finish(){
+    const pct = Math.round(score/list.length*100);
+    const prev = LS.get("c2best-"+id);
+    if(prev == null || pct > prev) LS.set("c2best-"+id, pct);
+    const msg = pct >= 90 ? "Excelente. Esse conteúdo está dominado." : pct >= 70 ? "Bom resultado. Revise as que errou abaixo." : "Vale reler a parte de gramática desta unidade e tentar de novo.";
+    el.innerHTML = `<div class="result"><h4>Resultado</h4><p class="big">${score}/${list.length}</p><p>${pct}% de acerto. ${msg}</p></div>
+      ${wrong.length ? `<div class="review">${wrong.map(q=>`<div><span>${fmt(q.q)}</span><span><b>${esc(q.o[0])}</b> · ${esc(q.e)}</span></div>`).join("")}</div>` : ""}
+      <div class="qactions">${wrong.length?`<button type="button" class="btn redo">Refazer só as erradas (${wrong.length})</button>`:""}<button type="button" class="btn ghost again">Recomeçar</button></div>`;
+    const w = wrong.slice();
+    el.querySelector(".redo")?.addEventListener("click", () => { const keep=n; n=null; start(w); n=keep; });
+    el.querySelector(".again").addEventListener("click", () => start(questions()));
+  }
+  start(questions());
+  return { restart(){ start(questions()); }, setN(v){ n=v; } };
+}
+
+const quizzes = {};
+document.querySelectorAll(".quiz").forEach(el => {
+  const units = el.dataset.units.split(",").map(Number);
+  const mine = el.dataset.mine === "1";
+  const n = el.dataset.n ? +el.dataset.n : null;
+  const id = el.dataset.id;
+  if(id === "geral"){
+    const getUnits = () => [...document.querySelectorAll('#setup input[type=checkbox]:checked')].map(c=>+c.value);
+    quizzes[id] = Quiz(el, () => pool(getUnits().length?getUnits():units, false), id, n);
+  } else {
+    quizzes[id] = Quiz(el, () => pool(units, mine), id, n);
+  }
+});
+document.getElementById("setup").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = +document.querySelector('#setup input[name=n]:checked').value;
+  quizzes.geral.setN(n); quizzes.geral.restart();
+  document.getElementById("general").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+// keyboard: 1-4 answer, Enter next (only inside the visible view)
+document.addEventListener("keydown", e => {
+  if(e.target.matches("input,textarea")) return;
+  const view = document.querySelector(".view:not([hidden])");
+  const q = view && [...view.querySelectorAll(".quiz")].find(z => z.getBoundingClientRect().top < innerHeight && z.getBoundingClientRect().bottom > 0);
+  if(!q) return;
+  if(/^[1-4]$/.test(e.key)){ const b = q.querySelectorAll(".opts button")[+e.key-1]; if(b && !b.disabled){ b.click(); e.preventDefault(); } }
+});
+
+// ================= AUDIO =================
+// Listening answer keys, written from the transcripts. Each item: s = section label, q = question, o = options, a = index of the correct option, e = why.
+const TF = ["True","False"], TFN = ["True","False","No information"];
+const LATE = ["got stuck in traffic","couldn't find parking","overslept","missed the train","couldn't get a taxi"];
+const SPK = ["1 · Chris Needham","2 · Kim Gardner","3 · Cecilia Ramírez"];
+const REC = ["recommends it","thought it was just OK","doesn't recommend it"];
+const GEN = ["horror","documentary","comedy","animated","musical","action"];
+const LQ = {
+u01_ls04_02:[
+ {s:"C · Listen for details (True / False)",q:"1. Claire and Todd are in Los Angeles.",o:TF,a:1,e:"Só o Todd está em LA. Claire pergunta: “How are things out there in Los Angeles?”"},
+ {q:"2. Todd's sister, Emma, is getting engaged.",o:TF,a:0,e:"“My sister Emma and her boyfriend are going to get engaged.”"},
+ {q:"3. Leo is Emma's fiancé.",o:TF,a:1,e:"Leo é o melhor amigo do Todd."},
+ {q:"4. Emma and Todd's parents didn't know about Emma's plans.",o:TF,a:0,e:"Só Emma, o namorado e Todd sabiam. Eles iam contar aos pais num jantar."},
+ {q:"5. Todd is certain he told Leo not to tell anyone.",o:TF,a:1,e:"“I'm pretty sure I told him it was private, but now I'm wondering… I'm not really sure.”"},
+ {q:"6. Todd apologized to Emma.",o:TF,a:0,e:"“I apologized for not keeping her secret, and sent her flowers.”"},
+ {q:"7. Leo apologized to Todd.",o:TF,a:1,e:"Ainda não. Todd vai almoçar com ele hoje para conversar."},
+ {s:"D · Understand from context",q:"1. Information that you have to keep to yourself is…",o:["a secret","a betrayal"],a:0,e:"secret = segredo. betrayal = traição."},
+ {q:"2. If someone tells you something ___, you should keep it to yourself.",o:["in confidence","in friendship"],a:0,e:"“I told him something in confidence, strictest confidence.”"},
+ {q:"3. If you believe that a person will not do anything bad to you, you ___ that person.",o:["trust","betray"],a:0,e:"“But I trusted Leo.”"},
+ {q:"4. If you “find out” something, you learn about something you…",o:["didn't yet know","already knew"],a:0,e:"Emma não conseguia entender como as pessoas tinham descoberto (found out)."},
+ {s:"Extra",q:"Who did Leo tell the secret to?",o:["his sister, Anne","Todd's parents","Emma's boyfriend"],a:0,e:"Leo contou para a irmã, Anne, que conhece Emma da academia."}
+],
+u02_ls02_02:[
+ {s:"C · Complete as perguntas e respostas curtas",q:"1. Taipei 101 (yet)",o:["Has he gone to the top of Taipei 101 yet? — Yes, he has.","Has he gone to the top of Taipei 101 yet? — No, he hasn't.","Did he go to the top of Taipei 101 yet? — Yes, he did."],a:0,e:"“Yesterday, I went to the top of Taipei 101.”"},
+ {q:"2. Pacaya Volcano (yet)",o:["Has he climbed the Pacaya Volcano yet? — No, he hasn't.","Has he climbed the Pacaya Volcano yet? — Yes, he has.","Has he climb the Pacaya Volcano yet? — Yes, he has."],a:1,e:"“The best thing I've done is climb the Pacaya volcano… Yesterday.” Particípio: climbed."},
+ {q:"3. Osaka (before)",o:["Has he gone sightseeing in Osaka before? — Yes, he has.","Has he gone sightseeing in Osaka before? — No, he hasn't.","Has he went sightseeing in Osaka before? — No, he hasn't."],a:1,e:"Até agora só esteve em Tóquio. Vai para Osaka amanhã. Particípio de go: gone."},
+ {q:"4. Galápagos Islands (before)",o:["Has she taken a tour of the Galápagos Islands before? — No, she hasn't.","Has she took a tour of the Galápagos Islands before? — No, she hasn't.","Has she taken a tour of the Galápagos Islands before? — Yes, she has."],a:0,e:"“No, I haven't. But I'd love to go.” Particípio de take: taken."},
+ {q:"5. A camel (already)",o:["Has she already taken a picture of a camel? — No, she hasn't.","Has she already taken a picture of a camel? — Yes, she has.","Did she already take a picture of a camel? — Yes, she has."],a:1,e:"“Actually, I did that yesterday.”"},
+ {q:"6. Bulgogi (ever)",o:["Has she ever tried bulgogi? — Yes, she has.","Has she ever tried bulgogi? — No, she hasn't.","Has she ever try bulgogi? — No, she hasn't."],a:1,e:"“Bulgogi? What's that?” Ela nunca provou."}
+],
+u02_ls04_02:[
+ {s:"D · Qual falante?",q:"a. wanted to surprise a colleague",o:SPK,a:1,e:"Kim levou um prato para a festa surpresa da gerente, Susan."},
+ {q:"b. enjoys doing something exciting, but isn't super active",o:SPK,a:2,e:"Cecilia achou a trilha cansativa demais e foi de trem até Machu Picchu."},
+ {q:"c. had a pretty scary experience",o:SPK,a:0,e:"Chris viu um urso-pardo enorme no Alasca."},
+ {q:"d. wasn't interested in hiking",o:SPK,a:2,e:"“We decided that the hike sounded too tiring, so we took the train.”"},
+ {q:"e. was confused about the date",o:SPK,a:1,e:"“The party was yesterday.” Kim chegou um dia depois."},
+ {q:"f. likes excitement and is very active",o:SPK,a:0,e:"“We're both pretty active… We both like excitement.”"},
+ {s:"E · Detalhes",q:"Chris: what should people NOT do if they see a brown bear?",o:["look at the bear, run, move, or make a sound","walk away slowly","take pictures from far away"],a:0,e:"Não olhar para o urso e se afastar devagar. Se ele vier, não correr, não se mexer, não fazer barulho."},
+ {q:"Chris: what has he always wanted to do?",o:["see a brown bear","visit Alaska","take a famous photo"],a:0,e:"“I've always wanted to see a brown bear, and now I have.”"},
+ {q:"Kim: how did she prepare for the event?",o:["She made her chicken and rice dish and bought a gift.","She baked a cake and wrote a card.","She invited all her colleagues."],a:0,e:"Prato de frango com arroz e um presentinho para a Susan."},
+ {q:"Kim: why was she so embarrassed?",o:["The party was the day before.","She forgot the gift.","Susan didn't like the food."],a:0,e:"Pete abriu a porta de roupão: “The party was yesterday.”"},
+ {q:"Cecilia: what was great about the train from Cuzco?",o:["It's really scenic, so it's never boring.","It's very fast.","It's cheap."],a:0,e:"“It's a long trip, but it's never boring because it's really scenic.”"},
+ {q:"Cecilia: why didn't they hike to Machu Picchu?",o:["The hike sounded too tiring.","It was raining.","Her colleague was sick."],a:0,e:"Quatro dias de trilha pareceu cansativo demais."}
+],
+u03_ls01_02:[
+ {s:"B · Complete com o vocabulário",q:"1. Ryan's late because he…",o:LATE,a:0,e:"Ficou mais de uma hora no carro, talvez por um acidente."},
+ {q:"2. Melissa's late because she…",o:LATE,a:1,e:"O estacionamento estava lotado e ela ficou rodando pela rua."},
+ {q:"3. Andrew's late because he…",o:LATE,a:2,e:"Dormiu mal e não ouviu o alarme."},
+ {q:"4. Mark's late because he…",o:LATE,a:3,e:"Viu o trem das 6:15 saindo, e o próximo era só às 7:00."},
+ {q:"5. They're late because they…",o:LATE,a:4,e:"Está chovendo e nenhum táxi para. Acabam pegando o ônibus."}
+],
+u03_ls03_03:[
+ {s:"C · O que o crítico achou?",q:"1. The Sibling",o:REC,a:2,e:"“I give it one star.” Achou confuso e não assustador."},
+ {q:"2. Cantata",o:REC,a:0,e:"“This is a movie you're always going to remember.”"},
+ {q:"3. My Friend Keisha",o:REC,a:0,e:"“Be sure to see this amazing movie… Give it five stars.”"},
+ {q:"5. I Need a Taxi",o:REC,a:1,e:"“It's not bad, but it's not great.”"},
+ {s:"D · Listen to infer (adjetivos)",q:"1. The Sibling",o:["silly","unforgettable","terrifying"],a:0,e:"Queria ser assustador, mas não foi: “I'd rather see something a little more serious.”"},
+ {q:"2. Cantata",o:["boring","unforgettable","exciting"],a:1,e:"“A movie you're always going to remember.”"},
+ {q:"3. My Friend Keisha",o:["weird","hilarious and thought-provoking","only weird"],a:1,e:"“Very funny… really makes you think.”"},
+ {q:"4. The Great Camel",o:["confusing","hilarious","romantic"],a:0,e:"“The story is kind of hard to understand.”"},
+ {q:"5. I Need a Taxi",o:["romantic and disappointing","silly","romantic only"],a:0,e:"História de amor, mas música e dança fracas e quase 3 horas."},
+ {q:"6. Fists of Power",o:["confusing","unforgettable","violent"],a:2,e:"“The bad guys are really, really bad… not appropriate for children.”"},
+ {s:"E · Qual é o gênero?",q:"The Sibling",o:GEN,a:0,e:"Coisas violentas e assustadoras numa casa: terror."},
+ {q:"Cantata",o:GEN,a:1,e:"“About real people and doesn't have actors.”"},
+ {q:"My Friend Keisha",o:GEN,a:2,e:"“The movie is in fact very funny.”"},
+ {q:"The Great Camel",o:GEN,a:3,e:"“It's all drawings.”"},
+ {q:"I Need a Taxi",o:GEN,a:4,e:"“They all start singing and dancing in the street.”"},
+ {q:"Fists of Power",o:GEN,a:5,e:"Um médico que luta contra os bandidos."}
+],
+u04_ls01_02:[
+ {s:"B · Complete com o vocabulário",q:"Call 1. This is…",o:["a greeting on an answering machine","a voicemail","an operator"],a:0,e:"“We can't come to the phone right now. Please leave a message.”"},
+ {q:"Call 2. The speaker works for…",o:["an answering service","a hotel","an answering machine"],a:0,e:"“This is Dr. Lynch's service. The office is closed right now.”"},
+ {q:"Call 3. The person who answered the phone is…",o:["an operator","a greeting","a voicemail"],a:0,e:"“I'll ring that room for you.”"},
+ {q:"Call 4. This is…",o:["a voicemail","a greeting","an answering service"],a:0,e:"“You have one new message. Hi, Judy…”"}
+],
+u04_ls01_04:[
+ {s:"F · Complete os recados",q:"1. For Dan Raines. From:",o:["Mr. Martin Hall","Mr. Martin Hill","Dr. Martin Hall"],a:0,e:"“This is Martin Hall calling. M-A-R-T-I-N, H-A-L-L.”"},
+ {q:"1. Message for Dan Raines:",o:["He'll be at the reception at 7:00.","He'll call again at 7:00.","Please call him at the hotel."],a:0,e:"“Please tell him I'll be at the reception at seven o'clock and I'll see him there.”"},
+ {q:"2. For Ben Young. Message:",o:["She'll be at 555-0877 until 5:00. Please call.","She'll call back after 5:00.","She'll be at the Atlantic Hotel."],a:0,e:"Victoria Kinsey: “I'll be at 555-0877 till five o'clock. He can call me at that number.”"},
+ {q:"3. For Lauren Coates. From:",o:["Dr. Jeff Moss","Mr. Jeff Moss","Ms. Jeff Moss"],a:0,e:"“Oh, by the way, it's Dr. Moss.”"},
+ {q:"3. Message for Lauren Coates:",o:["He'll be at the Atlantic Hotel for the next two days. Please call.","He'll call again next week.","He'll be at the reception at 7:00."],a:0,e:"“I'll be at the Atlantic Hotel for the next two days. I'd like her to call me back.”"},
+ {q:"4. For Dr. Linden. Message:",o:["Jane Norton will call again next week.","Jane Norton wants to see her today.","Please call Jane Norton back."],a:0,e:"“Please tell her I'll call again next week.” Não é urgente."}
+],
+u04_ls03_02:[
+ {s:"C · True, False ou No information",q:"1. Ms. Matthews can't remember the code to open the safe.",o:TFN,a:1,e:"“I put in the correct numbers, but I'm getting an error message.”"},
+ {q:"2. The electrician fixes the air conditioner.",o:TFN,a:2,e:"Só dizem que vão mandar um eletricista. Não sabemos se ele consertou."},
+ {q:"3. The man gives the woman extra towels.",o:TFN,a:1,e:"Ele não tem toalhas no carrinho. Vai avisar a governança (housekeeping)."},
+ {q:"4. It's not necessary to iron the clothes.",o:TFN,a:0,e:"“Do they need ironing or just washing?” “Just washing.”"},
+ {q:"5. The guest finds something she likes on the menu.",o:TFN,a:2,e:"Ela ainda nem tinha o cardápio. Vão mandar um."},
+ {s:"D · Listen for details",q:"1. The guest is complaining about her…",o:["safe","laptop"],a:0,e:"O laptop está trancado dentro do cofre, que não abre."},
+ {q:"2. The ___ in the room is making a weird sound.",o:["air conditioner","minibar"],a:0,e:"“It sounds like a broken motorcycle.”"},
+ {q:"3. The guest needs…",o:["a wake-up call","extra glasses"],a:0,e:"“I'll need a wake-up call in the morning.”"},
+ {q:"4. The guest wants ___ service.",o:["laundry","room"],a:0,e:"Roupas sujas para lavar, com o saco no armário."},
+ {q:"5. The guest would like…",o:["room service","a wake-up call"],a:0,e:"“I'd like to order dinner.”"}
+],
+u05_ls02_03:[
+ {s:"C · Listen to infer (qual serviço?)",q:"1. He wants ___ because it's date night with his wife.",o:["a shave","a haircut","a massage"],a:0,e:"Deixou a barba crescer por 3 ou 4 dias: “I look like a wild man.”"},
+ {q:"2. She needs ___, fast!",o:["a haircut","a facial","a pedicure"],a:0,e:"“My hair's a total mess… I haven't been there in two months.”"},
+ {q:"3. He wants Kristy to give him ___ right away.",o:["a massage","a shave","a manicure"],a:0,e:"“My shoulders are killing me.”"},
+ {q:"4. She wants both…",o:["a manicure and a pedicure","a haircut and a facial","a massage and a facial"],a:0,e:"“I need a mani-pedi.”"}
+],
+u05_ls03_02:[
+ {s:"C · True, False ou No information",q:"Conv. 1 · Mia is happy with the color of her hair.",o:TFN,a:1,e:"“It's awful.” Cabelo vermelho e verde."},
+ {q:"Conv. 1 · Catelyn likes the color of Mia's hair.",o:TFN,a:2,e:"Catelyn não diz se gosta ou não."},
+ {q:"Conv. 2 · Jayden's grandmother went to Jamaica with his grandfather.",o:TFN,a:2,e:"Só diz que ela viajou de férias. Não diz para onde nem com quem."},
+ {q:"Conv. 2 · Dylan thinks Jayden should be embarrassed about the tattoo.",o:TFN,a:1,e:"“Jayden, chill. No one's even going to notice.”"},
+ {q:"Conv. 3 · Tyler's father called Tyler's mother because he wanted to tell her about the nose ring.",o:TFN,a:0,e:"O pai (James) liga para Emily: “You're not gonna believe what Tyler's done.”"},
+ {q:"Conv. 3 · Tyler's father doesn't have any tattoos.",o:TFN,a:2,e:"Ele conta que raspou a cabeça aos 18 anos, mas não fala de tatuagem."},
+ {s:"D · Listen for details",q:"1. What did Mia use to dye her hair?",o:["baking soda","hair dye from the store","Cool Made"],a:2,e:"O suco em pó Cool Made, misturado com água. Baking soda é para tirar a cor."},
+ {q:"2. Why can't Mia go to the kitchen?",o:["because her mother's there","because Catelyn isn't there","because she has to wash her hair"],a:0,e:"“She's in the kitchen so I can't go down there.”"},
+ {q:"3. Why is Jayden embarrassed about Trudie's tattoo?",o:["because everyone will be able to see it","because she's giving a speech at graduation","because tattoos aren't cool"],a:1,e:"“Grandma Trudy is giving a speech to our class.”"},
+ {q:"4. What is Jayden worrying about?",o:["Other people will notice his grandmother's tattoo at his graduation.","His parents will be embarrassed at his graduation.","His grandmother won't come to his graduation."],a:0,e:"“What's everyone going to think?”"},
+ {q:"5. How do we know that Tyler's not embarrassed about the nose ring?",o:["because he was surprised that his dad was shocked","because it hurt","because he can take it out"],a:0,e:"“He was actually surprised at my reaction.”"},
+ {q:"6. What advice does Tyler's mother give to Tyler's father?",o:["He should tell Tyler to take out the nose ring.","He shouldn't worry so much about Tyler.","He should paint the garage."],a:1,e:"“Let's not make a big deal about it.”"}
+],
+atr_u01_ur_01:[
+ {s:"Perguntas extras (feitas a partir do áudio)",q:"1. Andrew is feeling…",o:["bored with his job","excited about his job","angry about his boss"],a:0,e:"“I'm just feeling bored with my job. Every day it's the same old thing.”"},
+ {q:"2. Molly is probably…",o:["an extrovert","an introvert"],a:0,e:"Quer dar uma festa: “I just hate sitting around… I like doing things.”"},
+ {q:"3. In conversation 3, the woman is…",o:["sick and tired of staying home","not in the mood to go out"],a:0,e:"Craig é quem quer ficar em casa: “I need some peace and quiet.”"},
+ {q:"4. Nick is upset about…",o:["his grade","his job","his brother"],a:0,e:"“Look at this grade… I studied really hard.”"},
+ {q:"5. In her family, Rita is…",o:["a middle child","the baby","an only child"],a:0,e:"Dois irmãos mais velhos e duas irmãs mais novas."}
+],
+atr_u02_ur_01:[
+ {s:"Perguntas extras (yet / already)",q:"Has the tourist been to the Vancouver Aquarium yet?",o:["Yes, she's already been there.","No, not yet."],a:0,e:"“I've already been to the Vancouver Aquarium.”"},
+ {q:"Has the tourist taken a tour of Gastown yet?",o:["Yes. She did that yesterday.","No, not yet."],a:0,e:"“Yesterday I took a tour of Gastown.” Com yesterday, simple past."},
+ {q:"Has the tourist climbed to the top of Grouse Mountain yet?",o:["No, not yet.","Yes, already."],a:0,e:"“Not yet. Is it nice?”"},
+ {q:"Has the tourist tried dim sum yet?",o:["No, not yet.","Yes, already."],a:0,e:"Todos recomendam, mas ela ainda não provou."},
+ {q:"Has the tourist been to the top of the Harbour Centre tower?",o:["Yes, this morning.","No, never."],a:0,e:"“I went to the top of the Harbour Centre tower this morning.”"},
+ {q:"Has the local person ever been to the top of the tower?",o:["No, never.","Yes, many times."],a:0,e:"“Actually, I've never done that myself.”"}
+],
+atr_u03_ur_01:[
+ {s:"Perguntas extras: Cinema Sid",q:"Popcorn",o:["not recommended: silly and not funny","recommended: hilarious"],a:0,e:"“Waste of time… this silly, unfunny comedy.”"},
+ {q:"The Vacation",o:["recommended: a serious, unforgettable drama","not recommended: boring"],a:0,e:"“I highly recommend this wonderful film… you won't forget this one.” Tem cenas de guerra."},
+ {q:"Aquamundo",o:["recommended: a thought-provoking documentary","not recommended: a silly science-fiction film"],a:0,e:"“It makes you think about the importance of water… Don't miss it.”"},
+ {q:"Wolf Babies",o:["not recommended: scary and violent, especially for kids","recommended for kids"],a:0,e:"“Whatever you do, don't take the kids to see this movie.”"}
+],
+atr_u04_ur_01:[
+ {s:"Perguntas extras: pedidos no hotel",q:"Conv. 1 · Which thing did Mrs. Williams NOT ask for?",o:["extra pillows","to take away the dishes","a hair dryer"],a:0,e:"Ela pediu: tirar a louça, toalhas extras, secador e buscar a roupa suja."},
+ {q:"Conv. 2 · Mr. Rogers asks someone to…",o:["make up the room and bring skirt hangers","bring a rollaway bed","order room service"],a:0,e:"“This place is a mess… my wife needs some of those skirt hangers.”"},
+ {q:"Conv. 3 · For a call at 7:00 tomorrow, she should…",o:["call the front desk","call room service again","ask housekeeping"],a:0,e:"“You can call the front desk for that.” Isso é um wake-up call."},
+ {q:"Conv. 4 · The guest wants someone to pick up his laundry and…",o:["bring more towels","fix the TV","bring a menu"],a:0,e:"“There aren't enough towels in the bathroom.”"},
+ {q:"Conv. 5 · Besides making up the room, she asks for…",o:["a couple of extra pillows","a wake-up call","a hair dryer"],a:0,e:"“My husband and I could use a couple of extra pillows.”"}
+],
+atr_u05_ur_01:[
+ {s:"Perguntas extras: qual é o produto?",q:"Conv. 1 (“the bar”, wash her hands)",o:["soap","shampoo","toothpaste"],a:0,e:"Barra para lavar as mãos: soap. Soap é incontável: some soap."},
+ {q:"Conv. 2 (lipstick and eye shadow)",o:["makeup","hair gel","nail polish"],a:0,e:"Batom e sombra são makeup."},
+ {q:"Conv. 3 (“I don't want to get burned”)",o:["sunscreen","lotion","deodorant"],a:0,e:"Dia de sol na praia: protetor solar."},
+ {q:"Conv. 4 (“fresh as a flower, hour after hour”)",o:["deodorant","soap","body lotion"],a:0,e:"Eles já descartam shampoo, soap e body lotion. Sobra o desodorante."},
+ {q:"Conv. 5 (dry, itchy skin after the shower)",o:["hand and body lotion","sunscreen","aftershave"],a:0,e:"Pele seca: hidratante."}
+],
+atr_u05_ur_02:[
+ {s:"Perguntas extras: someone / no one",q:"Conv. 1 · Mr. Banks",o:["Someone can give him a shampoo and a haircut at 4:00.","No one can give him a haircut today."],a:0,e:"Eva teve um cancelamento às quatro."},
+ {q:"Conv. 2 · Helen Jones",o:["Someone can give her a pedicure and a facial if she comes at 6:30.","No one can give her a pedicure."],a:0,e:"“If you could come in a little earlier… Six thirty?”"},
+ {q:"Conv. 3 · Mr. Lean",o:["No one can give him a shave today.","Someone can give him a shave if he waits."],a:0,e:"O barbeiro está doente e não há mais ninguém disponível."},
+ {q:"Conv. 4 · The woman with messy nails",o:["No one can give her a manicure today.","Someone can give her a manicure this afternoon."],a:0,e:"“Dora and the others are all booked up today.”"}
+]
+};
+
+const audioEls = new Set();
+document.addEventListener("play", e => { if(e.target.tagName === "AUDIO") audioEls.forEach(a => { if(a !== e.target) a.pause(); }); }, true);
+const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const normA = s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+
+let audioSrc = id => "audio/" + id + ".mp3";   // bundled files; replaced by blob URLs when loaded from the device
+function player(t){
+  const a = document.createElement("audio");
+  a.controls = true; a.preload = "none"; a.src = audioSrc(t.id);
+  a.setAttribute("aria-label", t.title);
+  audioEls.add(a);
+  return a;
+}
+function transcript(t, a, open){
+  const d = document.createElement("details"); if(open) d.open = true;
+  d.innerHTML = `<summary>Transcrição (${t.segs.length} trechos · toque num trecho para ouvir dali)</summary><div class="tr">${t.segs.map(s=>`<p data-s="${s[0]}" data-e="${s[1]}"><small>${mmss(s[0])}</small>${esc(s[2])}</p>`).join("")}</div>`;
+  const ps = [...d.querySelectorAll(".tr p")];
+  ps.forEach(p => p.addEventListener("click", () => { a.currentTime = +p.dataset.s; a.play().catch(()=>{}); }));
+  let last = null;
+  a.addEventListener("timeupdate", () => {
+    if(!d.open) return;
+    const c = a.currentTime; const cur = ps.find(p => c >= +p.dataset.s && c < +p.dataset.e + 0.4);
+    if(cur !== last){ last?.classList.remove("on"); cur?.classList.add("on"); last = cur;
+      if(cur){ const box = cur.parentElement; const top = cur.offsetTop - box.offsetTop; if(top < box.scrollTop || top > box.scrollTop + box.clientHeight - 40) box.scrollTop = top - 60; } }
+  });
+  return d;
+}
+function lquiz(items){
+  const w = document.createElement("div"); w.className = "lq";
+  let ok = 0, done = 0;
+  const tally = document.createElement("div"); tally.className = "tally";
+  const upd = () => { tally.innerHTML = `<span>${done} de ${items.length} respondidas · ${ok} certas</span>`; const b = document.createElement("button"); b.type="button"; b.textContent="Refazer"; b.onclick = () => w.replaceWith(lquiz(items)); tally.appendChild(b); };
+  upd(); w.appendChild(tally);
+  items.forEach(it => {
+    if(it.s){ const h = document.createElement("p"); h.className = "sec"; h.textContent = it.s; w.appendChild(h); }
+    const box = document.createElement("div"); box.className = "it";
+    box.innerHTML = `<p>${fmt(it.q)}</p><div class="ch">${it.o.map((o,k)=>`<button type="button" data-k="${k}">${fmt(o)}</button>`).join("")}</div><p class="why" hidden></p>`;
+    box.querySelectorAll(".ch button").forEach(b => b.addEventListener("click", () => {
+      const k = +b.dataset.k; done++; if(k === it.a) ok++;
+      box.querySelectorAll(".ch button").forEach((x,j) => { x.disabled = true; if(j === it.a) x.classList.add("ok"); else if(j === k) x.classList.add("bad"); });
+      const why = box.querySelector(".why"); why.hidden = false;
+      why.innerHTML = (k === it.a ? "<b>Certo.</b> " : `<b>Resposta: ${esc(it.o[it.a])}.</b> `) + esc(it.e);
+      upd();
+    }));
+    w.appendChild(box);
+  });
+  return w;
+}
+function cloze(t, a){
+  const w = document.createElement("div"); w.className = "cl";
+  let stopAt = null;
+  a.addEventListener("timeupdate", () => {
+    if(stopAt != null && a.currentTime >= stopAt){ a.pause(); stopAt = null; }
+    const c = a.currentTime;
+    w.querySelectorAll(".ln").forEach(l => l.classList.toggle("on", c >= +l.dataset.s && c < +l.dataset.e + 0.3));
+  });
+  t.lines.forEach(([sp, tx, s, e], i) => {
+    const ln = document.createElement("div"); ln.className = "ln"; ln.dataset.s = s; ln.dataset.e = e;
+    let g = 0;
+    const html = esc(tx).replace(/\{([^}]+)\}/g, (m, ans) => `<input type="text" id="cz-${t.id}-${i}-${g++}" data-ans="${ans}" aria-label="lacuna" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(5, ans.length + 2)}ch">`);
+    ln.innerHTML = `<button type="button" class="play" aria-label="Ouvir esta fala">▶</button><div><b>${esc(sp)}</b>${html}</div>`;
+    ln.querySelector(".play").addEventListener("click", () => { a.currentTime = Math.max(0, s - 0.2); stopAt = e + 0.35; a.play().catch(()=>{}); });
+    w.appendChild(ln);
+  });
+  const bar = document.createElement("div"); bar.className = "qactions";
+  bar.innerHTML = `<button type="button" class="btn">Verificar</button><button type="button" class="btn ghost">Mostrar respostas</button><span class="best" aria-live="polite"></span>`;
+  const [chk, show] = bar.querySelectorAll("button"); const msg = bar.querySelector("span");
+  const check = reveal => { let ok = 0; const ins = [...w.querySelectorAll("input")];
+    ins.forEach(inp => { inp.nextElementSibling?.classList.contains("gap-ans") && inp.nextElementSibling.remove();
+      const good = normA(inp.value) === normA(inp.dataset.ans);
+      if(reveal && !good){ inp.value = inp.dataset.ans; }
+      inp.classList.toggle("ok", good); inp.classList.toggle("bad", !good && !reveal);
+      if(good) ok++; });
+    msg.textContent = reveal ? "Respostas preenchidas. Ouça de novo e leia junto." : `${ok} de ${ins.length} certas`; };
+  chk.onclick = () => check(false); show.onclick = () => check(true);
+  w.appendChild(bar);
+  return w;
+}
+function card(t, inner){
+  const c = document.createElement("article"); c.className = "acard";
+  c.innerHTML = `<header><h5>${esc(t.title)}</h5><span>${esc(t.ref)} · ${mmss(t.dur)}</span></header>`;
+  const a = player(t); c.appendChild(a); inner && inner(c, a); return c;
+}
+function renderAudio(data){
+  document.querySelectorAll(".audio-unit").forEach(box => {
+    const u = +box.dataset.u, ts = data.filter(t => t.u === u);
+    box.innerHTML = "";
+    const group = (title, note) => { const g = document.createElement("div"); g.className = "agroup"; g.innerHTML = `<h4>${title}</h4>${note?`<p class="note">${note}</p>`:""}`; box.appendChild(g); return g; };
+    const L = ts.filter(t => t.kind === "listen");
+    if(L.length){ const g = group("Listenings do livro, com gabarito", "Ouça primeiro sem ler. Responda e só depois abra a transcrição para conferir.");
+      L.forEach(t => g.appendChild(card(t, (c,a) => { if(LQ[t.id]) c.appendChild(lquiz(LQ[t.id])); c.appendChild(transcript(t, a)); }))); }
+    const Z = ts.filter(t => t.kind === "zoom");
+    if(Z.length){ const g = group("Ditado do Zoom-In", "Escreva as palavras que faltam. O botão ▶ toca só aquela fala, quantas vezes você quiser. Depois use o player para ouvir tudo lendo junto.");
+      Z.forEach(t => g.appendChild(card(t, (c,a) => c.appendChild(cloze(t, a))))); }
+    const R = ts.filter(t => t.kind === "review");
+    if(R.length){ const g = group("Unit Review (áudio extra)", "Esses áudios não têm exercício no seu livro. As perguntas abaixo foram feitas a partir do que é dito.");
+      R.forEach(t => g.appendChild(card(t, (c,a) => { if(LQ[t.id]) c.appendChild(lquiz(LQ[t.id])); c.appendChild(transcript(t, a)); }))); }
+    const C = ts.filter(t => t.kind === "conv" || t.kind === "read");
+    if(C.length){ const g = group("Conversas e leituras para ouvir lendo junto", "Bom para shadowing: toque no trecho, ouça e repita imitando o ritmo e a entonação.");
+      C.forEach(t => g.appendChild(card(t, (c,a) => c.appendChild(transcript(t, a, true))))); }
+    const P = ts.filter(t => t.kind === "rep");
+    if(P.length){ const g = group("Ouvir e repetir: vocabulário, gramática e pronúncia");
+      const list = document.createElement("div"); list.className = "rep";
+      P.forEach(t => { const row = document.createElement("div"); row.innerHTML = `<div><b>${esc(t.title)}</b><span>${esc(t.ref)} · ${mmss(t.dur)}</span></div>`; const a = player(t); row.appendChild(a); row.appendChild(transcript(t, a)); list.appendChild(row); });
+      g.appendChild(list); }
+    const n = document.createElement("p"); n.className = "best"; n.textContent = "Transcrições feitas automaticamente a partir do áudio do livro. Podem ter pequenos erros, principalmente em nomes próprios.";
+    box.appendChild(n);
+  });
+}
+// ---- Where the audio comes from ----
+// 1) audio.json + audio/*.mp3 published next to the page (Claude link)
+// 2) otherwise, files the user loaded from this device, kept in IndexedDB
+const IDB = {
+  open(){ return new Promise((res, rej) => { const r = indexedDB.open("c2-audio", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); },
+  async tx(mode, fn){ const db = await this.open(); return new Promise((res, rej) => { const t = db.transaction("files", mode); const out = fn(t.objectStore("files")); t.oncomplete = () => res(out instanceof IDBRequest ? out.result : out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); },
+  get(k){ return this.tx("readonly", s => s.get(k)); },
+  keys(){ return this.tx("readonly", s => s.getAllKeys()); },
+  putMany(entries){ return this.tx("readwrite", s => { entries.forEach(([k, v]) => s.put(v, k)); }); },
+  clear(){ return this.tx("readwrite", s => s.clear()); }
+};
+let localMode = false;
+function audioNote(html){ document.querySelectorAll(".audio-unit").forEach(b => b.innerHTML = html); }
+function loaderHTML(msg){
+  return `<div class="acard"><header><h5>Carregar os áudios neste aparelho</h5></header>
+    <p>Os áudios do livro não ficam guardados neste site. Escolha a pasta <b>audios-site</b> (80 arquivos .mp3 e o <code>audio.json</code>) que está no seu computador ou celular. O navegador guarda uma cópia (~75 MB), e depois disso não precisa repetir neste aparelho.</p>
+    ${msg ? `<p class="why">${msg}</p>` : ""}
+    <div class="qactions">
+      <label class="btn">Escolher arquivos</label>
+      <label class="btn ghost">Escolher a pasta inteira (computador)<input type="file" class="pick-dir" webkitdirectory multiple hidden></label>
+    </div>
+    <input type="file" class="pick-files" multiple accept=".mp3,audio/mpeg,.json,application/json" hidden>
+    <p class="best">No celular, toque em "Escolher arquivos", abra a pasta audios-site e selecione todos os arquivos.</p></div>`;
+}
+function showLoader(msg){
+  audioNote(loaderHTML(msg));
+  document.querySelectorAll(".audio-unit").forEach(box => {
+    const inp = box.querySelector(".pick-files"), lab = box.querySelector("label.btn:not(.ghost)");
+    const id = "pick-" + box.dataset.u; inp.id = id; lab.setAttribute("for", id);
+    inp.addEventListener("change", () => importFiles(inp.files));
+    box.querySelector(".pick-dir").addEventListener("change", e => importFiles(e.target.files));
+  });
+}
+async function importFiles(list){
+  const files = [...list]; const json = files.find(f => /audio\.json$/i.test(f.name));
+  const mp3s = files.filter(f => /\.mp3$/i.test(f.name));
+  if(!json) return showLoader("Faltou o arquivo <code>audio.json</code>. Selecione ele junto com os .mp3.");
+  audioNote('<p class="loading">Guardando os áudios neste aparelho…</p>');
+  try{
+    const data = JSON.parse(await json.text());
+    try{ await navigator.storage?.persist?.(); }catch(e){}
+    await IDB.putMany([["__audio.json", data], ...mp3s.map(f => [f.name.replace(/\.mp3$/i,""), f])]);
+    startLocal();
+  }catch(e){ showLoader("Não foi possível guardar os arquivos (" + esc(e.message || e) + "). Verifique se há espaço livre no aparelho e tente de novo."); }
+}
+async function startLocal(){
+  try{
+    const data = await IDB.get("__audio.json");
+    if(!data) return showLoader();
+    const keys = new Set(await IDB.keys()); const urls = {};
+    for(const t of data){ if(keys.has(t.id)){ const blob = await IDB.get(t.id); urls[t.id] = URL.createObjectURL(blob); } }
+    audioSrc = id => urls[id] || "";
+    localMode = true;
+    const missing = data.filter(t => !urls[t.id]).length;
+    renderAudio(data.filter(t => urls[t.id]));
+    document.querySelectorAll(".audio-unit").forEach(box => {
+      const p = document.createElement("p"); p.className = "best";
+      p.innerHTML = `Áudios carregados deste aparelho${missing ? ` (faltaram ${missing} arquivos)` : ""}. `;
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.style.cssText = "font-size:.8rem;padding:4px 10px";
+      b.textContent = "Remover os áudios deste aparelho";
+      b.onclick = async () => { await IDB.clear(); showLoader("Áudios removidos deste aparelho."); };
+      p.appendChild(b); box.appendChild(p);
+    });
+  }catch(e){ showLoader("Este navegador não permitiu guardar arquivos. Tente outro navegador ou saia da janela anônima."); }
+}
+fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.json(); }).then(renderAudio).catch(() => startLocal());
+
+// ================= READING PREFERENCES =================
+(function(){
+  const root = document.documentElement;
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const btns = [...document.querySelectorAll("[data-th]")];
+  const current = () => root.getAttribute("data-theme") || (dark.matches ? "dark" : "light");
+  const paint = () => btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.th === current())));
+  btns.forEach(b => b.addEventListener("click", () => { root.setAttribute("data-theme", b.dataset.th); try{ localStorage.setItem("c2-theme", b.dataset.th); }catch(e){} paint(); }));
+  dark.addEventListener?.("change", paint);
+  new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:["data-theme"]});
+  paint();
+
+  const STEPS = [0.9, 1, 1.12, 1.25, 1.4, 1.6, 1.8];
+  const val = document.getElementById("fs-val");
+  let fs = parseFloat(getComputedStyle(root).getPropertyValue("--fs")) || 1;
+  const apply = () => { root.style.setProperty("--fs", fs); val.textContent = Math.round(fs * 100) + "%";
+    document.getElementById("fs-down").disabled = fs <= STEPS[0]; document.getElementById("fs-up").disabled = fs >= STEPS[STEPS.length-1];
+    try{ localStorage.setItem("c2-fs", String(fs)); }catch(e){} };
+  const step = dir => { let i = STEPS.findIndex(s => s >= fs - 0.001); if(i < 0) i = STEPS.length - 1; i = Math.min(STEPS.length - 1, Math.max(0, i + dir)); fs = STEPS[i]; apply(); };
+  document.getElementById("fs-down").addEventListener("click", () => step(-1));
+  document.getElementById("fs-up").addEventListener("click", () => step(1));
+  apply();
+})();
+
+// routing
+const views = ["u1","u2","u3","u4","u5","erros","quiz"];
+function route(){
+  const h = location.hash.slice(1); const v = views.includes(h) ? h : "u1";
+  views.forEach(x => { document.getElementById("v-"+x).hidden = x !== v; });
+  document.querySelectorAll("nav.tabs a").forEach(a => {
+    const on = a.getAttribute("href") === "#"+v;
+    if(on){ a.setAttribute("aria-current","page"); a.scrollIntoView({block:"nearest",inline:"nearest"}); } else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("hashchange", () => { route(); window.scrollTo({top:0}); });
+route();
+</script>
+</body>
+</html>
