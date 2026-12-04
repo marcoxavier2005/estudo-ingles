@@ -76,6 +76,19 @@ nav.tabs .tablist{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 body.say-on.say-ready .say{display:inline-flex}
 body.say-on.say-ready .saybar{display:flex}
 .speaking{background:var(--hl);color:var(--hl-ink);border-radius:4px;box-shadow:0 0 0 3px var(--hl)}
+/* free-text reader (D-017) */
+.prefs #rd-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.reader{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(36rem,calc(100% - 32px));max-height:calc(100% - 120px);overflow:auto;display:grid;gap:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 12px 32px rgba(10,20,50,.22)}
+.reader .rd-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.reader .rd-head strong{font-family:var(--display);font-size:1.0625rem}
+.reader .rd-x{font:inherit;font-size:1rem;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.reader textarea{width:100%;min-height:7.5rem;max-height:40vh;resize:vertical;font:inherit;font-size:1rem;line-height:1.5;padding:10px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.reader textarea:focus{outline:none;border-color:var(--accent)}
+.reader .rd-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.reader .rd-row .btn{padding:8px 14px;font-size:0.9375rem}
+.reader .rd-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.reader .rd-now:empty{display:none}
+@media (max-width:560px){ .reader{left:8px;right:8px;width:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));padding:12px 14px} }
 /* narrower screens: unit tabs show only U1…U5 so the menu never needs a scrollbar */
 @media (max-width:1100px){ nav.tabs a .nm{display:none} nav.tabs a small{margin-right:0;font-size:0.8125rem;color:inherit} }
 @media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end;flex-wrap:wrap} nav.tabs a{padding:7px 11px} .saypanel{padding:10px 12px;gap:10px 14px} .saypanel .row{width:100%} .say{width:32px;height:32px} }
@@ -274,6 +287,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
  </div>
  <div class="prefs">
+  <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
   <a href="#erros" class="ico star" title="Seus erros" aria-label="Seus erros">★</a>
   <button type="button" class="ico" id="th-toggle" title="Alternar tema claro / escuro" aria-label="Alternar tema">☾</button>
   <button type="button" class="ico" id="say-toggle" hidden aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
@@ -292,6 +306,19 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   <div class="row"><span class="best" id="say-diag"></span></div>
  </div>
 </div></nav>
+
+<div class="reader" id="reader" hidden role="dialog" aria-label="Ler um texto">
+  <div class="rd-head"><strong>Ler um texto</strong><button type="button" class="rd-x" id="rd-close" aria-label="Fechar">✕</button></div>
+  <label class="best" for="rd-text">Escreva ou cole um texto. Inglês é lido com a voz em inglês; português, com a voz do idioma do aparelho. Use ___ para uma lacuna.</label>
+  <textarea id="rd-text" maxlength="5000" rows="5" spellcheck="true" placeholder="Ex.: I've always wanted to see that movie."></textarea>
+  <div class="rd-row">
+    <button type="button" class="btn" id="rd-play">▶ Ouvir</button>
+    <button type="button" class="btn ghost" id="rd-slow">Devagar</button>
+    <button type="button" class="btn ghost" id="rd-clear">Limpar</button>
+    <span class="best rd-count" id="rd-count">0 / 5000</span>
+  </div>
+  <p class="best rd-now" id="rd-now" aria-live="polite"></p>
+</div>
 
 <main class="wrap">
 
@@ -1691,7 +1718,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   const save = () => { try{ localStorage.setItem("c2-say", JSON.stringify(P)); }catch(e){} };
 
   // ---- voices ----
-  let voices = [], allCount = 0, deviceDefault = false, lastErr = "";
+  let voices = [], allVoices = [], allCount = 0, deviceDefault = false, lastErr = "";
   const norm = l => (l || "").replace("_", "-").toLowerCase();
   function pickVoice(){
     const acc = P.acc.toLowerCase();
@@ -1708,7 +1735,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   }
   function refreshVoices(final){
     const all = synth.getVoices() || [];
-    allCount = all.length;
+    allCount = all.length; allVoices = all;
     voices = all.filter(v => norm(v.lang).startsWith("en"));
     // D-016: a browser that lists NO voice at all (e.g. Edge on Android) still speaks with the device default
     if(voices.length || allCount) deviceDefault = false; else if(final) deviceDefault = true;
@@ -1733,10 +1760,12 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   // ---- speaking ----
   let run = 0, keep = [], lit = null, activeBtn = null;          // keep: Chrome may drop unreferenced utterances
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  function utter(text, rate, pitch){
+  function utter(text, rate, pitch, lang){                       // lang: only the free-text reader, for Portuguese sentences
     return new Promise(res => {
-      const u = new SpeechSynthesisUtterance(text), { voice } = pickVoice();
-      u.lang = voice ? voice.lang.replace("_", "-") : P.acc;
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = lang ? (allVoices.find(v => norm(v.lang) === norm(lang)) || allVoices.find(v => norm(v.lang).startsWith(norm(lang).slice(0, 2))) || null)
+                         : pickVoice().voice;
+      u.lang = lang || (voice ? voice.lang.replace("_", "-") : P.acc);
       if(voice){ try{ u.voice = voice; }catch(e){} }
       u.rate = rate; u.pitch = pitch || 1;
       let done = false; const end = () => { if(!done){ done = true; keep = keep.filter(x => x !== u); res(); } };
@@ -1763,19 +1792,21 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     }catch(e){}
     return sleep(760);
   }
-  async function gap(my){                                         // re-checks "my" after every wait: a stopped reading must stay silent
-    if(P.gap === "pause") return sleep(700 / P.rate);
+  async function gap(my, r){                                      // re-checks "my" after every wait: a stopped reading must stay silent
+    r = r || P.rate;
+    if(P.gap === "pause") return sleep(700 / r);
     await sleep(120); if(my !== run) return;
     if(P.gap === "music") await tones();
-    else { const g = GAPS[P.gap] || GAPS.blank; await utter(g.text, P.rate * g.rate, g.pitch); }
+    else { const g = GAPS[P.gap] || GAPS.blank; await utter(g.text, r * g.rate, g.pitch); }
     return sleep(120);
   }
-  async function sayText(text, my){
+  async function sayText(text, my, r){
+    r = r || P.rate;
     const parts = text.split("___");
     for(let i = 0; i < parts.length; i++){
       const p = parts[i].replace(/\s+/g, " ").trim().replace(/^[,;]\s*/, "");
-      if(p && my === run) await utter(p, P.rate);
-      if(i < parts.length - 1 && my === run) await gap(my);
+      if(p && my === run) await utter(p, r);
+      if(i < parts.length - 1 && my === run) await gap(my, r);
     }
   }
   // what gets highlighted while a button speaks
@@ -1785,7 +1816,8 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     lit = b ? targetOf(b) : null; activeBtn = b || null;
     if(lit) lit.classList.add("speaking");
   }
-  function stop(){ run++; synth.cancel(); light(null); document.querySelectorAll(".saybar .btn").forEach(x => x.textContent = "▶ Ouvir a lista"); }
+  function stop(){ run++; synth.cancel(); light(null); document.querySelectorAll(".saybar .btn").forEach(x => x.textContent = "▶ Ouvir a lista");
+    const rp = $("rd-play"); if(rp) rp.textContent = "▶ Ouvir"; const rn = $("rd-now"); if(rn) rn.textContent = ""; }
   async function speakBtns(btns, my, pauseMs){
     synth.cancel(); await sleep(60);                              // Chrome needs a beat after cancel()
     for(const b of btns){
@@ -1821,6 +1853,47 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     });
     bar.appendChild(b); block.before(bar);
   });
+
+  // ---- free-text reader (D-017): always available, independent of the 🔊 mode ----
+  (function(){
+    const tg = $("rd-toggle"), box = $("reader"), ta = $("rd-text"), play = $("rd-play"), slow = $("rd-slow"),
+          clear = $("rd-clear"), count = $("rd-count"), now = $("rd-now");
+    const ptLang = /^pt/i.test(navigator.language || "") ? navigator.language : "pt-BR";
+    // Portuguese sentence? accents, or more common Portuguese than English words
+    const PTW = /\b(não|nao|você|voce|que|para|com|uma|um|os|das|dos|da|está|esta|eu|nós|isso|muito|mas|por|como|mais|também|tambem|ele|ela|em|na|se|é|são|foi|tem|meu|minha)\b/gi;
+    const ENW = /\b(the|and|is|are|you|to|of|in|it|that|for|with|on|this|be|have|i|my|we|they|was|not|what|can|will|would|your|at|from)\b/gi;
+    const isPT = s => /[ãõçáéíóúâêôà]/i.test(s) || (s.match(PTW) || []).length > (s.match(ENW) || []).length;
+    const sentences = s => s.split(/(?<=[.!?…])\s+|\n+/).map(x => x.trim()).filter(x => /[a-zà-ú]/i.test(x));
+    try{ ta.value = localStorage.getItem("c2-reader") || ""; }catch(e){}
+    const upd = () => { count.textContent = ta.value.length + " / 5000"; };
+    ta.addEventListener("input", () => { upd(); try{ localStorage.setItem("c2-reader", ta.value); }catch(e){} });
+    upd();
+    function show(open){
+      box.hidden = !open; tg.setAttribute("aria-pressed", String(open));
+      tg.title = open ? "Fechar a janela de leitura" : "Ler um texto: escreva ou cole um texto para ouvir";
+      if(open) ta.focus({ preventScroll: true }); else if(play.textContent.startsWith("■")) stop();
+    }
+    tg.hidden = false;
+    tg.addEventListener("click", () => show(box.hidden));
+    $("rd-close").addEventListener("click", () => show(false));
+    clear.addEventListener("click", () => { stop(); ta.value = ""; ta.dispatchEvent(new Event("input")); ta.focus(); });
+    async function read(r){
+      warm(); const playing = play.textContent.startsWith("■"); stop(); if(playing) return;
+      const list = sentences(ta.value); if(!list.length){ ta.focus(); return; }
+      const my = run; play.textContent = "■ Parar";
+      synth.cancel(); await sleep(60);
+      for(const s of list){
+        if(my !== run) return;
+        now.textContent = "Lendo: " + s;
+        if(isPT(s)) await utter(s.replace(/___/g, " "), r || P.rate, 1, ptLang);
+        else await sayText(s, my, r);
+        if(my === run) await sleep(250);
+      }
+      if(my === run){ play.textContent = "▶ Ouvir"; now.textContent = ""; }
+    }
+    play.addEventListener("click", () => read(0));
+    slow.addEventListener("click", () => read(0.7));
+  })();
 
   // ---- controls: 🔊 toggles the mode; ⚙ always visible, enabled only with the mode on (D-015) ----
   function paint(){
