@@ -60,9 +60,24 @@ nav.tabs .tablist{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 .prefs .seg button{min-height:38px;min-width:42px}
 .prefs .seg button:disabled{opacity:.4;cursor:default}
 .prefs .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+/* synthesized voice (docs/voz-sintetizada.md) */
+.prefs #say-toggle[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.saypanel{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.saypanel .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saypanel .lbl{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.saypanel .seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.saypanel select{font:inherit;font-size:0.9375rem;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);max-width:min(100%,22rem)}
+.saypanel .btn{padding:7px 14px;font-size:0.9375rem}
+.say{display:none;vertical-align:middle;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;padding:0;line-height:0}
+.say:hover{border-color:var(--accent)}
+.saybar{display:none;justify-content:flex-end}
+.saybar .btn{font-size:0.875rem;padding:6px 14px}
+body.say-on.say-ready .say{display:inline-flex}
+body.say-on.say-ready .saybar{display:flex}
+.speaking{background:var(--hl);color:var(--hl-ink);border-radius:4px;box-shadow:0 0 0 3px var(--hl)}
 /* narrower screens: unit tabs show only U1…U5 so the menu never needs a scrollbar */
 @media (max-width:1100px){ nav.tabs a .nm{display:none} nav.tabs a small{margin-right:0;font-size:0.8125rem;color:inherit} }
-@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end} nav.tabs a{padding:7px 11px} }
+@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end;flex-wrap:wrap} nav.tabs a{padding:7px 11px} .saypanel{padding:10px 12px;gap:10px 14px} .saypanel .row{width:100%} .say{width:32px;height:32px} }
 nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 nav.tabs a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
 nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
@@ -256,8 +271,19 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
  <div class="prefs">
   <a href="#erros" class="ico star" title="Seus erros" aria-label="Seus erros">★</a>
   <button type="button" class="ico" id="th-toggle" title="Alternar tema claro / escuro" aria-label="Alternar tema">☾</button>
+  <button type="button" class="ico" id="say-toggle" hidden aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button type="button" class="ico" id="say-cfg" hidden aria-expanded="false" aria-controls="say-panel" title="Ajustes da voz" aria-label="Ajustes da voz">⚙</button>
   <div class="seg"><button type="button" id="fs-down" title="Diminuir a letra" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" title="Aumentar a letra" aria-label="Aumentar a letra">A+</button></div>
   <span class="fsv" id="fs-val" aria-live="polite">100%</span>
+ </div>
+ <div class="saypanel" id="say-panel" hidden role="group" aria-label="Ajustes da voz">
+  <div class="row"><span class="lbl">Velocidade</span><div class="seg"><button type="button" data-rate="1" aria-pressed="true">Normal</button><button type="button" data-rate="0.7" aria-pressed="false">Lenta</button></div></div>
+  <div class="row"><span class="lbl">Sotaque</span><div class="seg"><button type="button" data-acc="en-US" aria-pressed="true">Americano</button><button type="button" data-acc="en-GB" aria-pressed="false">Britânico</button></div></div>
+  <div class="row"><label class="lbl" for="say-voice">Voz</label><select id="say-voice"></select></div>
+  <div class="row"><label class="lbl" for="say-gap">Lacuna</label><select id="say-gap">
+   <option value="f1">Falada: tah nah NAH</option><option value="f2">Falada: da da DAH</option><option value="f3">Falada: ta na nã</option>
+   <option value="music">Musical (três notas)</option><option value="pause">Só pausa</option></select></div>
+  <div class="row"><button type="button" class="btn" id="say-test">Testar</button><span class="best" id="say-msg" aria-live="polite"></span></div>
  </div>
 </div></nav>
 
@@ -357,22 +383,22 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
-    <div><b>It's pretty short notice.</b><span>É meio em cima da hora.</span></div>
-    <div><b>Are you up for that?</b><span>Vocês estão a fim? Topam?</span></div>
-    <div><b>I'm feeling a little blue.</b><span>Estou meio pra baixo, meio triste.</span></div>
-    <div><b>Are you not getting along?</b><span>Vocês não estão se dando bem?</span><small><i>get along</i> = se dar bem. Na sua anotação está "não estão bem", mas o sentido é de relacionamento entre pessoas.</small></div>
-    <div><b>I thank my lucky stars for him.</b><span>Agradeço aos céus por ele.</span></div>
-    <div><b>I don't know what I'd do without him.</b><span>Não sei o que faria sem ele.</span></div>
-    <div><b>So what's up?</b><span>Então, o que está acontecendo?</span></div>
-    <div><b>Two heads are better than one.</b><span>Duas cabeças pensam melhor que uma.</span></div>
-    <div><b>put our heads together / figure it out</b><span>pensar juntos / resolver, descobrir</span></div>
-    <div><b>Well, for example…</b><span>Esclarecer um pedido de informação.</span></div>
-    <div><b>Let me think…</b><span>Ganhar tempo para responder.</span></div>
-    <div><b>What a coincidence!</b><span>Quando descobre um interesse em comum.</span></div>
-    <div><b>You look down.</b><span>Você parece pra baixo.</span></div>
-    <div><b>Are you sure?</b><span>Reforça que você quer ajudar.</span></div>
-    <div><b>I appreciate your concern.</b><span>Agradeço a preocupação.</span></div>
-    <div><b>That might cheer you up.</b><span>Isso pode te animar.</span></div>
+    <div><b class="en">It's pretty short notice.</b><span>É meio em cima da hora.</span></div>
+    <div><b class="en">Are you up for that?</b><span>Vocês estão a fim? Topam?</span></div>
+    <div><b class="en">I'm feeling a little blue.</b><span>Estou meio pra baixo, meio triste.</span></div>
+    <div><b class="en">Are you not getting along?</b><span>Vocês não estão se dando bem?</span><small><i>get along</i> = se dar bem. Na sua anotação está "não estão bem", mas o sentido é de relacionamento entre pessoas.</small></div>
+    <div><b class="en">I thank my lucky stars for him.</b><span>Agradeço aos céus por ele.</span></div>
+    <div><b data-rid="U1-E-04" data-say="I don't know what I'd do without him.">I don't know what I'd do without him.</b><span>Não sei o que faria sem ele.</span></div>
+    <div><b class="en">So what's up?</b><span>Então, o que está acontecendo?</span></div>
+    <div><b class="en">Two heads are better than one.</b><span>Duas cabeças pensam melhor que uma.</span></div>
+    <div><b data-rid="U1-E-01" data-say="put our heads together. figure it out.">put our heads together / figure it out</b><span>pensar juntos / resolver, descobrir</span></div>
+    <div><b data-rid="U1-E-02" data-say="Well, for example, ___">Well, for example…</b><span>Esclarecer um pedido de informação.</span></div>
+    <div><b data-rid="U1-E-03" data-say="Let me think.">Let me think…</b><span>Ganhar tempo para responder.</span></div>
+    <div><b class="en">What a coincidence!</b><span>Quando descobre um interesse em comum.</span></div>
+    <div><b class="en">You look down.</b><span>Você parece pra baixo.</span></div>
+    <div><b class="en">Are you sure?</b><span>Reforça que você quer ajudar.</span></div>
+    <div><b class="en">I appreciate your concern.</b><span>Agradeço a preocupação.</span></div>
+    <div><b class="en">That might cheer you up.</b><span>Isso pode te animar.</span></div>
   </div></section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 1</span></h3>
@@ -481,22 +507,22 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
-    <div><b>You look familiar.</b><span>Seu rosto não me é estranho.</span></div>
-    <div><b>Have we met somewhere before?</b><span>A gente já se conheceu?</span></div>
-    <div><b>As a matter of fact, …</b><span>Na verdade, …</span></div>
-    <div><b>Now I recognize you!</b><span>Agora te reconheci!</span></div>
-    <div><b>By the way, …</b><span>A propósito, …</span></div>
-    <div><b>If you don't mind my asking, …</b><span>Se não se importa que eu pergunte, …</span></div>
-    <div><b>I'd love to show you around!</b><span>Adoraria te mostrar a cidade!</span></div>
-    <div><b>Look me up.</b><span>Me procura / entra em contato.</span></div>
-    <div><b>Don't mention it.</b><span>Imagina, não há de quê.</span></div>
-    <div><b>It's been a long time! / It's been too long!</b><span>Quanto tempo!</span></div>
-    <div><b>Nice to see you again!</b><span>Que bom te ver de novo!</span></div>
-    <div><b>What have you been up to?</b><span>O que você tem feito?</span><small>Não confundir: <i>up to</i> (o que anda fazendo) × <i>up for</i> (a fim de), da Unidade 1.</small></div>
-    <div><b>Listen, I've got to go.</b><span>Olha, preciso ir.</span></div>
-    <div><b>I'd love to catch up some time.</b><span>Adoraria colocar o papo em dia.</span></div>
-    <div><b>Absolutely.</b><span>Com certeza.</span></div>
-    <div><b>I hope you don't mind my asking, but…</b><span>Espero que não se importe, mas…</span></div>
+    <div><b class="en">You look familiar.</b><span>Seu rosto não me é estranho.</span></div>
+    <div><b class="en">Have we met somewhere before?</b><span>A gente já se conheceu?</span></div>
+    <div><b data-rid="U2-E-01" data-say="As a matter of fact, ___">As a matter of fact, …</b><span>Na verdade, …</span></div>
+    <div><b class="en">Now I recognize you!</b><span>Agora te reconheci!</span></div>
+    <div><b data-rid="U2-E-02" data-say="By the way, ___">By the way, …</b><span>A propósito, …</span></div>
+    <div><b data-rid="U2-E-03" data-say="If you don't mind my asking, ___">If you don't mind my asking, …</b><span>Se não se importa que eu pergunte, …</span></div>
+    <div><b data-rid="U2-E-06" data-say="I'd love to show you around!">I'd love to show you around!</b><span>Adoraria te mostrar a cidade!</span></div>
+    <div><b class="en">Look me up.</b><span>Me procura / entra em contato.</span></div>
+    <div><b class="en">Don't mention it.</b><span>Imagina, não há de quê.</span></div>
+    <div><b data-rid="U2-E-04" data-say="It's been a long time! It's been too long!">It's been a long time! / It's been too long!</b><span>Quanto tempo!</span></div>
+    <div><b class="en">Nice to see you again!</b><span>Que bom te ver de novo!</span></div>
+    <div><b class="en">What have you been up to?</b><span>O que você tem feito?</span><small>Não confundir: <i>up to</i> (o que anda fazendo) × <i>up for</i> (a fim de), da Unidade 1.</small></div>
+    <div><b class="en">Listen, I've got to go.</b><span>Olha, preciso ir.</span></div>
+    <div><b data-rid="U2-E-07" data-say="I'd love to catch up some time.">I'd love to catch up some time.</b><span>Adoraria colocar o papo em dia.</span></div>
+    <div><b class="en">Absolutely.</b><span>Com certeza.</span></div>
+    <div><b data-rid="U2-E-05" data-say="I hope you don't mind my asking, but ___">I hope you don't mind my asking, but…</b><span>Espero que não se importe, mas…</span></div>
   </div></section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 2</span></h3>
@@ -601,20 +627,20 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
-    <div><b>I'm beat.</b><span>Estou morto de cansado.</span></div>
-    <div><b>It's a classic.</b><span>É um clássico: antigo, mas todo mundo ainda gosta.</span></div>
-    <div><b>What the heck!</b><span>Ah, por que não? (não tinha certeza, mas topa)</span><small>Na sua anotação está "heak". O certo é <i>heck</i>.</small></div>
-    <div><b>I could use a good laugh.</b><span>Uma boa risada cairia bem.</span></div>
-    <div><b>Our treat. / My treat.</b><span>É por nossa / minha conta.</span></div>
-    <div><b>We insist. / I insist!</b><span>Fazemos questão. / Faço questão!</span></div>
-    <div><b>The tickets are on me.</b><span>Os ingressos são por minha conta.</span></div>
-    <div><b>That's really not necessary.</b><span>Não precisa, sério. (recusar uma oferta)</span></div>
-    <div><b>That works for me.</b><span>Por mim, tudo bem.</span></div>
-    <div><b>No offense, but…</b><span>Sem querer ofender, mas…</span></div>
-    <div><b>I can't stand…</b><span>Não suporto…</span></div>
-    <div><b>I wouldn't mind seeing…</b><span>Eu até veria…</span></div>
-    <div><b>That's way past my bedtime.</b><span>É muito tarde pra mim.</span></div>
-    <div><b>Have you been here long?</b><span>Faz tempo que você chegou?</span></div>
+    <div><b class="en">I'm beat.</b><span>Estou morto de cansado.</span></div>
+    <div><b class="en">It's a classic.</b><span>É um clássico: antigo, mas todo mundo ainda gosta.</span></div>
+    <div><b class="en">What the heck!</b><span>Ah, por que não? (não tinha certeza, mas topa)</span><small>Na sua anotação está "heak". O certo é <i>heck</i>.</small></div>
+    <div><b class="en">I could use a good laugh.</b><span>Uma boa risada cairia bem.</span></div>
+    <div><b data-rid="U3-E-01" data-say="Our treat. My treat.">Our treat. / My treat.</b><span>É por nossa / minha conta.</span></div>
+    <div><b data-rid="U3-E-02" data-say="We insist. I insist!">We insist. / I insist!</b><span>Fazemos questão. / Faço questão!</span></div>
+    <div><b class="en">The tickets are on me.</b><span>Os ingressos são por minha conta.</span></div>
+    <div><b class="en">That's really not necessary.</b><span>Não precisa, sério. (recusar uma oferta)</span></div>
+    <div><b class="en">That works for me.</b><span>Por mim, tudo bem.</span></div>
+    <div><b data-rid="U3-E-03" data-say="No offense, but ___">No offense, but…</b><span>Sem querer ofender, mas…</span></div>
+    <div><b data-rid="U3-E-04" data-say="I can't stand ___">I can't stand…</b><span>Não suporto…</span></div>
+    <div><b data-rid="U3-E-05" data-say="I wouldn't mind seeing ___">I wouldn't mind seeing…</b><span>Eu até veria…</span></div>
+    <div><b class="en">That's way past my bedtime.</b><span>É muito tarde pra mim.</span></div>
+    <div><b class="en">Have you been here long?</b><span>Faz tempo que você chegou?</span></div>
   </div></section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 3</span></h3>
@@ -717,21 +743,21 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
-    <div><b>I'm with you.</b><span>Concordo com você.</span></div>
-    <div><b>It costs an arm and a leg.</b><span>Custa os olhos da cara.</span></div>
-    <div><b>make small talk</b><span>jogar conversa fora com desconhecidos</span></div>
-    <div><b>I like my privacy.</b><span>Gosto da minha privacidade.</span></div>
-    <div><b>upsides and downsides</b><span>prós e contras</span></div>
-    <div><b>Look at the fine print.</b><span>Leia as letras miúdas (leia com atenção).</span></div>
-    <div><b>a fee</b><span>uma taxa (que o hóspede paga)</span></div>
-    <div><b>Good point.</b><span>Bem lembrado.</span></div>
-    <div><b>It's got a lot of downsides.</b><span>Tem muitos pontos negativos.</span></div>
-    <div><b>Is that all?</b><span>Mais alguma coisa? (mostra que você está disposto a ajudar)</span></div>
-    <div><b>Here you go.</b><span>Aqui está. (ao entregar algo)</span></div>
-    <div><b>By the way, …</b><span>Introduz um assunto novo.</span></div>
-    <div><b>I'll ring that room for you.</b><span>Vou ligar para o quarto.</span></div>
-    <div><b>Would you like to leave a message?</b><span>Quer deixar recado?</span></div>
-    <div><b>Could you spell your last name?</b><span>Pode soletrar seu sobrenome?</span></div>
+    <div><b class="en">I'm with you.</b><span>Concordo com você.</span></div>
+    <div><b class="en">It costs an arm and a leg.</b><span>Custa os olhos da cara.</span></div>
+    <div><b class="en">make small talk</b><span>jogar conversa fora com desconhecidos</span></div>
+    <div><b class="en">I like my privacy.</b><span>Gosto da minha privacidade.</span></div>
+    <div><b class="en">upsides and downsides</b><span>prós e contras</span></div>
+    <div><b class="en">Look at the fine print.</b><span>Leia as letras miúdas (leia com atenção).</span></div>
+    <div><b class="en">a fee</b><span>uma taxa (que o hóspede paga)</span></div>
+    <div><b class="en">Good point.</b><span>Bem lembrado.</span></div>
+    <div><b class="en">It's got a lot of downsides.</b><span>Tem muitos pontos negativos.</span></div>
+    <div><b class="en">Is that all?</b><span>Mais alguma coisa? (mostra que você está disposto a ajudar)</span></div>
+    <div><b class="en">Here you go.</b><span>Aqui está. (ao entregar algo)</span></div>
+    <div><b data-rid="U4-E-01" data-say="By the way, ___">By the way, …</b><span>Introduz um assunto novo.</span></div>
+    <div><b class="en">I'll ring that room for you.</b><span>Vou ligar para o quarto.</span></div>
+    <div><b class="en">Would you like to leave a message?</b><span>Quer deixar recado?</span></div>
+    <div><b class="en">Could you spell your last name?</b><span>Pode soletrar seu sobrenome?</span></div>
   </div></section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 4</span></h3>
@@ -842,23 +868,23 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
-    <div><b>salt and pepper hair</b><span>cabelo grisalho</span></div>
-    <div><b>distinguished / gorgeous</b><span>distinto, elegante / lindo</span></div>
-    <div><b>While we're at it, …</b><span>Já que estamos falando nisso, …</span></div>
-    <div><b>go bald</b><span>ficar careca</span></div>
-    <div><b>I don't care if…</b><span>Não me importo se…</span></div>
-    <div><b>take the plunge</b><span>criar coragem e fazer</span></div>
-    <div><b>Go for it!</b><span>Vai fundo! (apoiar a decisão de alguém)</span></div>
-    <div><b>Excuse me. I'm looking for…</b><span>Chamar o vendedor.</span></div>
-    <div><b>That should be in aisle 4.</b><span>Deve estar no corredor 4.</span></div>
-    <div><b>Let me get you some from the back.</b><span>Vou pegar no estoque.</span></div>
-    <div><b>I appreciate it.</b><span>Agradeço o esforço.</span></div>
-    <div><b>…, if possible.</b><span>…, se possível.</span></div>
-    <div><b>Let me check.</b><span>Deixa eu ver.</span></div>
-    <div><b>That won't work.</b><span>Esse horário não dá.</span></div>
-    <div><b>have a good handle on</b><span>entender bem, ter domínio de</span></div>
-    <div><b>beauty isn't skin deep</b><span>beleza não é só aparência</span></div>
-    <div><b>A picture is worth a thousand words.</b><span>Uma imagem vale mais que mil palavras.</span></div>
+    <div><b class="en">salt and pepper hair</b><span>cabelo grisalho</span></div>
+    <div><b data-rid="U5-E-01" data-say="distinguished. gorgeous.">distinguished / gorgeous</b><span>distinto, elegante / lindo</span></div>
+    <div><b data-rid="U5-E-02" data-say="While we're at it, ___">While we're at it, …</b><span>Já que estamos falando nisso, …</span></div>
+    <div><b class="en">go bald</b><span>ficar careca</span></div>
+    <div><b data-rid="U5-E-03" data-say="I don't care if ___">I don't care if…</b><span>Não me importo se…</span></div>
+    <div><b class="en">take the plunge</b><span>criar coragem e fazer</span></div>
+    <div><b class="en">Go for it!</b><span>Vai fundo! (apoiar a decisão de alguém)</span></div>
+    <div><b data-rid="U5-E-04" data-say="Excuse me. I'm looking for ___">Excuse me. I'm looking for…</b><span>Chamar o vendedor.</span></div>
+    <div><b data-rid="U5-E-05" data-say="That should be in aisle four.">That should be in aisle 4.</b><span>Deve estar no corredor 4.</span></div>
+    <div><b class="en">Let me get you some from the back.</b><span>Vou pegar no estoque.</span></div>
+    <div><b class="en">I appreciate it.</b><span>Agradeço o esforço.</span></div>
+    <div><b data-rid="U5-E-06" data-say="___, if possible.">…, if possible.</b><span>…, se possível.</span></div>
+    <div><b class="en">Let me check.</b><span>Deixa eu ver.</span></div>
+    <div><b class="en">That won't work.</b><span>Esse horário não dá.</span></div>
+    <div><b class="en">have a good handle on</b><span>entender bem, ter domínio de</span></div>
+    <div><b class="en">beauty isn't skin deep</b><span>beleza não é só aparência</span></div>
+    <div><b class="en">A picture is worth a thousand words.</b><span>Uma imagem vale mais que mil palavras.</span></div>
   </div></section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 5</span></h3>
@@ -1192,7 +1218,7 @@ document.getElementById("setup").addEventListener("submit", e => {
 
 // keyboard: 1-4 answer, Enter next (only inside the visible view)
 document.addEventListener("keydown", e => {
-  if(e.target.matches("input,textarea")) return;
+  if(e.target.matches("input,textarea,select")) return;
   const view = document.querySelector(".view:not([hidden])");
   const q = view && [...view.querySelectorAll(".quiz")].find(z => z.getBoundingClientRect().top < innerHeight && z.getBoundingClientRect().bottom > 0);
   if(!q) return;
@@ -1568,6 +1594,154 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   document.getElementById("fs-down").addEventListener("click", () => step(-1));
   document.getElementById("fs-up").addEventListener("click", () => step(1));
   apply();
+})();
+
+// ================= SYNTHESIZED VOICE =================
+// Spec: docs/voz-sintetizada.md · marking rules: docs/convencoes.md §4.
+// Reads ONLY elements marked with data-say (custom text) or class="en" (text as shown).
+// In data-say, "___" is the gap filler ("tananã", decision D-009).
+(function(){
+  const synth = window.speechSynthesis;
+  if(!synth || !window.SpeechSynthesisUtterance) return;          // no TTS here: the 🔊 button stays hidden
+  const $ = id => document.getElementById(id);
+  const body = document.body, tog = $("say-toggle"), cfg = $("say-cfg"), panel = $("say-panel");
+  const selVoice = $("say-voice"), selGap = $("say-gap"), msg = $("say-msg");
+  const GAP_TEXT = { f1: "tah nah NAH", f2: "da da DAH", f3: "ta na nã" };
+  const ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+
+  // ---- preferences (per device) ----
+  const P = { on:false, rate:1, acc:"en-US", voice:"", gap:"f1" };
+  try{ Object.assign(P, JSON.parse(localStorage.getItem("c2-say") || "{}")); }catch(e){}
+  const save = () => { try{ localStorage.setItem("c2-say", JSON.stringify(P)); }catch(e){} };
+
+  // ---- voices ----
+  let voices = [];
+  const norm = l => (l || "").replace("_", "-").toLowerCase();
+  function pickVoice(){
+    const acc = P.acc.toLowerCase();
+    let list = voices.filter(v => norm(v.lang) === acc), fallback = false;
+    if(!list.length){ list = voices.filter(v => norm(v.lang) === "en-us"); fallback = true; }
+    if(!list.length){ list = voices; fallback = true; }
+    return { voice: list.find(v => v.voiceURI === P.voice) || list[0] || null, list, fallback };
+  }
+  function refreshVoices(){
+    voices = synth.getVoices().filter(v => norm(v.lang).startsWith("en"));
+    const { voice, list, fallback } = pickVoice();
+    selVoice.innerHTML = "";
+    list.forEach(v => { const o = document.createElement("option"); o.value = v.voiceURI;
+      o.textContent = v.name + (v.localService ? "" : " (internet)"); selVoice.appendChild(o); });
+    if(voice) selVoice.value = voice.voiceURI;
+    selVoice.disabled = list.length < 2;
+    body.classList.toggle("say-ready", voices.length > 0);
+    msg.textContent = !voices.length ? "Este aparelho não tem voz em inglês. No Android: Configurações → Gerenciamento geral → Saída de texto para fala → Google → Instalar dados de voz → English."
+      : (fallback && P.acc === "en-GB") ? "Sem voz britânica neste aparelho; usando a americana." : "";
+  }
+  synth.addEventListener?.("voiceschanged", refreshVoices);
+  let tries = 0; (function poll(){ refreshVoices(); if(!voices.length && ++tries < 20) setTimeout(poll, 250); })();
+
+  // ---- speaking ----
+  let run = 0, active = [], keep = [];                             // keep: Chrome may drop unreferenced utterances
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function utter(text, rate, pitch){
+    return new Promise(res => {
+      const u = new SpeechSynthesisUtterance(text), { voice } = pickVoice();
+      u.lang = voice ? voice.lang.replace("_", "-") : P.acc;
+      if(voice){ try{ u.voice = voice; }catch(e){} }
+      u.rate = rate; u.pitch = pitch || 1;
+      let done = false; const end = () => { if(!done){ done = true; keep = keep.filter(x => x !== u); res(); } };
+      u.onend = end; u.onerror = end; keep.push(u);
+      setTimeout(end, 2500 + text.length * 140 / rate);          // safety net if the engine never answers
+      synth.speak(u);
+    });
+  }
+  let actx = null;
+  function warm(){                                                // must run inside the tap, or the browser keeps audio muted
+    if(P.gap !== "music") return;
+    try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); }catch(e){}
+  }
+  function tones(){                                               // "ta-na-NÃ" as three notes
+    try{
+      if(!actx) return sleep(760);
+      const t0 = actx.currentTime + 0.02;
+      [[392, 0, .13], [392, .17, .13], [523, .34, .32]].forEach(([f, at, d]) => {
+        const o = actx.createOscillator(), g = actx.createGain(); o.type = "triangle"; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t0 + at); g.gain.linearRampToValueAtTime(.22, t0 + at + .02); g.gain.linearRampToValueAtTime(0, t0 + at + d);
+        o.connect(g).connect(actx.destination); o.start(t0 + at); o.stop(t0 + at + d + .02);
+      });
+    }catch(e){}
+    return sleep(760);
+  }
+  async function gap(){
+    if(P.gap === "pause") return sleep(700 / P.rate);
+    if(P.gap === "music") { await sleep(120); await tones(); return sleep(120); }
+    await sleep(140); await utter(GAP_TEXT[P.gap] || GAP_TEXT.f1, P.rate * 0.9, 1.35); return sleep(140);
+  }
+  async function sayText(text, my){
+    const parts = text.split("___");
+    for(let i = 0; i < parts.length; i++){
+      const p = parts[i].replace(/\s+/g, " ").trim().replace(/^[,;]\s*/, "");
+      if(p && my === run) await utter(p, P.rate);
+      if(i < parts.length - 1 && my === run) await gap();
+    }
+  }
+  const textOf = el => el.dataset.say || el.dataset.sayText || "";
+  function light(el){ active.forEach(e => e.classList.remove("speaking")); active = el ? [el] : []; el && el.classList.add("speaking"); }
+  function stop(){ run++; synth.cancel(); light(null); document.querySelectorAll(".saybar .btn").forEach(b => b.textContent = "▶ Ouvir a lista"); }
+  async function speakEls(els, my, pauseMs){
+    synth.cancel(); await sleep(60);                              // Chrome needs a beat after cancel()
+    for(const el of els){
+      if(my !== run) return;
+      light(el); el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      await sayText(textOf(el), my);
+      if(pauseMs && my === run) await sleep(pauseMs / P.rate);
+    }
+    if(my === run) light(null);
+  }
+
+  // ---- mark up the page: one icon per marked element, one "Ouvir a lista" per block ----
+  const marked = [...document.querySelectorAll("[data-say], .en")];
+  marked.forEach(el => {
+    if(!el.dataset.say) el.dataset.sayText = el.textContent.replace(/\s+/g, " ").trim();
+    const b = document.createElement("button"); b.type = "button"; b.className = "say"; b.innerHTML = ICON;
+    b.setAttribute("aria-label", "Ouvir: " + textOf(el).replace(/___/g, "…"));
+    b.addEventListener("click", e => {
+      e.stopPropagation(); warm();
+      const again = active[0] === el; stop(); if(again) return;
+      speakEls([el], run, 0);
+    });
+    el.appendChild(b);
+  });
+  document.querySelectorAll(".phr").forEach(block => {
+    const items = [...block.querySelectorAll("[data-say], .en")]; if(!items.length) return;
+    const bar = document.createElement("div"); bar.className = "saybar";
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = "▶ Ouvir a lista";
+    b.addEventListener("click", () => {
+      warm(); const playing = b.textContent.startsWith("■"); stop(); if(playing) return;
+      b.textContent = "■ Parar"; const my = run;
+      speakEls(items, my, 700).then(() => { if(my === run) b.textContent = "▶ Ouvir a lista"; });
+    });
+    bar.appendChild(b); block.before(bar);
+  });
+
+  // ---- controls ----
+  function paint(){
+    body.classList.toggle("say-on", P.on);
+    tog.setAttribute("aria-pressed", String(P.on));
+    tog.title = P.on ? "Modo ouvir ligado: toque para desligar" : "Modo ouvir: ligar a leitura em voz das frases em inglês";
+    cfg.hidden = !P.on; if(!P.on){ panel.hidden = true; cfg.setAttribute("aria-expanded", "false"); }
+    panel.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rate === P.rate)));
+    panel.querySelectorAll("[data-acc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.acc === P.acc)));
+    selGap.value = P.gap;
+  }
+  tog.hidden = false;
+  tog.addEventListener("click", () => { P.on = !P.on; if(!P.on) stop(); save(); paint(); });
+  cfg.addEventListener("click", () => { panel.hidden = !panel.hidden; cfg.setAttribute("aria-expanded", String(!panel.hidden)); });
+  panel.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { P.rate = +b.dataset.rate; save(); paint(); }));
+  panel.querySelectorAll("[data-acc]").forEach(b => b.addEventListener("click", () => { P.acc = b.dataset.acc; P.voice = ""; save(); paint(); refreshVoices(); }));
+  selVoice.addEventListener("change", () => { P.voice = selVoice.value; save(); });
+  selGap.addEventListener("change", () => { P.gap = selGap.value; save(); });
+  $("say-test").addEventListener("click", () => { warm(); stop(); const my = run; synth.cancel(); sleep(60).then(() => sayText("I can't stand ___ movies.", my)); });
+  paint();
 })();
 
 // routing
