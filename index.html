@@ -54,7 +54,8 @@ nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;paddi
 nav.tabs .tablist{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
 .prefs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .prefs .ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.125rem;line-height:1;cursor:pointer;text-decoration:none;padding:0}
-.prefs .ico:hover{border-color:var(--accent)}
+.prefs .ico:hover:not(:disabled){border-color:var(--accent)}
+.prefs .ico:disabled{opacity:.35;cursor:default}
 .prefs .star{color:var(--accent)}
 .prefs .star[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .prefs .seg button{min-height:38px;min-width:42px}
@@ -150,12 +151,12 @@ details.vocab summary span{font-family:var(--mono);font-size:0.75rem;font-weight
 .qtext{font-size:1.1875rem;font-weight:600;line-height:1.45}
 .blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ink);margin:0 2px}
 .opts{display:grid;gap:8px}
-.opts button{font:inherit;font-size:1.0625rem;text-align:left;padding:11px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:baseline}
-.opts button kbd{font-family:var(--mono);font-size:0.75rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--card)}
-.opts button:hover:not(:disabled){border-color:var(--accent)}
-.opts button:disabled{cursor:default}
-.opts button.ok{border-color:var(--ok);background:var(--ok-soft)}
-.opts button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opts button.opt{font:inherit;font-size:1.0625rem;text-align:left;padding:11px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opts button.opt kbd{font-family:var(--mono);font-size:0.75rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--card)}
+.opts button.opt:hover:not(:disabled){border-color:var(--accent)}
+.opts button.opt:disabled{cursor:default}
+.opts button.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opts button.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 .fb{border-radius:8px;padding:12px 14px;font-size:1rem;display:grid;gap:4px}
 .fb.ok{background:var(--ok-soft)} .fb.bad{background:var(--bad-soft)}
 .fb strong{font-family:var(--display)}
@@ -205,11 +206,15 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .lq .sec{font-weight:700;font-size:0.9375rem;margin-top:4px}
 .lq .it{display:grid;gap:6px;border-top:1px dashed var(--line);padding-top:10px}
 .lq .it p{font-size:1rem;font-weight:600}
-.lq .ch{display:flex;flex-wrap:wrap;gap:6px}
-.lq .ch button{font:inherit;font-size:0.9375rem;padding:6px 12px;border-radius:7px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
-.lq .ch button:hover:not(:disabled){border-color:var(--accent)}
-.lq .ch button.ok{border-color:var(--ok);background:var(--ok-soft)}
-.lq .ch button.bad{border-color:var(--bad);background:var(--bad-soft)}
+.lq .ch{display:flex;flex-wrap:wrap;gap:6px 10px}
+.optrow{display:flex;align-items:center;gap:8px;min-width:0}
+.opts .optrow > button.opt{flex:1 1 auto;min-width:0}
+.lq .ch .optrow{display:inline-flex}
+.optrow > .say{margin-left:0;flex:none}
+.lq .ch button.opt{font:inherit;font-size:0.9375rem;padding:6px 12px;border-radius:7px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-align:left}
+.lq .ch button.opt:hover:not(:disabled){border-color:var(--accent)}
+.lq .ch button.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.lq .ch button.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 .lq .why{font-size:0.9062rem;color:var(--muted)}
 .lq .why b{color:var(--ok)}
 .cl{display:grid;gap:6px}
@@ -241,7 +246,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   .wl{padding:0 16px 14px}
   details.vocab summary{padding:13px 16px}
   .unit-head{padding-left:12px}
-  .opts button{padding:12px}
+  .opts button.opt{padding:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -281,7 +286,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   <div class="row"><span class="lbl">Sotaque</span><div class="seg"><button type="button" data-acc="en-US" aria-pressed="true">Americano</button><button type="button" data-acc="en-GB" aria-pressed="false">Britânico</button></div></div>
   <div class="row"><label class="lbl" for="say-voice">Voz</label><select id="say-voice"></select></div>
   <div class="row"><label class="lbl" for="say-gap">Lacuna</label><select id="say-gap">
-   <option value="f1">Falada: tah nah NAH</option><option value="f2">Falada: da da DAH</option><option value="f3">Falada: ta na nã</option>
+   <option value="blank">blank</option><option value="blankq">blank? (subindo)</option><option value="dada">da da DAH</option><option value="hmm">hmm hmm</option>
    <option value="music">Musical (três notas)</option><option value="pause">Só pausa</option></select></div>
   <div class="row"><button type="button" class="btn" id="say-test">Testar</button><span class="best" id="say-msg" aria-live="polite"></span></div>
  </div>
@@ -293,7 +298,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <section class="view" id="v-u1">
   <div class="unit-head">
     <p class="eyebrow">Unidade 1 · livro p. 1–12</p>
-    <h2>Making New Friends</h2>
+    <h2 class="en">Making New Friends</h2>
     <p>Conhecer alguém · animar um amigo · diferenças entre irmãos · tipos de amizade</p>
   </div>
 
@@ -303,11 +308,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>Gerúndio ou infinitivo depois de um verbo?</h4>
       <p><b>Gerúndio</b> = verbo + <mark>-ing</mark> funcionando como substantivo. <b>Infinitivo</b> = <mark>to</mark> + verbo. Qual usar depende do verbo que vem antes, e isso precisa ser decorado.</p>
       <div class="cols3">
-        <div><h5>Só -ing</h5><p>avoid, discuss, dislike, don't mind, enjoy, feel like, keep, practice, quit, suggest</p></div>
-        <div><h5>Só to + verbo</h5><p>agree, choose, decide, expect, hope, learn, need, seem, want, wish, would like</p></div>
-        <div><h5>Os dois</h5><p>begin, can't stand, continue, hate, like, love, prefer, start, try</p></div>
+        <div><h5>Só -ing</h5><p class="en">avoid, discuss, dislike, don't mind, enjoy, feel like, keep, practice, quit, suggest</p></div>
+        <div><h5>Só to + verbo</h5><p class="en">agree, choose, decide, expect, hope, learn, need, seem, want, wish, would like</p></div>
+        <div><h5>Os dois</h5><p class="en">begin, can't stand, continue, hate, like, love, prefer, start, try</p></div>
       </div>
-      <div class="ex"><span>She enjoys <mark>making</mark> new friends.</span><span>He wants <mark>to make</mark> a lot of new friends.</span><span>I love <mark>to talk</mark> / I love <mark>talking</mark>. (os dois certos)</span></div>
+      <div class="ex"><span class="en">She enjoys <mark>making</mark> new friends.</span><span class="en">He wants <mark>to make</mark> a lot of new friends.</span><span data-rid="U1-G-01" data-say="I love to talk. I love talking.">I love <mark>to talk</mark> / I love <mark>talking</mark>. (os dois certos)</span></div>
       <p class="tip"><b>Dica:</b> os verbos de infinitivo quase sempre apontam para algo que ainda vai acontecer (want, hope, decide, need, would like). Os de -ing falam de uma atividade em si (enjoy, avoid, keep, practice, quit).</p>
     </article>
 
@@ -315,69 +320,69 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>Depois de preposição, sempre -ing</h4>
       <p>Se a palavra antes do verbo é uma preposição (<i>about, of, with, for, in, to</i>), o verbo vai para o <mark>-ing</mark>. Nunca infinitivo.</p>
       <div class="cols3">
-        <div><h5>Adjetivo + preposição</h5><p>angry about, crazy about, excited about, happy about, unhappy about, sad about, upset about, afraid of, sick and tired of, bored with</p></div>
-        <div><h5>Verbo + preposição</h5><p>complain about, talk about, think about, worry about, apologize for, believe in, object to</p></div>
+        <div><h5>Adjetivo + preposição</h5><p class="en">angry about, crazy about, excited about, happy about, unhappy about, sad about, upset about, afraid of, sick and tired of, bored with</p></div>
+        <div><h5>Verbo + preposição</h5><p class="en">complain about, talk about, think about, worry about, apologize for, believe in, object to</p></div>
       </div>
-      <div class="ex"><span>I'm crazy about <mark>cooking</mark>.</span><span>They apologized for <mark>being</mark> late.</span><span>What about <mark>going</mark> to a movie instead of <mark>staying</mark> home?</span></div>
-      <p class="warn"><b>Pegadinha: object to</b> Aqui o <i>to</i> é preposição, não parte do infinitivo. ✓ She doesn't object to <mark>staying</mark> late. ✗ object to stay</p>
+      <div class="ex"><span class="en">I'm crazy about <mark>cooking</mark>.</span><span class="en">They apologized for <mark>being</mark> late.</span><span class="en">What about <mark>going</mark> to a movie instead of <mark>staying</mark> home?</span></div>
+      <p class="warn" data-rid="U1-G-02" data-say="She doesn't object to staying late."><b>Pegadinha: object to</b> Aqui o <i>to</i> é preposição, não parte do infinitivo. ✓ She doesn't object to <mark>staying</mark> late. ✗ object to stay</p>
     </article>
 
     <article class="rule">
       <h4>Forma negativa</h4>
       <p>O <b>not</b> vem antes do gerúndio ou antes do <i>to</i>.</p>
-      <div class="ex"><span>He's unhappy about <mark>not spending</mark> time with his kids.</span><span>She decided <mark>not to go</mark> to the party.</span></div>
+      <div class="ex"><span class="en">He's unhappy about <mark>not spending</mark> time with his kids.</span><span class="en">She decided <mark>not to go</mark> to the party.</span></div>
       <p class="warn"><b>Errado:</b> decided to not going · decided don't go</p>
     </article>
 
     <article class="rule">
       <h4>Ortografia do -ing</h4>
       <ul>
-        <li>Termina em <b>-e</b> mudo: tira o e. make → <mark>making</mark>, exercise → <mark>exercising</mark></li>
-        <li>Consoante + vogal + consoante, sílaba tônica: dobra. run → <mark>running</mark>, get → <mark>getting</mark>, shop → <mark>shopping</mark></li>
-        <li>Termina em <b>-ie</b>: vira y. lie → <mark>lying</mark></li>
-        <li><b>-ee</b> fica igual: see → seeing</li>
+        <li data-rid="U1-G-03" data-say="make, making. exercise, exercising.">Termina em <b>-e</b> mudo: tira o e. make → <mark>making</mark>, exercise → <mark>exercising</mark></li>
+        <li data-rid="U1-G-04" data-say="run, running. get, getting. shop, shopping.">Consoante + vogal + consoante, sílaba tônica: dobra. run → <mark>running</mark>, get → <mark>getting</mark>, shop → <mark>shopping</mark></li>
+        <li data-rid="U1-G-05" data-say="lie, lying.">Termina em <b>-ie</b>: vira y. lie → <mark>lying</mark></li>
+        <li data-rid="U1-G-06" data-say="see, seeing."><b>-ee</b> fica igual: see → seeing</li>
       </ul>
-      <p class="tip"><b>Atividades com go + -ing:</b> go shopping, go swimming, go fishing, go sightseeing.</p>
+      <p class="tip" data-rid="U1-G-07" data-say="go shopping. go swimming. go fishing. go sightseeing."><b>Atividades com go + -ing:</b> go shopping, go swimming, go fishing, go sightseeing.</p>
     </article>
   </div></section>
 
   <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Tipos de amigos <span>p. 10</span></summary><div class="wl">
-      <div><b>an acquaintance</b><i>um conhecido</i></div>
-      <div><b>a close friend</b><i>amigo próximo</i></div>
-      <div><b>a best friend</b><i>melhor amigo</i></div>
-      <div><b>a fair-weather friend</b><i>amigo só das horas boas</i></div>
-      <div><b>a soul mate</b><i>alma gêmea</i></div>
-      <div><b>a social-media friend</b><i>amigo de rede social</i></div>
-      <div><b>a family friend</b><i>amigo da família</i></div>
-      <div><b>a secret</b><i>um segredo</i></div>
-      <div><b>in confidence</b><i>em confiança, em segredo</i></div>
-      <div><b>trust</b><i>confiar</i></div>
-      <div><b>betray</b><i>trair</i></div>
-      <div><b>find out</b><i>descobrir (algo que não sabia)</i></div>
+      <div><b class="en">an acquaintance</b><i>um conhecido</i></div>
+      <div><b class="en">a close friend</b><i>amigo próximo</i></div>
+      <div><b class="en">a best friend</b><i>melhor amigo</i></div>
+      <div><b class="en">a fair-weather friend</b><i>amigo só das horas boas</i></div>
+      <div><b class="en">a soul mate</b><i>alma gêmea</i></div>
+      <div><b class="en">a social-media friend</b><i>amigo de rede social</i></div>
+      <div><b class="en">a family friend</b><i>amigo da família</i></div>
+      <div><b class="en">a secret</b><i>um segredo</i></div>
+      <div><b class="en">in confidence</b><i>em confiança, em segredo</i></div>
+      <div><b class="en">trust</b><i>confiar</i></div>
+      <div><b class="en">betray</b><i>trair</i></div>
+      <div><b class="en">find out</b><i>descobrir (algo que não sabia)</i></div>
     </div></details>
     <details class="vocab"><summary>Ordem de nascimento e personalidade <span>p. 2, 8–9</span></summary><div class="wl">
-      <div><b>an extrovert / an introvert</b><i>extrovertido / introvertido</i></div>
-      <div><b>siblings</b><i>irmãos (em geral)</i></div>
-      <div><b>birth order</b><i>ordem de nascimento</i></div>
-      <div><b>the first child / an only child</b><i>primogênito / filho único</i></div>
-      <div><b>the middle child</b><i>filho do meio</i></div>
-      <div><b>the baby</b><i>o caçula</i></div>
-      <div><b>self-critical</b><i>autocrítico</i></div>
-      <div><b>a rebel</b><i>rebelde</i></div>
-      <div><b>a clown</b><i>palhaço, engraçado</i></div>
-      <div><b>jealous of</b><i>com ciúme / inveja de</i></div>
-      <div><b>play by the rules</b><i>seguir as regras</i></div>
-      <div><b>seek excitement / peace</b><i>buscar emoção / paz</i></div>
-      <div><b>keep ideas to themselves</b><i>guardar as ideias para si</i></div>
+      <div><b data-rid="U1-V-01" data-say="an extrovert. an introvert.">an extrovert / an introvert</b><i>extrovertido / introvertido</i></div>
+      <div><b class="en">siblings</b><i>irmãos (em geral)</i></div>
+      <div><b class="en">birth order</b><i>ordem de nascimento</i></div>
+      <div><b data-rid="U1-V-02" data-say="the first child. an only child.">the first child / an only child</b><i>primogênito / filho único</i></div>
+      <div><b class="en">the middle child</b><i>filho do meio</i></div>
+      <div><b class="en">the baby</b><i>o caçula</i></div>
+      <div><b class="en">self-critical</b><i>autocrítico</i></div>
+      <div><b class="en">a rebel</b><i>rebelde</i></div>
+      <div><b class="en">a clown</b><i>palhaço, engraçado</i></div>
+      <div><b class="en">jealous of</b><i>com ciúme / inveja de</i></div>
+      <div><b class="en">play by the rules</b><i>seguir as regras</i></div>
+      <div><b data-rid="U1-V-03" data-say="seek excitement. seek peace.">seek excitement / peace</b><i>buscar emoção / paz</i></div>
+      <div><b class="en">keep ideas to themselves</b><i>guardar as ideias para si</i></div>
     </div></details>
     <details class="vocab"><summary>Hobbies <span>p. 5</span></summary><div class="wl">
-      <div><b>repairing motorcycles</b><i>consertar motos</i></div>
-      <div><b>gardening</b><i>jardinagem</i></div>
-      <div><b>playing video games</b><i>jogar videogame</i></div>
-      <div><b>baking</b><i>fazer bolos, pães</i></div>
-      <div><b>collecting coins</b><i>colecionar moedas</i></div>
+      <div><b class="en">repairing motorcycles</b><i>consertar motos</i></div>
+      <div><b class="en">gardening</b><i>jardinagem</i></div>
+      <div><b class="en">playing video games</b><i>jogar videogame</i></div>
+      <div><b class="en">baking</b><i>fazer bolos, pães</i></div>
+      <div><b class="en">collecting coins</b><i>colecionar moedas</i></div>
     </div></details>
   </div></section>
 
@@ -414,7 +419,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <section class="view" id="v-u2" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 2 · livro p. 13–24</p>
-    <h2>Sharing Life Experiences</h2>
+    <h2 class="en">Sharing Life Experiences</h2>
     <p>Reencontrar um velho amigo · sugerir passeios · costumes de cumprimento · uma experiência marcante</p>
   </div>
 
@@ -423,22 +428,22 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <article class="rule">
       <h4>Simple past × present perfect</h4>
       <p><b>Simple past</b>: o momento está definido (yesterday, last Sunday, in 2015, two days ago).<br><b>Present perfect</b>: aconteceu em algum momento, e quando não importa.</p>
-      <div class="ex"><span>Hana and I <mark>met</mark> at Carla's Café <u>last Sunday</u>.</span><span>Hana and I <mark>have met</mark> at Carla's Café many times.</span></div>
+      <div class="ex"><span class="en">Hana and I <mark>met</mark> at Carla's Café <u>last Sunday</u>.</span><span class="en">Hana and I <mark>have met</mark> at Carla's Café many times.</span></div>
       <p><b>Forma:</b> have / has + particípio passado.</p>
-      <div class="ex"><span>They<mark>'ve called</mark> a few times. · He <mark>hasn't left</mark> the office.</span><span><mark>Has</mark> she <mark>gone</mark> to the airport? Yes, she <mark>has</mark>. / No, she <mark>hasn't</mark>.</span></div>
-      <p class="warn"><b>Cuidado:</b> resposta curta nunca contrai. ✓ Yes, he has. ✗ Yes, he's.</p>
-      <p class="warn"><b>Cuidado:</b> nunca present perfect com tempo definido. ✗ I've seen him yesterday. ✓ I <mark>saw</mark> him yesterday.</p>
+      <div class="ex"><span class="en">They<mark>'ve called</mark> a few times. · He <mark>hasn't left</mark> the office.</span><span data-rid="U2-G-05" data-say="Has she gone to the airport? Yes, she has. No, she hasn't."><mark>Has</mark> she <mark>gone</mark> to the airport? Yes, she <mark>has</mark>. / No, she <mark>hasn't</mark>.</span></div>
+      <p class="warn" data-rid="U2-G-01" data-say="Yes, he has."><b>Cuidado:</b> resposta curta nunca contrai. ✓ Yes, he has. ✗ Yes, he's.</p>
+      <p class="warn" data-rid="U2-G-02" data-say="I saw him yesterday."><b>Cuidado:</b> nunca present perfect com tempo definido. ✗ I've seen him yesterday. ✓ I <mark>saw</mark> him yesterday.</p>
     </article>
 
     <article class="rule">
       <h4>ever, never, before, yet, already</h4>
       <div class="scroll"><table>
         <tr><th>palavra</th><th>uso</th><th>exemplo</th></tr>
-        <tr><td>ever</td><td>pergunta: "alguma vez?"</td><td>Have you <mark>ever</mark> been on a cruise?</td></tr>
-        <tr><td>never</td><td>"nunca" (já é negativo)</td><td>I've <mark>never</mark> tried Thai food.</td></tr>
-        <tr><td>before</td><td>"antes", sempre no fim</td><td>Have you been here <mark>before</mark>?</td></tr>
-        <tr><td>yet</td><td>pergunta ("já?") e negativa ("ainda não"), no fim</td><td>We haven't bought tickets <mark>yet</mark>.</td></tr>
-        <tr><td>already</td><td>afirmativa: "já"</td><td>We've <mark>already</mark> been to the top.</td></tr>
+        <tr><td>ever</td><td>pergunta: "alguma vez?"</td><td class="en">Have you <mark>ever</mark> been on a cruise?</td></tr>
+        <tr><td>never</td><td>"nunca" (já é negativo)</td><td class="en">I've <mark>never</mark> tried Thai food.</td></tr>
+        <tr><td>before</td><td>"antes", sempre no fim</td><td class="en">Have you been here <mark>before</mark>?</td></tr>
+        <tr><td>yet</td><td>pergunta ("já?") e negativa ("ainda não"), no fim</td><td class="en">We haven't bought tickets <mark>yet</mark>.</td></tr>
+        <tr><td>already</td><td>afirmativa: "já"</td><td class="en">We've <mark>already</mark> been to the top.</td></tr>
       </table></div>
       <p class="tip"><b>Posição:</b> ever, never e already ficam antes do particípio. Before e yet vão para o fim.</p>
     </article>
@@ -446,60 +451,60 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <article class="rule">
       <h4>Adjetivos -ing × -ed</h4>
       <p><mark>-ing</mark> = a coisa que <b>causa</b> o sentimento. <mark>-ed</mark> = a pessoa que <b>sente</b>.</p>
-      <div class="ex"><span>The hike was <mark>tiring</mark>. Zack is <mark>tired</mark> now.</span><span>The news was <mark>surprising</mark>. They were <mark>surprised</mark>.</span></div>
-      <p>tiring/tired · depressing/depressed · disappointing/disappointed · confusing/confused · embarrassing/embarrassed · surprising/surprised · terrifying/terrified · amazing/amazed · relaxing/relaxed · boring/bored · exciting/excited · interesting/interested</p>
-      <p class="warn"><b>Atenção:</b> "I'm boring" = eu sou chato. "I'm bored" = estou entediado.</p>
+      <div class="ex"><span class="en">The hike was <mark>tiring</mark>. Zack is <mark>tired</mark> now.</span><span class="en">The news was <mark>surprising</mark>. They were <mark>surprised</mark>.</span></div>
+      <p data-rid="U2-G-06" data-say="tiring, tired. depressing, depressed. disappointing, disappointed. confusing, confused. embarrassing, embarrassed. surprising, surprised. terrifying, terrified. amazing, amazed. relaxing, relaxed. boring, bored. exciting, excited. interesting, interested.">tiring/tired · depressing/depressed · disappointing/disappointed · confusing/confused · embarrassing/embarrassed · surprising/surprised · terrifying/terrified · amazing/amazed · relaxing/relaxed · boring/bored · exciting/excited · interesting/interested</p>
+      <p class="warn" data-rid="U2-G-03" data-say="I'm boring. I'm bored."><b>Atenção:</b> "I'm boring" = eu sou chato. "I'm bored" = estou entediado.</p>
     </article>
 
     <article class="rule">
       <h4>Particípios que mais caem</h4>
       <div class="scroll"><table class="verbs">
         <tr><th>verbo</th><th>passado</th><th>particípio</th></tr>
-        <tr><td>be</td><td>was / were</td><td>been</td></tr>
-        <tr><td>do</td><td>did</td><td>done</td></tr>
-        <tr><td>eat</td><td>ate</td><td>eaten</td></tr>
-        <tr><td>go</td><td>went</td><td>gone</td></tr>
-        <tr><td>ride</td><td>rode</td><td>ridden</td></tr>
-        <tr><td>see</td><td>saw</td><td>seen</td></tr>
-        <tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
-        <tr><td>take</td><td>took</td><td>taken</td></tr>
-        <tr><td>write</td><td>wrote</td><td>written</td></tr>
-        <tr><td>fall</td><td>fell</td><td>fallen</td></tr>
-        <tr><td>fly</td><td>flew</td><td>flown</td></tr>
-        <tr><td>get</td><td>got</td><td>gotten</td></tr>
-        <tr><td>know</td><td>knew</td><td>known</td></tr>
-        <tr><td>meet</td><td>met</td><td>met</td></tr>
+        <tr><td>be</td><td>was / were</td><td data-say="be, was, were, been.">been</td></tr>
+        <tr><td>do</td><td>did</td><td data-say="do, did, done.">done</td></tr>
+        <tr><td>eat</td><td>ate</td><td data-say="eat, ate, eaten.">eaten</td></tr>
+        <tr><td>go</td><td>went</td><td data-say="go, went, gone.">gone</td></tr>
+        <tr><td>ride</td><td>rode</td><td data-say="ride, rode, ridden.">ridden</td></tr>
+        <tr><td>see</td><td>saw</td><td data-say="see, saw, seen.">seen</td></tr>
+        <tr><td>speak</td><td>spoke</td><td data-say="speak, spoke, spoken.">spoken</td></tr>
+        <tr><td>take</td><td>took</td><td data-say="take, took, taken.">taken</td></tr>
+        <tr><td>write</td><td>wrote</td><td data-say="write, wrote, written.">written</td></tr>
+        <tr><td>fall</td><td>fell</td><td data-say="fall, fell, fallen.">fallen</td></tr>
+        <tr><td>fly</td><td>flew</td><td data-say="fly, flew, flown.">flown</td></tr>
+        <tr><td>get</td><td>got</td><td data-say="get, got, gotten.">gotten</td></tr>
+        <tr><td>know</td><td>knew</td><td data-say="know, knew, known.">known</td></tr>
+        <tr><td>meet</td><td data-say="meet, met, met.">met</td><td data-say="meet, met, met.">met</td></tr>
       </table></div>
-      <p class="tip"><b>Lista completa:</b> livro p. 123. Verbos regulares têm o particípio igual ao passado (walked, tried).</p>
+      <p class="tip" data-rid="U2-G-04" data-say="walk, walked, walked. try, tried, tried."><b>Lista completa:</b> livro p. 123. Verbos regulares têm o particípio igual ao passado (walked, tried).</p>
     </article>
   </div></section>
 
   <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Atividades turísticas <span>p. 14</span></summary><div class="wl">
-      <div><b>take a tour of</b><i>fazer um tour por</i></div>
-      <div><b>climb Mount Fuji</b><i>escalar o Monte Fuji</i></div>
-      <div><b>go sightseeing</b><i>passear, conhecer pontos turísticos</i></div>
-      <div><b>walk along the Great Wall</b><i>caminhar pela Muralha</i></div>
-      <div><b>try Greek food</b><i>experimentar comida grega</i></div>
-      <div><b>go to the top of a skyscraper</b><i>subir ao topo de um arranha-céu</i></div>
-      <div><b>ride a cable car</b><i>andar de bondinho</i></div>
-      <div><b>take pictures of</b><i>tirar fotos de</i></div>
-      <div><b>awesome / terrific</b><i>incrível / excelente</i></div>
-      <div><b>scary</b><i>assustador</i></div>
-      <div><b>scenic</b><i>de paisagem bonita</i></div>
-      <div><b>relaxing</b><i>relaxante</i></div>
+      <div><b class="en">take a tour of</b><i>fazer um tour por</i></div>
+      <div><b class="en">climb Mount Fuji</b><i>escalar o Monte Fuji</i></div>
+      <div><b class="en">go sightseeing</b><i>passear, conhecer pontos turísticos</i></div>
+      <div><b class="en">walk along the Great Wall</b><i>caminhar pela Muralha</i></div>
+      <div><b class="en">try Greek food</b><i>experimentar comida grega</i></div>
+      <div><b class="en">go to the top of a skyscraper</b><i>subir ao topo de um arranha-céu</i></div>
+      <div><b class="en">ride a cable car</b><i>andar de bondinho</i></div>
+      <div><b class="en">take pictures of</b><i>tirar fotos de</i></div>
+      <div><b data-rid="U2-V-01" data-say="awesome. terrific.">awesome / terrific</b><i>incrível / excelente</i></div>
+      <div><b class="en">scary</b><i>assustador</i></div>
+      <div><b class="en">scenic</b><i>de paisagem bonita</i></div>
+      <div><b class="en">relaxing</b><i>relaxante</i></div>
     </div></details>
     <details class="vocab"><summary>Cumprimentos <span>p. 13, 20</span></summary><div class="wl">
-      <div><b>bow</b><i>curvar-se, fazer reverência</i></div>
-      <div><b>shake hands</b><i>apertar as mãos</i></div>
-      <div><b>a firm handshake / a tight grip</b><i>aperto firme / forte</i></div>
-      <div><b>hug</b><i>abraçar</i></div>
-      <div><b>kiss on the cheek</b><i>beijar no rosto</i></div>
-      <div><b>an air kiss</b><i>beijo no ar</i></div>
-      <div><b>a fist bump</b><i>soquinho</i></div>
-      <div><b>a slap on the back</b><i>tapinha nas costas</i></div>
-      <div><b>wave</b><i>acenar</i></div>
+      <div><b class="en">bow</b><i>curvar-se, fazer reverência</i></div>
+      <div><b class="en">shake hands</b><i>apertar as mãos</i></div>
+      <div><b data-rid="U2-V-02" data-say="a firm handshake. a tight grip.">a firm handshake / a tight grip</b><i>aperto firme / forte</i></div>
+      <div><b class="en">hug</b><i>abraçar</i></div>
+      <div><b class="en">kiss on the cheek</b><i>beijar no rosto</i></div>
+      <div><b class="en">an air kiss</b><i>beijo no ar</i></div>
+      <div><b class="en">a fist bump</b><i>soquinho</i></div>
+      <div><b class="en">a slap on the back</b><i>tapinha nas costas</i></div>
+      <div><b class="en">wave</b><i>acenar</i></div>
     </div></details>
   </div>
   <p class="intro">Leitura da p. 20, que pode cair: EUA, aperto de mão curto e firme olhando nos olhos. Turquia, aperto menos forte e mais longo. Paris, 2 beijos; Langeac, 3; Córsega, 5. Itália, <i>air kiss</i>. Japão, reverência, mais profunda para pessoas mais velhas ou chefes. Filipinas, a mão do mais velho é levada à testa. Tailândia e Índia, palmas juntas e uma leve reverência. EUA e Canadá, novos costumes informais como o <i>fist bump</i>.</p>
@@ -538,7 +543,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <section class="view" id="v-u3" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 3 · livro p. 25–36</p>
-    <h2>Talking about Movies</h2>
+    <h2 class="en">Talking about Movies</h2>
     <p>Pedir desculpas pelo atraso · escolher um filme · dar opinião · o que faz um filme ser bom</p>
   </div>
 
@@ -548,11 +553,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>Present perfect com for e since</h4>
       <p>Para algo que <b>começou no passado e continua agora</b>.</p>
       <div class="cols3">
-        <div><h5>for + duração</h5><p>for three years, for two weeks, for a long time, for a few months, for an hour</p></div>
-        <div><h5>since + ponto de início</h5><p>since 2015, since 7:00, since last month, since I was eight, since they were teenagers</p></div>
+        <div><h5>for + duração</h5><p class="en">for three years, for two weeks, for a long time, for a few months, for an hour</p></div>
+        <div><h5>since + ponto de início</h5><p class="en">since 2015, since 7:00, since last month, since I was eight, since they were teenagers</p></div>
       </div>
-      <div class="ex"><span>I've worked at the bank <mark>for</mark> three years.</span><span>She's worked there <mark>since</mark> 2015.</span><span><mark>How long</mark> have you known Marcy?</span></div>
-      <p class="warn"><b>Cuidado:</b> ✗ They've been here since an hour. ✓ for an hour. Since nunca vem com duração.</p>
+      <div class="ex"><span class="en">I've worked at the bank <mark>for</mark> three years.</span><span class="en">She's worked there <mark>since</mark> 2015.</span><span class="en"><mark>How long</mark> have you known Marcy?</span></div>
+      <p class="warn" data-rid="U3-G-04" data-say="They've been here for an hour."><b>Cuidado:</b> ✗ They've been here since an hour. ✓ for an hour. Since nunca vem com duração.</p>
       <p class="tip"><b>Teste rápido:</b> se cabe "desde" → since. Se cabe "há / durante" → for.</p>
     </article>
 
@@ -560,68 +565,68 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>Outros usos do present perfect</h4>
       <div class="scroll"><table>
         <tr><th>com</th><th>exemplo</th></tr>
-        <tr><td>ordinais</td><td>This is <mark>the second time</mark> we've seen it.</td></tr>
-        <tr><td>superlativos</td><td>It's <mark>the most amazing</mark> film I've <mark>ever</mark> seen.</td></tr>
-        <tr><td>always</td><td>I've <mark>always</mark> wanted to see that movie.</td></tr>
-        <tr><td>recently / just</td><td>We've <mark>just</mark> seen it. Seen any good movies <mark>recently</mark>?</td></tr>
-        <tr><td>still / so far</td><td>I <mark>still</mark> haven't seen it. I've seen it three times <mark>so far</mark>.</td></tr>
+        <tr><td>ordinais</td><td class="en">This is <mark>the second time</mark> we've seen it.</td></tr>
+        <tr><td>superlativos</td><td class="en">It's <mark>the most amazing</mark> film I've <mark>ever</mark> seen.</td></tr>
+        <tr><td>always</td><td class="en">I've <mark>always</mark> wanted to see that movie.</td></tr>
+        <tr><td>recently / just</td><td class="en">We've <mark>just</mark> seen it. Seen any good movies <mark>recently</mark>?</td></tr>
+        <tr><td>still / so far</td><td class="en">I <mark>still</mark> haven't seen it. I've seen it three times <mark>so far</mark>.</td></tr>
       </table></div>
-      <p class="tip"><b>Diferença:</b> <i>still</i> vem antes do haven't. <i>Yet</i> vai no fim: I haven't seen it yet.</p>
+      <p class="tip" data-rid="U3-G-05" data-say="I still haven't seen it. I haven't seen it yet."><b>Diferença:</b> <i>still</i> vem antes do haven't. <i>Yet</i> vai no fim: I haven't seen it yet.</p>
     </article>
 
     <article class="rule">
       <h4>Would rather (preferir)</h4>
       <p><b>would rather + verbo sem to</b>. A contração é <b>'d rather</b>.</p>
-      <div class="ex"><span>I<mark>'d rather see</mark> a new movie.</span><span>I<mark>'d rather not get</mark> stuck in traffic again.</span><span>My wife would rather watch TV <mark>than</mark> go out.</span><span><mark>Would</mark> you <mark>rather</mark> see an action film or a romance?</span></div>
+      <div class="ex"><span class="en">I<mark>'d rather see</mark> a new movie.</span><span class="en">I<mark>'d rather not get</mark> stuck in traffic again.</span><span class="en">My wife would rather watch TV <mark>than</mark> go out.</span><span class="en"><mark>Would</mark> you <mark>rather</mark> see an action film or a romance?</span></div>
       <p><b>Respostas curtas:</b> Yes, I would. / No, I'd rather not.</p>
       <p class="warn"><b>Errado:</b> ✗ Yes, I'd rather. ✗ No, I wouldn't rather. ✗ I'd rather to see.</p>
     </article>
 
     <article class="rule">
       <h4>Prefer × would rather</h4>
-      <div class="ex"><span>I <mark>prefer</mark> watching / to watch comedies. (prefer aceita os dois)</span><span>I <mark>prefer</mark> comedies <mark>to</mark> dramas. (prefer A to B)</span><span>I<mark>'d prefer to</mark> stay home tonight.</span><span>I<mark>'d rather</mark> stay home tonight. (sem to)</span></div>
+      <div class="ex"><span data-rid="U3-G-01" data-say="I prefer watching comedies. I prefer to watch comedies.">I <mark>prefer</mark> watching / to watch comedies. (prefer aceita os dois)</span><span data-rid="U3-G-03" data-say="I prefer comedies to dramas.">I <mark>prefer</mark> comedies <mark>to</mark> dramas. (prefer A to B)</span><span class="en">I<mark>'d prefer to</mark> stay home tonight.</span><span data-rid="U3-G-02" data-say="I'd rather stay home tonight.">I<mark>'d rather</mark> stay home tonight. (sem to)</span></div>
     </article>
   </div></section>
 
   <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Desculpas por atraso <span>p. 28</span></summary><div class="wl">
-      <div><b>I overslept.</b><i>Perdi a hora.</i></div>
-      <div><b>I missed the bus / train / plane.</b><i>Perdi o ônibus / trem / avião.</i></div>
-      <div><b>I couldn't get a taxi.</b><i>Não consegui um táxi.</i></div>
-      <div><b>I couldn't find parking.</b><i>Não achei vaga.</i></div>
-      <div><b>I got stuck in traffic.</b><i>Fiquei preso no trânsito.</i></div>
+      <div><b class="en">I overslept.</b><i>Perdi a hora.</i></div>
+      <div><b data-rid="U3-V-01" data-say="I missed the bus. I missed the train. I missed the plane.">I missed the bus / train / plane.</b><i>Perdi o ônibus / trem / avião.</i></div>
+      <div><b class="en">I couldn't get a taxi.</b><i>Não consegui um táxi.</i></div>
+      <div><b class="en">I couldn't find parking.</b><i>Não achei vaga.</i></div>
+      <div><b class="en">I got stuck in traffic.</b><i>Fiquei preso no trânsito.</i></div>
     </div></details>
     <details class="vocab"><summary>Gêneros de filme <span>p. 26</span></summary><div class="wl">
-      <div><b>an action movie</b><i>ação</i></div>
-      <div><b>a horror movie</b><i>terror</i></div>
-      <div><b>a science-fiction movie</b><i>ficção científica</i></div>
-      <div><b>an animated movie</b><i>animação</i></div>
-      <div><b>a comedy</b><i>comédia</i></div>
-      <div><b>a drama</b><i>drama</i></div>
-      <div><b>a musical</b><i>musical</i></div>
-      <div><b>a documentary</b><i>documentário</i></div>
+      <div><b class="en">an action movie</b><i>ação</i></div>
+      <div><b class="en">a horror movie</b><i>terror</i></div>
+      <div><b class="en">a science-fiction movie</b><i>ficção científica</i></div>
+      <div><b class="en">an animated movie</b><i>animação</i></div>
+      <div><b class="en">a comedy</b><i>comédia</i></div>
+      <div><b class="en">a drama</b><i>drama</i></div>
+      <div><b class="en">a musical</b><i>musical</i></div>
+      <div><b class="en">a documentary</b><i>documentário</i></div>
     </div></details>
     <details class="vocab"><summary>Adjetivos para filmes <span>p. 32</span></summary><div class="wl">
-      <div><b>hilarious</b><i>hilário (muito engraçado)</i></div>
-      <div><b>unforgettable</b><i>inesquecível</i></div>
-      <div><b>thought-provoking</b><i>que faz pensar</i></div>
-      <div><b>romantic</b><i>romântico</i></div>
-      <div><b>silly</b><i>bobo, sem graça</i></div>
-      <div><b>violent</b><i>violento</i></div>
-      <div><b>weird</b><i>estranho</i></div>
-      <div><b>scary / terrifying</b><i>assustador / aterrorizante</i></div>
+      <div><b class="en">hilarious</b><i>hilário (muito engraçado)</i></div>
+      <div><b class="en">unforgettable</b><i>inesquecível</i></div>
+      <div><b class="en">thought-provoking</b><i>que faz pensar</i></div>
+      <div><b class="en">romantic</b><i>romântico</i></div>
+      <div><b class="en">silly</b><i>bobo, sem graça</i></div>
+      <div><b class="en">violent</b><i>violento</i></div>
+      <div><b class="en">weird</b><i>estranho</i></div>
+      <div><b data-rid="U3-V-02" data-say="scary. terrifying.">scary / terrifying</b><i>assustador / aterrorizante</i></div>
     </div></details>
     <details class="vocab"><summary>Fazer cinema <span>p. 34–35</span></summary><div class="wl">
-      <div><b>screenplay</b><i>roteiro</i></div>
-      <div><b>screenwriter</b><i>roteirista</i></div>
-      <div><b>characters</b><i>personagens</i></div>
-      <div><b>director</b><i>diretor</i></div>
-      <div><b>cinematographer</b><i>diretor de fotografia</i></div>
-      <div><b>special effects</b><i>efeitos especiais</i></div>
-      <div><b>audiences</b><i>o público</i></div>
-      <div><b>performance</b><i>atuação</i></div>
-      <div><b>close-up</b><i>close, plano fechado</i></div>
+      <div><b class="en">screenplay</b><i>roteiro</i></div>
+      <div><b class="en">screenwriter</b><i>roteirista</i></div>
+      <div><b class="en">characters</b><i>personagens</i></div>
+      <div><b class="en">director</b><i>diretor</i></div>
+      <div><b class="en">cinematographer</b><i>diretor de fotografia</i></div>
+      <div><b class="en">special effects</b><i>efeitos especiais</i></div>
+      <div><b class="en">audiences</b><i>o público</i></div>
+      <div><b class="en">performance</b><i>atuação</i></div>
+      <div><b class="en">close-up</b><i>close, plano fechado</i></div>
     </div></details>
   </div></section>
 
@@ -656,7 +661,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <section class="view" id="v-u4" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 4 · livro p. 37–48</p>
-    <h2>Away from Home</h2>
+    <h2 class="en">Away from Home</h2>
     <p>Recados por telefone · check-in e check-out · pedir serviços no hotel · escolher hospedagem</p>
   </div>
 
@@ -665,8 +670,8 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <article class="rule">
       <h4>Futuro com will</h4>
       <p><b>will / won't + verbo sem to</b>. Igual para todas as pessoas: sem -s na 3ª pessoa.</p>
-      <div class="ex"><span>She<mark>'ll call</mark> back tomorrow. · We <mark>won't be</mark> at the meeting.</span><span><mark>Will</mark> you <mark>meet</mark> us? Yes, we will. / No, we won't.</span><span>Who <mark>will call</mark> her parents? · Who will Bella call?</span></div>
-      <p class="warn"><b>Cuidado:</b> na resposta curta afirmativa, nada de contração. ✓ Yes, I will. ✗ Yes, I'll.</p>
+      <div class="ex"><span class="en">She<mark>'ll call</mark> back tomorrow. · We <mark>won't be</mark> at the meeting.</span><span data-rid="U4-G-04" data-say="Will you meet us? Yes, we will. No, we won't."><mark>Will</mark> you <mark>meet</mark> us? Yes, we will. / No, we won't.</span><span class="en">Who <mark>will call</mark> her parents? · Who will Bella call?</span></div>
+      <p class="warn" data-rid="U4-G-01" data-say="Yes, I will."><b>Cuidado:</b> na resposta curta afirmativa, nada de contração. ✓ Yes, I will. ✗ Yes, I'll.</p>
       <p class="warn"><b>Errado:</b> ✗ She will calls. ✗ He will to call.</p>
     </article>
 
@@ -674,11 +679,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>Outras formas de futuro</h4>
       <div class="scroll"><table>
         <tr><th>forma</th><th>quando</th><th>exemplo</th></tr>
-        <tr><td>will</td><td>decisão na hora, promessa, oferta, previsão</td><td>I<mark>'ll get</mark> it!</td></tr>
-        <tr><td>be going to</td><td>plano já decidido, previsão com evidência</td><td>I<mark>'m going to call</mark> again at 2:00.</td></tr>
-        <tr><td>present continuous</td><td>compromisso marcado</td><td>They<mark>'re meeting</mark> at noon.</td></tr>
-        <tr><td>simple present</td><td>horários fixos</td><td>Our flight <mark>leaves</mark> in an hour.</td></tr>
-        <tr><td>can / should / have to</td><td>com sentido de futuro</td><td>You <mark>can</mark> check in tomorrow. Will I <mark>have to</mark> come in early?</td></tr>
+        <tr><td>will</td><td>decisão na hora, promessa, oferta, previsão</td><td class="en">I<mark>'ll get</mark> it!</td></tr>
+        <tr><td>be going to</td><td>plano já decidido, previsão com evidência</td><td class="en">I<mark>'m going to call</mark> again at 2:00.</td></tr>
+        <tr><td>present continuous</td><td>compromisso marcado</td><td class="en">They<mark>'re meeting</mark> at noon.</td></tr>
+        <tr><td>simple present</td><td>horários fixos</td><td class="en">Our flight <mark>leaves</mark> in an hour.</td></tr>
+        <tr><td>can / should / have to</td><td>com sentido de futuro</td><td class="en">You <mark>can</mark> check in tomorrow. Will I <mark>have to</mark> come in early?</td></tr>
       </table></div>
     </article>
 
@@ -687,57 +692,57 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <p>Oração com <b>if</b> (condição) + oração de resultado.</p>
       <div class="scroll"><table>
         <tr><th>tipo</th><th>forma</th><th>exemplo</th></tr>
-        <tr><td>fato, sempre acontece</td><td>if + presente, presente</td><td>If you <mark>reserve</mark> a suite, you <mark>get</mark> a living room.</td></tr>
-        <tr><td>resultado futuro</td><td>if + presente, will + verbo</td><td>If he <mark>calls</mark> before noon, she<mark>'ll</mark> still <mark>be</mark> home.</td></tr>
+        <tr><td>fato, sempre acontece</td><td>if + presente, presente</td><td class="en">If you <mark>reserve</mark> a suite, you <mark>get</mark> a living room.</td></tr>
+        <tr><td>resultado futuro</td><td>if + presente, will + verbo</td><td class="en">If he <mark>calls</mark> before noon, she<mark>'ll</mark> still <mark>be</mark> home.</td></tr>
       </table></div>
-      <p class="warn"><b>Regra de ouro:</b> nunca will na parte do if. ✗ If you will check your voicemail… ✓ If you <mark>check</mark> your voicemail, you'll hear the message.</p>
-      <p class="tip"><b>Vírgula:</b> quando o if vem primeiro, use vírgula. As partes podem trocar de lugar sem mudar o sentido: I'll have dinner in the hotel if the restaurant is still open.</p>
+      <p class="warn" data-rid="U4-G-02" data-say="If you check your voicemail, you'll hear the message."><b>Regra de ouro:</b> nunca will na parte do if. ✗ If you will check your voicemail… ✓ If you <mark>check</mark> your voicemail, you'll hear the message.</p>
+      <p class="tip" data-rid="U4-G-03" data-say="I'll have dinner in the hotel if the restaurant is still open."><b>Vírgula:</b> quando o if vem primeiro, use vírgula. As partes podem trocar de lugar sem mudar o sentido: I'll have dinner in the hotel if the restaurant is still open.</p>
     </article>
   </div></section>
 
   <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Hospedagem, quartos e camas <span>p. 37, 42</span></summary><div class="wl">
-      <div><b>a youth hostel</b><i>albergue</i></div>
-      <div><b>a short-term vacation rental</b><i>aluguel por temporada</i></div>
-      <div><b>a bed and breakfast (B&amp;B)</b><i>pousada com café da manhã</i></div>
-      <div><b>a campground</b><i>área de camping</i></div>
-      <div><b>a single / double room</b><i>quarto de solteiro / casal ou duplo</i></div>
-      <div><b>a suite</b><i>suíte (com sala de estar)</i></div>
-      <div><b>a twin bed</b><i>cama de solteiro</i></div>
-      <div><b>a queen-size / king-size bed</b><i>cama queen / king</i></div>
-      <div><b>a rollaway bed</b><i>cama extra dobrável, com rodinhas</i></div>
+      <div><b class="en">a youth hostel</b><i>albergue</i></div>
+      <div><b class="en">a short-term vacation rental</b><i>aluguel por temporada</i></div>
+      <div><b data-rid="U4-V-01" data-say="a bed and breakfast. B and B.">a bed and breakfast (B&amp;B)</b><i>pousada com café da manhã</i></div>
+      <div><b class="en">a campground</b><i>área de camping</i></div>
+      <div><b data-rid="U4-V-02" data-say="a single room. a double room.">a single / double room</b><i>quarto de solteiro / casal ou duplo</i></div>
+      <div><b class="en">a suite</b><i>suíte (com sala de estar)</i></div>
+      <div><b class="en">a twin bed</b><i>cama de solteiro</i></div>
+      <div><b data-rid="U4-V-03" data-say="a queen-size bed. a king-size bed.">a queen-size / king-size bed</b><i>cama queen / king</i></div>
+      <div><b class="en">a rollaway bed</b><i>cama extra dobrável, com rodinhas</i></div>
     </div></details>
     <details class="vocab"><summary>Instalações e comodidades <span>p. 38</span></summary><div class="wl">
-      <div><b>a fitness center</b><i>academia</i></div>
-      <div><b>a pool / a sauna</b><i>piscina / sauna</i></div>
-      <div><b>a gift shop</b><i>loja de souvenirs</i></div>
-      <div><b>a business center</b><i>centro de negócios</i></div>
-      <div><b>a concierge</b><i>concierge (ajuda com reservas e informações)</i></div>
-      <div><b>extra towels</b><i>toalhas extras</i></div>
-      <div><b>hangers / skirt hangers</b><i>cabides / cabides de saia</i></div>
-      <div><b>a bathrobe</b><i>roupão</i></div>
-      <div><b>a hair dryer</b><i>secador de cabelo</i></div>
-      <div><b>a safe</b><i>cofre</i></div>
-      <div><b>a minibar</b><i>frigobar</i></div>
-      <div><b>an iron and ironing board</b><i>ferro e tábua de passar</i></div>
+      <div><b class="en">a fitness center</b><i>academia</i></div>
+      <div><b data-rid="U4-V-04" data-say="a pool. a sauna.">a pool / a sauna</b><i>piscina / sauna</i></div>
+      <div><b class="en">a gift shop</b><i>loja de souvenirs</i></div>
+      <div><b class="en">a business center</b><i>centro de negócios</i></div>
+      <div><b class="en">a concierge</b><i>concierge (ajuda com reservas e informações)</i></div>
+      <div><b class="en">extra towels</b><i>toalhas extras</i></div>
+      <div><b data-rid="U4-V-05" data-say="hangers. skirt hangers.">hangers / skirt hangers</b><i>cabides / cabides de saia</i></div>
+      <div><b class="en">a bathrobe</b><i>roupão</i></div>
+      <div><b class="en">a hair dryer</b><i>secador de cabelo</i></div>
+      <div><b class="en">a safe</b><i>cofre</i></div>
+      <div><b class="en">a minibar</b><i>frigobar</i></div>
+      <div><b class="en">an iron and ironing board</b><i>ferro e tábua de passar</i></div>
     </div></details>
     <details class="vocab"><summary>Recados por telefone <span>p. 40</span></summary><div class="wl">
-      <div><b>an answering machine</b><i>secretária eletrônica</i></div>
-      <div><b>a greeting</b><i>mensagem gravada de saudação</i></div>
-      <div><b>a voicemail</b><i>recado de voz deixado</i></div>
-      <div><b>an answering service</b><i>serviço que atende e repassa recados</i></div>
-      <div><b>an operator</b><i>telefonista</i></div>
+      <div><b class="en">an answering machine</b><i>secretária eletrônica</i></div>
+      <div><b class="en">a greeting</b><i>mensagem gravada de saudação</i></div>
+      <div><b class="en">a voicemail</b><i>recado de voz deixado</i></div>
+      <div><b class="en">an answering service</b><i>serviço que atende e repassa recados</i></div>
+      <div><b class="en">an operator</b><i>telefonista</i></div>
     </div></details>
     <details class="vocab"><summary>Pedir serviços no hotel <span>p. 44</span></summary><div class="wl">
-      <div><b>I'd like to order room service.</b><i>pedir comida no quarto</i></div>
-      <div><b>Could someone please take away the dishes?</b><i>recolher a louça</i></div>
-      <div><b>I'd like a wake-up call, please.</b><i>serviço de despertar</i></div>
-      <div><b>Could someone please pick up the laundry?</b><i>buscar a roupa para lavar</i></div>
-      <div><b>Could someone please make up the room?</b><i>arrumar o quarto</i></div>
-      <div><b>Could we get some extra pillows?</b><i>travesseiros extras</i></div>
-      <div><b>… isn't working / is broken / is clogged</b><i>não funciona / quebrado / entupido</i></div>
-      <div><b>… is making a weird sound</b><i>fazendo um barulho estranho</i></div>
+      <div><b data-rid="U4-V-08" data-say="I'd like to order room service.">I'd like to order room service.</b><i>pedir comida no quarto</i></div>
+      <div><b class="en">Could someone please take away the dishes?</b><i>recolher a louça</i></div>
+      <div><b data-rid="U4-V-09" data-say="I'd like a wake-up call, please.">I'd like a wake-up call, please.</b><i>serviço de despertar</i></div>
+      <div><b class="en">Could someone please pick up the laundry?</b><i>buscar a roupa para lavar</i></div>
+      <div><b class="en">Could someone please make up the room?</b><i>arrumar o quarto</i></div>
+      <div><b class="en">Could we get some extra pillows?</b><i>travesseiros extras</i></div>
+      <div><b data-rid="U4-V-06" data-say="___ isn't working. ___ is broken. ___ is clogged.">… isn't working / is broken / is clogged</b><i>não funciona / quebrado / entupido</i></div>
+      <div><b data-rid="U4-V-07" data-say="___ is making a weird sound.">… is making a weird sound</b><i>fazendo um barulho estranho</i></div>
     </div></details>
   </div></section>
 
@@ -773,7 +778,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <section class="view" id="v-u5" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 5 · livro p. 49–60</p>
-    <h2>Looking Good</h2>
+    <h2 class="en">Looking Good</h2>
     <p>Pedir algo numa loja · marcar horário · procedimentos estéticos · beleza interior e exterior</p>
   </div>
 
@@ -782,8 +787,8 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <article class="rule">
       <h4>Contável × incontável</h4>
       <div class="cols3">
-        <div><h5>Count (tem plural)</h5><p>a comb, a brush, a toothbrush, a razor, a nail clipper, a nail file</p></div>
-        <div><h5>Non-count (sem plural)</h5><p>soap, deodorant, aftershave, toothpaste, shampoo, hairspray, hair gel, sunscreen, dental floss, lotion, lipstick, makeup, mascara, eye shadow, face powder, nail polish, shaving cream</p></div>
+        <div><h5>Count (tem plural)</h5><p class="en">a comb, a brush, a toothbrush, a razor, a nail clipper, a nail file</p></div>
+        <div><h5>Non-count (sem plural)</h5><p class="en">soap, deodorant, aftershave, toothpaste, shampoo, hairspray, hair gel, sunscreen, dental floss, lotion, lipstick, makeup, mascara, eye shadow, face powder, nail polish, shaving cream</p></div>
       </div>
       <p class="tip"><b>Dica:</b> substâncias (líquidos, cremes, pós) são incontáveis. Objetos/ferramentas são contáveis.</p>
     </article>
@@ -792,9 +797,9 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>some × any</h4>
       <div class="scroll"><table>
         <tr><th>frase</th><th>use</th><th>exemplo</th></tr>
-        <tr><td>afirmativa</td><td>some</td><td>She bought <mark>some</mark> razors.</td></tr>
-        <tr><td>negativa</td><td>any</td><td>I don't have <mark>any</mark> nail clippers.</td></tr>
-        <tr><td>pergunta</td><td>some ou any</td><td>Do you have <mark>some / any</mark> small combs?</td></tr>
+        <tr><td>afirmativa</td><td>some</td><td class="en">She bought <mark>some</mark> razors.</td></tr>
+        <tr><td>negativa</td><td>any</td><td class="en">I don't have <mark>any</mark> nail clippers.</td></tr>
+        <tr><td>pergunta</td><td>some ou any</td><td data-rid="U5-G-09" data-say="Do you have some small combs? Do you have any small combs?">Do you have <mark>some / any</mark> small combs?</td></tr>
       </table></div>
       <p>Funciona com plural contável e com incontável. Pode ficar sem o substantivo: <i>He needs some. We don't want any.</i></p>
     </article>
@@ -802,20 +807,20 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <article class="rule">
       <h4>a lot of / lots of · many · much</h4>
       <ul>
-        <li><b>a lot of / lots of</b>: qualquer substantivo, em qualquer tipo de frase. I have <mark>a lot of</mark> combs. Do you have <mark>lots of</mark> hairspray?</li>
-        <li><b>many</b> + plural contável, em negativas: The store doesn't have <mark>many</mark> brands.</li>
-        <li><b>much</b> + incontável, em negativas: It doesn't have <mark>much</mark> toothpaste.</li>
+        <li data-rid="U5-G-02" data-say="I have a lot of combs. Do you have lots of hairspray?"><b>a lot of / lots of</b>: qualquer substantivo, em qualquer tipo de frase. I have <mark>a lot of</mark> combs. Do you have <mark>lots of</mark> hairspray?</li>
+        <li data-rid="U5-G-03" data-say="The store doesn't have many brands."><b>many</b> + plural contável, em negativas: The store doesn't have <mark>many</mark> brands.</li>
+        <li data-rid="U5-G-04" data-say="It doesn't have much toothpaste."><b>much</b> + incontável, em negativas: It doesn't have <mark>much</mark> toothpaste.</li>
       </ul>
-      <div class="ex"><span>Do you have any dental floss? Yes, I have some. But I don't have much.</span></div>
+      <div class="ex"><span class="en">Do you have any dental floss? Yes, I have some. But I don't have much.</span></div>
     </article>
 
     <article class="rule">
       <h4>too many, too much, enough, fewer, less</h4>
       <ul>
-        <li><b>too many</b> + contável: there are <mark>too many</mark> people (demais).</li>
-        <li><b>too much</b> + incontável: I used <mark>too much</mark> shampoo.</li>
-        <li><b>enough</b> (o suficiente), com os dois: I don't have <mark>enough</mark> money / towels.</li>
-        <li><b>fewer</b> + contável, <b>less</b> + incontável: <mark>fewer</mark> razors, <mark>less</mark> soap.</li>
+        <li data-rid="U5-G-05" data-say="There are too many people."><b>too many</b> + contável: there are <mark>too many</mark> people (demais).</li>
+        <li data-rid="U5-G-06" data-say="I used too much shampoo."><b>too much</b> + incontável: I used <mark>too much</mark> shampoo.</li>
+        <li data-rid="U5-G-07" data-say="I don't have enough money. I don't have enough towels."><b>enough</b> (o suficiente), com os dois: I don't have <mark>enough</mark> money / towels.</li>
+        <li data-rid="U5-G-08" data-say="fewer razors. less soap."><b>fewer</b> + contável, <b>less</b> + incontável: <mark>fewer</mark> razors, <mark>less</mark> soap.</li>
       </ul>
     </article>
 
@@ -823,44 +828,44 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
       <h4>someone, no one, anyone (e something…)</h4>
       <div class="scroll"><table>
         <tr><th>frase</th><th>pessoa</th><th>coisa</th></tr>
-        <tr><td>afirmativa</td><td>someone / no one</td><td>something / nothing / everything</td></tr>
-        <tr><td>negativa</td><td>anyone</td><td>anything</td></tr>
-        <tr><td>pergunta</td><td>anyone / someone</td><td>anything / something</td></tr>
+        <tr><td>afirmativa</td><td>someone / no one</td><td data-rid="U5-G-10" data-say="someone. no one. something. nothing. everything.">something / nothing / everything</td></tr>
+        <tr><td>negativa</td><td>anyone</td><td data-rid="U5-G-11" data-say="anyone. anything.">anything</td></tr>
+        <tr><td>pergunta</td><td>anyone / someone</td><td data-rid="U5-G-12" data-say="anyone. someone. anything. something.">anything / something</td></tr>
       </table></div>
-      <div class="ex"><span><mark>Someone</mark> is at the front desk. · <mark>No one</mark> is waiting.</span><span>There isn't <mark>anyone</mark> calling. · Can <mark>anyone</mark> give me a pedicure?</span></div>
-      <p class="warn"><b>Sem dupla negação:</b> ✓ I didn't speak to <mark>anyone</mark>. ✗ I didn't speak to no one.</p>
+      <div class="ex"><span class="en"><mark>Someone</mark> is at the front desk. · <mark>No one</mark> is waiting.</span><span class="en">There isn't <mark>anyone</mark> calling. · Can <mark>anyone</mark> give me a pedicure?</span></div>
+      <p class="warn" data-rid="U5-G-01" data-say="I didn't speak to anyone."><b>Sem dupla negação:</b> ✓ I didn't speak to <mark>anyone</mark>. ✗ I didn't speak to no one.</p>
     </article>
   </div></section>
 
   <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Ferramentas e produtos <span>p. 50</span></summary><div class="wl">
-      <div><b>a comb / a brush</b><i>pente / escova de cabelo</i></div>
-      <div><b>a toothbrush</b><i>escova de dentes</i></div>
-      <div><b>a nail clipper / a nail file</b><i>cortador de unha / lixa</i></div>
-      <div><b>a razor</b><i>lâmina, aparelho de barbear</i></div>
-      <div><b>soap / deodorant</b><i>sabonete / desodorante</i></div>
-      <div><b>shaving cream / aftershave</b><i>creme de barbear / loção pós-barba</i></div>
-      <div><b>toothpaste / dental floss</b><i>pasta de dente / fio dental</i></div>
-      <div><b>shampoo / hairspray / hair gel</b><i>xampu / laquê / gel</i></div>
-      <div><b>hand and body lotion</b><i>hidratante</i></div>
-      <div><b>sunscreen</b><i>protetor solar</i></div>
-      <div><b>mascara / lipstick / eye shadow</b><i>rímel / batom / sombra</i></div>
-      <div><b>face powder / nail polish</b><i>pó facial / esmalte</i></div>
+      <div><b data-rid="U5-V-01" data-say="a comb. a brush.">a comb / a brush</b><i>pente / escova de cabelo</i></div>
+      <div><b class="en">a toothbrush</b><i>escova de dentes</i></div>
+      <div><b data-rid="U5-V-02" data-say="a nail clipper. a nail file.">a nail clipper / a nail file</b><i>cortador de unha / lixa</i></div>
+      <div><b class="en">a razor</b><i>lâmina, aparelho de barbear</i></div>
+      <div><b data-rid="U5-V-03" data-say="soap. deodorant.">soap / deodorant</b><i>sabonete / desodorante</i></div>
+      <div><b data-rid="U5-V-04" data-say="shaving cream. aftershave.">shaving cream / aftershave</b><i>creme de barbear / loção pós-barba</i></div>
+      <div><b data-rid="U5-V-05" data-say="toothpaste. dental floss.">toothpaste / dental floss</b><i>pasta de dente / fio dental</i></div>
+      <div><b data-rid="U5-V-06" data-say="shampoo. hairspray. hair gel.">shampoo / hairspray / hair gel</b><i>xampu / laquê / gel</i></div>
+      <div><b class="en">hand and body lotion</b><i>hidratante</i></div>
+      <div><b class="en">sunscreen</b><i>protetor solar</i></div>
+      <div><b data-rid="U5-V-07" data-say="mascara. lipstick. eye shadow.">mascara / lipstick / eye shadow</b><i>rímel / batom / sombra</i></div>
+      <div><b data-rid="U5-V-08" data-say="face powder. nail polish.">face powder / nail polish</b><i>pó facial / esmalte</i></div>
     </div></details>
     <details class="vocab"><summary>Serviços e procedimentos <span>p. 49, 54, 56</span></summary><div class="wl">
-      <div><b>a haircut</b><i>corte de cabelo</i></div>
-      <div><b>a manicure / a pedicure</b><i>manicure (mãos) / pedicure (pés)</i></div>
-      <div><b>a shave</b><i>barba feita</i></div>
-      <div><b>a facial</b><i>limpeza de pele</i></div>
-      <div><b>a massage</b><i>massagem</i></div>
-      <div><b>get a tattoo</b><i>fazer tatuagem</i></div>
-      <div><b>pierce my ears / nose / eyebrow</b><i>furar orelha / nariz / sobrancelha</i></div>
-      <div><b>shave my head</b><i>raspar a cabeça</i></div>
-      <div><b>have a hair transplant</b><i>fazer implante capilar</i></div>
-      <div><b>dye my hair</b><i>pintar o cabelo</i></div>
-      <div><b>have cosmetic surgery</b><i>fazer cirurgia plástica</i></div>
-      <div><b>colored contact lenses</b><i>lentes de contato coloridas</i></div>
+      <div><b class="en">a haircut</b><i>corte de cabelo</i></div>
+      <div><b data-rid="U5-V-09" data-say="a manicure. a pedicure.">a manicure / a pedicure</b><i>manicure (mãos) / pedicure (pés)</i></div>
+      <div><b class="en">a shave</b><i>barba feita</i></div>
+      <div><b class="en">a facial</b><i>limpeza de pele</i></div>
+      <div><b class="en">a massage</b><i>massagem</i></div>
+      <div><b class="en">get a tattoo</b><i>fazer tatuagem</i></div>
+      <div><b data-rid="U5-V-10" data-say="pierce my ears. pierce my nose. pierce my eyebrow.">pierce my ears / nose / eyebrow</b><i>furar orelha / nariz / sobrancelha</i></div>
+      <div><b class="en">shave my head</b><i>raspar a cabeça</i></div>
+      <div><b class="en">have a hair transplant</b><i>fazer implante capilar</i></div>
+      <div><b class="en">dye my hair</b><i>pintar o cabelo</i></div>
+      <div><b class="en">have cosmetic surgery</b><i>fazer cirurgia plástica</i></div>
+      <div><b class="en">colored contact lenses</b><i>lentes de contato coloridas</i></div>
     </div></details>
   </div>
   <p class="intro">Pronúncia (p. 54): a vogal da sílaba sem acento vira /ə/: m<b>a</b>ssage, f<b>a</b>cial, man<b>i</b>cure, ped<b>i</b>cure, d<b>e</b>od<b>o</b>rant.</p>
@@ -906,40 +911,40 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
   <section class="block"><h3>Gerúndio e infinitivo <span class="tag">unidade 1</span></h3>
   <div class="mist">
-    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I hope getting out</span> → <span class="r">I hope to get out</span></p><p class="why">hope pede infinitivo.</p></div>
-    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I like to listening</span> → <span class="r">I like listening / I like to listen</span></p><p class="why">Ou -ing, ou to + verbo. Os dois juntos, nunca.</p></div>
-    <div><p class="src">Workbook L1 ex. 1</p><p><span class="w">to shop</span> → <span class="r">shopping</span></p><p class="why">Atividades com go levam -ing: go shopping, go swimming.</p></div>
-    <div><p class="src">Livro p. 4 ex. C</p><p><span class="w">would like to became</span> → <span class="r">would like to become</span></p><p class="why">Depois de to vem o verbo na forma base, nunca no passado.</p></div>
-    <div><p class="src">Livro p. 6 ex. D</p><p><span class="w">doesn't object to stay</span> → <span class="r">doesn't object to staying</span></p><p class="why">O to de "object to" é preposição, então o verbo vai para -ing.</p></div>
-    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't believes saying</span> → <span class="r">doesn't believe in saying</span></p><p class="why">Depois de doesn't, o verbo fica sem -s. E é believe <b>in</b>.</p></div>
-    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't object to talk</span> → <span class="r">doesn't object to talking</span></p><p class="why">Mesma regra do object to.</p></div>
-    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">think is about taking</span> → <span class="r">is thinking about taking</span></p><p class="why">Present continuous: is + verbo-ing. "Charlotte is thinking about taking a vacation."</p></div>
-    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">excited about / for going</span> → <span class="r">excited about going</span></p><p class="why">A combinação do livro é excited about.</p></div>
+    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I hope getting out</span> → <span class="en r">I hope to get out</span></p><p class="why">hope pede infinitivo.</p></div>
+    <div><p class="src">Workbook L1 ex. 2</p><p><span class="w">I like to listening</span> → <span class="r" data-rid="ER-01" data-say="I like listening. I like to listen.">I like listening / I like to listen</span></p><p class="why">Ou -ing, ou to + verbo. Os dois juntos, nunca.</p></div>
+    <div><p class="src">Workbook L1 ex. 1</p><p><span class="w">to shop</span> → <span class="r" data-rid="ER-02" data-say="go shopping">shopping</span></p><p class="why">Atividades com go levam -ing: go shopping, go swimming.</p></div>
+    <div><p class="src">Livro p. 4 ex. C</p><p><span class="w">would like to became</span> → <span class="en r">would like to become</span></p><p class="why">Depois de to vem o verbo na forma base, nunca no passado.</p></div>
+    <div><p class="src">Livro p. 6 ex. D</p><p><span class="w">doesn't object to stay</span> → <span class="en r">doesn't object to staying</span></p><p class="why">O to de "object to" é preposição, então o verbo vai para -ing.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't believes saying</span> → <span class="en r">doesn't believe in saying</span></p><p class="why">Depois de doesn't, o verbo fica sem -s. E é believe <b>in</b>.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">doesn't object to talk</span> → <span class="en r">doesn't object to talking</span></p><p class="why">Mesma regra do object to.</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">think is about taking</span> → <span class="en r">is thinking about taking</span></p><p class="why">Present continuous: is + verbo-ing. "Charlotte is thinking about taking a vacation."</p></div>
+    <div><p class="src">Livro p. 7 ex. D</p><p><span class="w">excited about / for going</span> → <span class="en r">excited about going</span></p><p class="why">A combinação do livro é excited about.</p></div>
   </div></section>
 
   <section class="block"><h3>Ortografia <span class="tag">spelling</span></h3>
   <div class="mist">
-    <div><p class="src">Livro p. 6</p><p><span class="w">exerciseing</span> → <span class="r">exercising</span></p><p class="why">Termina em -e: tira o e antes do -ing.</p></div>
-    <div><p class="src">Livro p. 7</p><p><span class="w">worries abount</span> → <span class="r">worries about</span></p></div>
-    <div><p class="src">Livro p. 7</p><p><span class="w">sick an tired of</span> → <span class="r">sick and tired of</span></p></div>
-    <div><p class="src">Livro p. 6–7</p><p><span class="w">does'nt</span> → <span class="r">doesn't</span></p><p class="why">O apóstrofo fica no lugar do o que saiu: does not → doesn't.</p></div>
-    <div><p class="src">Livro p. 18</p><p><span class="w">hasant / hasent</span> → <span class="r">hasn't</span></p><p class="why">has not → hasn't. Pronúncia: "HAZ-ent".</p></div>
-    <div><p class="src">Livro p. 27</p><p><span class="w">what the heak</span> → <span class="r">what the heck</span></p></div>
-    <div><p class="src">Workbook warm-up</p><p><span class="w">totaly, litle, positioin</span> → <span class="r">totally, little, position</span></p></div>
+    <div><p class="src">Livro p. 6</p><p><span class="w">exerciseing</span> → <span class="en r">exercising</span></p><p class="why">Termina em -e: tira o e antes do -ing.</p></div>
+    <div><p class="src">Livro p. 7</p><p><span class="w">worries abount</span> → <span class="en r">worries about</span></p></div>
+    <div><p class="src">Livro p. 7</p><p><span class="w">sick an tired of</span> → <span class="en r">sick and tired of</span></p></div>
+    <div><p class="src">Livro p. 6–7</p><p><span class="w">does'nt</span> → <span class="en r">doesn't</span></p><p class="why">O apóstrofo fica no lugar do o que saiu: does not → doesn't.</p></div>
+    <div><p class="src">Livro p. 18</p><p><span class="w">hasant / hasent</span> → <span class="en r">hasn't</span></p><p class="why">has not → hasn't. Pronúncia: "HAZ-ent".</p></div>
+    <div><p class="src">Livro p. 27</p><p><span class="w">what the heak</span> → <span class="en r">what the heck</span></p></div>
+    <div><p class="src">Workbook warm-up</p><p><span class="w">totaly, litle, positioin</span> → <span class="r" data-rid="ER-03" data-say="totally. little. position.">totally, little, position</span></p></div>
   </div></section>
 
   <section class="block"><h3>Sentido das expressões <span class="tag">meaning</span></h3>
   <div class="mist">
-    <div><p class="src">Livro p. 3</p><p><b>getting along</b>: você anotou "não estão bem".</p><p class="r">get along = se dar bem com alguém</p><p class="why">"Are you not getting along?" = vocês não estão se dando bem?</p></div>
-    <div><p class="src">Livro p. 3</p><p><b>feeling a little blue</b>: você anotou "desconforto".</p><p class="r">= meio triste, pra baixo</p></div>
-    <div><p class="src">Livro p. 3</p><p><b>featured</b>: você anotou "recurso".</p><p class="r">featured words = palavras em destaque</p><p class="why">Feature como substantivo pode ser "recurso", mas aqui é o adjetivo "em destaque".</p></div>
+    <div><p class="src">Livro p. 3</p><p><b>getting along</b>: você anotou "não estão bem".</p><p class="r" data-rid="ER-04" data-say="get along">get along = se dar bem com alguém</p><p class="why">"Are you not getting along?" = vocês não estão se dando bem?</p></div>
+    <div><p class="src">Livro p. 3</p><p><b>feeling a little blue</b>: você anotou "desconforto".</p><p class="r" data-rid="ER-05" data-say="feeling a little blue">= meio triste, pra baixo</p></div>
+    <div><p class="src">Livro p. 3</p><p><b>featured</b>: você anotou "recurso".</p><p class="r" data-rid="ER-06" data-say="featured words">featured words = palavras em destaque</p><p class="why">Feature como substantivo pode ser "recurso", mas aqui é o adjetivo "em destaque".</p></div>
   </div></section>
 
   <section class="block"><h3>Frases mais naturais <span class="tag">writing</span></h3>
   <div class="mist">
-    <div><p class="src">Workbook L1 ex. 5</p><p>Para comparar gostos sem repetir o verbo, use o auxiliar:</p><p class="r">I enjoy reading books, and my friend does too.</p><p class="r">I don't enjoy running, but my friend does.</p><p class="r">I dislike fishing, but my friend likes it.</p><p class="why">Cuidado com o último. Você escreveu "I dislike fishing, but my friend does". O "does" repete o verbo anterior, então a frase diz que o amigo também NÃO gosta. Com dislike, escreva o verbo oposto: "but my friend likes it".</p></div>
-    <div><p class="src">Workbook warm-up</p><p><span class="w">in scale from 1 to 5</span> → <span class="r">on a scale from 1 to 5</span></p></div>
-    <div><p class="src">Workbook L3</p><p><span class="w">In aspect "emotions", I am some rational</span> → <span class="r">When it comes to emotions, I'm somewhat rational.</span></p><p class="why">"somewhat" = um pouco, de certa forma. "some" não modifica adjetivo.</p></div>
+    <div><p class="src">Workbook L1 ex. 5</p><p>Para comparar gostos sem repetir o verbo, use o auxiliar:</p><p class="en r">I enjoy reading books, and my friend does too.</p><p class="en r">I don't enjoy running, but my friend does.</p><p class="en r">I dislike fishing, but my friend likes it.</p><p class="why">Cuidado com o último. Você escreveu "I dislike fishing, but my friend does". O "does" repete o verbo anterior, então a frase diz que o amigo também NÃO gosta. Com dislike, escreva o verbo oposto: "but my friend likes it".</p></div>
+    <div><p class="src">Workbook warm-up</p><p><span class="w">in scale from 1 to 5</span> → <span class="r" data-rid="ER-07" data-say="on a scale from one to five">on a scale from 1 to 5</span></p></div>
+    <div><p class="src">Workbook L3</p><p><span class="w">In aspect "emotions", I am some rational</span> → <span class="r" data-rid="ER-08" data-say="When it comes to emotions, I'm somewhat rational.">When it comes to emotions, I'm somewhat rational.</span></p><p class="why">"somewhat" = um pouco, de certa forma. "some" não modifica adjetivo.</p></div>
   </div></section>
 
   <section class="block"><h3>Treine só os seus pontos fracos</h3>
@@ -1140,6 +1145,68 @@ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.fl
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function fmt(s){ return esc(s).replace(/___/g,'<span class="blank" aria-label="lacuna"></span>'); }
 
+// ---- Voice buttons for generated content (exercises) · docs/voz-sintetizada.md §2 ----
+// The button only carries the exact English text; the voice module (further below) speaks it.
+const SAY_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+const escA = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const SAY_PT = /[ãõçáéíóúâêôà]|\b(você|não|qual|horário|fato|frase|pergunta)\b/i;
+// Correction read-outs that the automatic rule can't build (IDs: docs/revisao-voz.md, lotes 09-10). Key: question || right answer.
+const QSAY = {
+  "Which sentence is correct?||I like listening to music.": "I like listening to music.",                         // U1-Q-01
+  "Which verb can be followed by BOTH -ing and to + verb?||love": "love",                                            // U1-Q-02
+  "Which phrase do you use when you discover you and someone share an interest?||What a coincidence!": "What a coincidence!", // U1-Q-03
+  "Which question uses yet correctly?||Has he gone to the top of Taipei 101 yet?": "Has he gone to the top of Taipei 101 yet?", // U2-Q-01
+  "Past participle of TAKE:||taken": "take. took. taken.",                                                         // U2-Q-02
+  "Past participle of RIDE:||ridden": "ride. rode. ridden.",                                                       // U2-Q-03
+  "Past participle of GO:||gone": "go. went. gone.",                                                               // U2-Q-04
+  "Past participle of EAT:||eaten": "eat. ate. eaten.",                                                            // U2-Q-05
+  "Past participle of WRITE:||written": "write. wrote. written.",                                                  // U2-Q-06
+  "Past participle of FALL:||fallen": "fall. fell. fallen.",                                                       // U2-Q-07
+  "In which place does a greeting include more than four kisses?||Corsica": "Corsica",                             // U2-Q-08
+  "Which expression do you use when you'd like to see something funny?||I could use a good laugh.": "I could use a good laugh.", // U3-Q-01
+  "Which phrase is an offer to pay?||The tickets are on me.": "The tickets are on me.",                             // U3-Q-02
+  "Someone offers to pay. You want to politely decline. You say:||That's really not necessary.": "That's really not necessary.", // U3-Q-03
+  "Which sentence is correct?||If you check your voicemail, you'll hear the message.": "If you check your voicemail, you'll hear the message.", // U4-Q-01
+  "It's 4:00 and your room is a mess. You call and say:||Could someone please make up the room?": "Could someone please make up the room?", // U4-Q-02
+  "You have an early meeting and you're afraid your alarm won't work. You say:||I'd like a wake-up call, please.": "I'd like a wake-up call, please.", // U4-Q-03
+  "Which phrase introduces a new thought?||By the way, …": "By the way, ___",                                       // U4-Q-04
+  "Which question is correct?||Both are correct.": "Do you have some small combs? Do you have any small combs?",   // U5-Q-01
+  "Which one is a NON-count noun?||shampoo": "shampoo",                                                            // U5-Q-02
+  "Which one is a COUNT noun?||toothbrush": "toothbrush",                                                          // U5-Q-03
+  "The salon suggests 12:30, but you have lunch at 1:00. You say:||Actually, that won't work.": "Actually, that won't work." // U5-Q-04
+};
+// Book instruction names used as section labels in the Audio block
+const SSAY = {
+  "C · Listen for details (True / False)": "Listen for details. True or false.",
+  "D · Understand from context": "Understand from context.",
+  "D · Listen to infer (adjetivos)": "Listen to infer.",
+  "C · True, False ou No information": "True, false, or no information.",
+  "D · Listen for details": "Listen for details.",
+  "C · Listen to infer (qual serviço?)": "Listen to infer."
+};
+function sayClean(s){
+  return String(s).replace(/\s*\([^)]*\)/g, "")                      // parentheses (often Portuguese)
+    .replace(/^\s*(?:Conv\.\s*\d+\s*(?:·\s*)?|\d+\s*·\s*|[0-9a-z]{1,2}\.\s+)/i, "") // numbering
+    .replace(/\b([A-Z]{2,})\b/g, m => m.toLowerCase())                 // TAKE → take (avoid spelling out)
+    .replace(/[“”]/g, '"').replace(/…/g, " ___").replace(/\s+/g, " ").trim();
+}
+const sayOk = s => (s && !SAY_PT.test(s) && /[a-z]/i.test(s.replace(/___/g, ""))) ? s : "";
+const sayQ = q => sayOk(sayClean(q));                                   // question, before or after answering
+const sayOpt = o => sayOk(sayClean(o));                                 // one option, on its own
+function sayFull(q, ans){                                               // the complete sentence, ONLY with the right answer
+  if(QSAY[q + "||" + ans]) return QSAY[q + "||" + ans];
+  const a = sayClean(ans).replace(/\s*___\s*$/, "");
+  let c = sayClean(q).replace(/\s*Which is correct\?$/i, "");
+  if(c.includes("___")) c = c.replace("___", a);
+  else if(/…\s*$/.test(q)) c = c.replace(/\s*___\s*$/, "") + " " + a;
+  else c = a;
+  return sayOk(c.replace(/\s*___\s*$/, ""));
+}
+function sayBtn(text){
+  if(!text) return "";
+  return `<button type="button" class="say" data-text="${escA(text)}" aria-label="Ouvir: ${escA(text.replace(/___/g, "…"))}">${SAY_ICON}</button>`;
+}
+
 function pool(units, mine){
   return Q.filter(q => units.includes(q.u) && (!mine || q.m));
 }
@@ -1157,25 +1224,26 @@ function Quiz(el, questions, id, n){
     el.innerHTML = `
       <div class="qmeta"><span>Questão ${i+1} de ${list.length}</span><span class="chip">${esc(q.t)} · U${q.u}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
       <div class="bar"><span style="width:${(i/list.length)*100}%"></span></div>
-      <p class="qtext">${fmt(q.q)}</p>
-      <div class="opts">${q.opts.map((o,k)=>`<button type="button" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span></button>`).join("")}</div>
+      <p class="qtext">${fmt(q.q)} ${sayBtn(sayQ(q.q))}</p>
+      <div class="opts">${q.opts.map((o,k)=>`<div class="optrow">${sayBtn(sayOpt(o))}<button type="button" class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span></button></div>`).join("")}</div>
       <div class="fb" hidden></div>
       <div class="qactions"><button type="button" class="btn next" hidden>${i+1<list.length?"Próxima":"Ver resultado"}</button></div>`;
-    el.querySelectorAll(".opts button").forEach(b => b.addEventListener("click", () => answer(+b.dataset.k)));
-    el.querySelector(".next").addEventListener("click", () => { i++; render(); el.querySelector(".opts button, .btn")?.focus({preventScroll:true}); });
+    el.querySelectorAll(".opts button.opt").forEach(b => b.addEventListener("click", () => answer(+b.dataset.k)));
+    el.querySelector(".next").addEventListener("click", () => { i++; render(); el.querySelector(".opts button.opt, .btn")?.focus({preventScroll:true}); });
   }
   function answer(k){
     if(answered) return; answered = true;
     const q = list[i], correct = q.o[0], chosen = q.opts[k], ok = chosen === correct;
     if(ok) score++; else wrong.push(q);
-    el.querySelectorAll(".opts button").forEach((b,j) => {
+    el.querySelectorAll(".opts button.opt").forEach((b,j) => {
       b.disabled = true;
       if(q.opts[j] === correct) b.classList.add("ok");
       else if(j === k) b.classList.add("bad");
     });
     const fb = el.querySelector(".fb");
     fb.className = "fb " + (ok ? "ok" : "bad");
-    fb.innerHTML = ok ? `<strong>Certo!</strong><span>${esc(q.e)}</span>` : `<strong>Resposta: ${esc(correct)}</strong><span>${esc(q.e)}</span>`;
+    const full = sayBtn(sayFull(q.q, correct));
+    fb.innerHTML = (ok ? `<strong>Certo! ${full}</strong>` : `<strong>Resposta: ${esc(correct)} ${full}</strong>`) + `<span>${esc(q.e)}</span>`;
     fb.hidden = false;
     el.querySelector(".qmeta .score").firstChild.textContent = "Acertos: " + score;
     const nx = el.querySelector(".next"); nx.hidden = false; nx.focus({preventScroll:true});
@@ -1222,7 +1290,7 @@ document.addEventListener("keydown", e => {
   const view = document.querySelector(".view:not([hidden])");
   const q = view && [...view.querySelectorAll(".quiz")].find(z => z.getBoundingClientRect().top < innerHeight && z.getBoundingClientRect().bottom > 0);
   if(!q) return;
-  if(/^[1-4]$/.test(e.key)){ const b = q.querySelectorAll(".opts button")[+e.key-1]; if(b && !b.disabled){ b.click(); e.preventDefault(); } }
+  if(/^[1-4]$/.test(e.key)){ const b = q.querySelectorAll(".opts button.opt")[+e.key-1]; if(b && !b.disabled){ b.click(); e.preventDefault(); } }
 });
 
 // ================= AUDIO =================
@@ -1420,14 +1488,14 @@ function lquiz(items){
   const upd = () => { tally.innerHTML = `<span>${done} de ${items.length} respondidas · ${ok} certas</span>`; const b = document.createElement("button"); b.type="button"; b.textContent="Refazer"; b.onclick = () => w.replaceWith(lquiz(items)); tally.appendChild(b); };
   upd(); w.appendChild(tally);
   items.forEach(it => {
-    if(it.s){ const h = document.createElement("p"); h.className = "sec"; h.textContent = it.s; w.appendChild(h); }
+    if(it.s){ const h = document.createElement("p"); h.className = "sec"; h.textContent = it.s + " "; if(SSAY[it.s]) h.insertAdjacentHTML("beforeend", sayBtn(SSAY[it.s])); w.appendChild(h); }
     const box = document.createElement("div"); box.className = "it";
-    box.innerHTML = `<p>${fmt(it.q)}</p><div class="ch">${it.o.map((o,k)=>`<button type="button" data-k="${k}">${fmt(o)}</button>`).join("")}</div><p class="why" hidden></p>`;
-    box.querySelectorAll(".ch button").forEach(b => b.addEventListener("click", () => {
+    box.innerHTML = `<p>${fmt(it.q)} ${sayBtn(sayQ(it.q))}</p><div class="ch">${it.o.map((o,k)=>`<div class="optrow">${sayBtn(sayOpt(o))}<button type="button" class="opt" data-k="${k}">${fmt(o)}</button></div>`).join("")}</div><p class="why" hidden></p>`;
+    box.querySelectorAll(".ch button.opt").forEach(b => b.addEventListener("click", () => {
       const k = +b.dataset.k; done++; if(k === it.a) ok++;
-      box.querySelectorAll(".ch button").forEach((x,j) => { x.disabled = true; if(j === it.a) x.classList.add("ok"); else if(j === k) x.classList.add("bad"); });
+      box.querySelectorAll(".ch button.opt").forEach((x,j) => { x.disabled = true; if(j === it.a) x.classList.add("ok"); else if(j === k) x.classList.add("bad"); });
       const why = box.querySelector(".why"); why.hidden = false;
-      why.innerHTML = (k === it.a ? "<b>Certo.</b> " : `<b>Resposta: ${esc(it.o[it.a])}.</b> `) + esc(it.e);
+      why.innerHTML = (k === it.a ? "<b>Certo.</b> " : `<b>Resposta: ${esc(it.o[it.a])}.</b> `) + sayBtn(sayFull(it.q, it.o[it.a])) + " " + esc(it.e);
       upd();
     }));
     w.appendChild(box);
@@ -1598,20 +1666,27 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
 
 // ================= SYNTHESIZED VOICE =================
 // Spec: docs/voz-sintetizada.md · marking rules: docs/convencoes.md §4.
-// Reads ONLY elements marked with data-say (custom text) or class="en" (text as shown).
-// In data-say, "___" is the gap filler ("tananã", decision D-009).
+// Speaks ONLY: fixed content marked with data-say / class="en" (gets a button here), and
+// generated buttons (class "say", attribute data-text) made by sayBtn() in the exercises.
+// In the text, "___" is the gap, spoken as "blank" or the variant chosen in the panel (D-012).
 (function(){
   const synth = window.speechSynthesis;
-  if(!synth || !window.SpeechSynthesisUtterance) return;          // no TTS here: the 🔊 button stays hidden
+  if(!synth || !window.SpeechSynthesisUtterance) return;          // no TTS here: 🔊 and ⚙ stay hidden
   const $ = id => document.getElementById(id);
   const body = document.body, tog = $("say-toggle"), cfg = $("say-cfg"), panel = $("say-panel");
   const selVoice = $("say-voice"), selGap = $("say-gap"), msg = $("say-msg");
-  const GAP_TEXT = { f1: "tah nah NAH", f2: "da da DAH", f3: "ta na nã" };
-  const ICON = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  // gap variants: text spoken in place of "___", with its own pitch and pace (D-012)
+  const GAPS = {
+    blank:  { text: "blank",     pitch: 1.1,  rate: 0.95 },
+    blankq: { text: "blank?",    pitch: 1.15, rate: 0.95 },
+    dada:   { text: "da da DAH", pitch: 1.3,  rate: 0.9 },
+    hmm:    { text: "hmm hmm",   pitch: 1.2,  rate: 0.9 }
+  };
 
   // ---- preferences (per device) ----
-  const P = { on:false, rate:1, acc:"en-US", voice:"", gap:"f1" };
+  const P = { on:false, rate:1, acc:"en-US", voice:"", gap:"blank" };
   try{ Object.assign(P, JSON.parse(localStorage.getItem("c2-say") || "{}")); }catch(e){}
+  if(!GAPS[P.gap] && P.gap !== "music" && P.gap !== "pause") P.gap = (P.gap === "f2") ? "dada" : "blank"; // old "tananã" choices
   const save = () => { try{ localStorage.setItem("c2-say", JSON.stringify(P)); }catch(e){} };
 
   // ---- voices ----
@@ -1640,7 +1715,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   let tries = 0; (function poll(){ refreshVoices(); if(!voices.length && ++tries < 20) setTimeout(poll, 250); })();
 
   // ---- speaking ----
-  let run = 0, active = [], keep = [];                             // keep: Chrome may drop unreferenced utterances
+  let run = 0, keep = [], lit = null, activeBtn = null;          // keep: Chrome may drop unreferenced utterances
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function utter(text, rate, pitch){
     return new Promise(res => {
@@ -1671,71 +1746,80 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     }catch(e){}
     return sleep(760);
   }
-  async function gap(){
+  async function gap(my){                                         // re-checks "my" after every wait: a stopped reading must stay silent
     if(P.gap === "pause") return sleep(700 / P.rate);
-    if(P.gap === "music") { await sleep(120); await tones(); return sleep(120); }
-    await sleep(140); await utter(GAP_TEXT[P.gap] || GAP_TEXT.f1, P.rate * 0.9, 1.35); return sleep(140);
+    await sleep(120); if(my !== run) return;
+    if(P.gap === "music") await tones();
+    else { const g = GAPS[P.gap] || GAPS.blank; await utter(g.text, P.rate * g.rate, g.pitch); }
+    return sleep(120);
   }
   async function sayText(text, my){
     const parts = text.split("___");
     for(let i = 0; i < parts.length; i++){
       const p = parts[i].replace(/\s+/g, " ").trim().replace(/^[,;]\s*/, "");
       if(p && my === run) await utter(p, P.rate);
-      if(i < parts.length - 1 && my === run) await gap();
+      if(i < parts.length - 1 && my === run) await gap(my);
     }
   }
-  const textOf = el => el.dataset.say || el.dataset.sayText || "";
-  function light(el){ active.forEach(e => e.classList.remove("speaking")); active = el ? [el] : []; el && el.classList.add("speaking"); }
-  function stop(){ run++; synth.cancel(); light(null); document.querySelectorAll(".saybar .btn").forEach(b => b.textContent = "▶ Ouvir a lista"); }
-  async function speakEls(els, my, pauseMs){
+  // what gets highlighted while a button speaks
+  const targetOf = b => b.closest(".optrow") || b.closest("[data-say], .en") || b.parentElement;
+  function light(b){
+    if(lit) lit.classList.remove("speaking");
+    lit = b ? targetOf(b) : null; activeBtn = b || null;
+    if(lit) lit.classList.add("speaking");
+  }
+  function stop(){ run++; synth.cancel(); light(null); document.querySelectorAll(".saybar .btn").forEach(x => x.textContent = "▶ Ouvir a lista"); }
+  async function speakBtns(btns, my, pauseMs){
     synth.cancel(); await sleep(60);                              // Chrome needs a beat after cancel()
-    for(const el of els){
+    for(const b of btns){
       if(my !== run) return;
-      light(el); el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      await sayText(textOf(el), my);
+      light(b); targetOf(b).scrollIntoView({ block: "nearest", behavior: "smooth" });
+      await sayText(b.dataset.text || "", my);
       if(pauseMs && my === run) await sleep(pauseMs / P.rate);
     }
     if(my === run) light(null);
   }
 
-  // ---- mark up the page: one icon per marked element, one "Ouvir a lista" per block ----
-  const marked = [...document.querySelectorAll("[data-say], .en")];
-  marked.forEach(el => {
-    if(!el.dataset.say) el.dataset.sayText = el.textContent.replace(/\s+/g, " ").trim();
-    const b = document.createElement("button"); b.type = "button"; b.className = "say"; b.innerHTML = ICON;
-    b.setAttribute("aria-label", "Ouvir: " + textOf(el).replace(/___/g, "…"));
-    b.addEventListener("click", e => {
-      e.stopPropagation(); warm();
-      const again = active[0] === el; stop(); if(again) return;
-      speakEls([el], run, 0);
-    });
-    el.appendChild(b);
+  // ---- fixed content: one button per marked element ----
+  document.querySelectorAll("[data-say], .en").forEach(el => {
+    const text = el.dataset.say || el.textContent.replace(/\s+/g, " ").trim();
+    el.insertAdjacentHTML("beforeend", sayBtn(text));
   });
-  document.querySelectorAll(".phr").forEach(block => {
-    const items = [...block.querySelectorAll("[data-say], .en")]; if(!items.length) return;
+  // ---- one handler for every voice button, including the ones exercises create later ----
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button.say"); if(!b) return;
+    e.preventDefault(); e.stopPropagation(); warm();
+    const again = activeBtn === b; stop(); if(again) return;
+    speakBtns([b], run, 0);
+  });
+  // ---- "Ouvir a lista" for Expressions and Vocabulary blocks ----
+  document.querySelectorAll(".phr, .wl").forEach(block => {
+    const btns = [...block.querySelectorAll("button.say")]; if(!btns.length) return;
     const bar = document.createElement("div"); bar.className = "saybar";
     const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = "▶ Ouvir a lista";
     b.addEventListener("click", () => {
       warm(); const playing = b.textContent.startsWith("■"); stop(); if(playing) return;
       b.textContent = "■ Parar"; const my = run;
-      speakEls(items, my, 700).then(() => { if(my === run) b.textContent = "▶ Ouvir a lista"; });
+      speakBtns(btns, my, 700).then(() => { if(my === run) b.textContent = "▶ Ouvir a lista"; });
     });
     bar.appendChild(b); block.before(bar);
   });
 
-  // ---- controls ----
+  // ---- controls: 🔊 toggles the mode; ⚙ always visible, enabled only with the mode on (D-015) ----
   function paint(){
     body.classList.toggle("say-on", P.on);
     tog.setAttribute("aria-pressed", String(P.on));
     tog.title = P.on ? "Modo ouvir ligado: toque para desligar" : "Modo ouvir: ligar a leitura em voz das frases em inglês";
-    cfg.hidden = !P.on; if(!P.on){ panel.hidden = true; cfg.setAttribute("aria-expanded", "false"); }
+    cfg.disabled = !P.on;
+    cfg.title = P.on ? "Ajustes da voz" : "Ajustes da voz (ligue o modo ouvir primeiro)";
+    if(!P.on){ panel.hidden = true; cfg.setAttribute("aria-expanded", "false"); }
     panel.querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rate === P.rate)));
     panel.querySelectorAll("[data-acc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.acc === P.acc)));
     selGap.value = P.gap;
   }
-  tog.hidden = false;
+  tog.hidden = false; cfg.hidden = false;
   tog.addEventListener("click", () => { P.on = !P.on; if(!P.on) stop(); save(); paint(); });
-  cfg.addEventListener("click", () => { panel.hidden = !panel.hidden; cfg.setAttribute("aria-expanded", String(!panel.hidden)); });
+  cfg.addEventListener("click", () => { if(cfg.disabled) return; panel.hidden = !panel.hidden; cfg.setAttribute("aria-expanded", String(!panel.hidden)); });
   panel.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { P.rate = +b.dataset.rate; save(); paint(); }));
   panel.querySelectorAll("[data-acc]").forEach(b => b.addEventListener("click", () => { P.acc = b.dataset.acc; P.voice = ""; save(); paint(); refreshVoices(); }));
   selVoice.addEventListener("change", () => { P.voice = selVoice.value; save(); });
