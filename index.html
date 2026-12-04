@@ -51,15 +51,18 @@ code,.mono{font-family:var(--mono);font-size:.82em}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
-nav.tabs .tablist{display:flex;gap:6px;overflow-x:auto;flex:1 1 30rem;min-width:0;scrollbar-width:thin;padding-block:2px}
-.prefs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;flex:none;margin-left:auto}
-.prefs .grp{display:flex;align-items:center;gap:6px}
-.prefs .lbl{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.prefs .seg button{min-height:36px;min-width:44px}
+nav.tabs .tablist{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
+.prefs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.prefs .ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.125rem;line-height:1;cursor:pointer;text-decoration:none;padding:0}
+.prefs .ico:hover{border-color:var(--accent)}
+.prefs .star{color:var(--accent)}
+.prefs .star[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.prefs .seg button{min-height:38px;min-width:42px}
 .prefs .seg button:disabled{opacity:.4;cursor:default}
-.prefs .seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 .prefs .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
-@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:space-between} }
+/* narrower screens: unit tabs show only U1…U5 so the menu never needs a scrollbar */
+@media (max-width:1100px){ nav.tabs a .nm{display:none} nav.tabs a small{margin-right:0;font-size:0.8125rem;color:inherit} }
+@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end} nav.tabs a{padding:7px 11px} }
 nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
 nav.tabs a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
 nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
@@ -243,22 +246,18 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 
 <nav class="tabs" aria-label="Unidades"><div class="wrap">
  <div class="tablist">
-  <a href="#u1"><small>U1</small>Making New Friends</a>
-  <a href="#u2"><small>U2</small>Life Experiences</a>
-  <a href="#u3"><small>U3</small>Movies</a>
-  <a href="#u4"><small>U4</small>Away from Home</a>
-  <a href="#u5"><small>U5</small>Looking Good</a>
-  <a href="#erros"><small>★</small>Seus erros</a>
-  <a href="#quiz"><small>∑</small>Simulado</a>
+  <a href="#u1" title="Unidade 1: Making New Friends"><small>U1</small><span class="nm">Making New Friends</span></a>
+  <a href="#u2" title="Unidade 2: Sharing Life Experiences"><small>U2</small><span class="nm">Life Experiences</span></a>
+  <a href="#u3" title="Unidade 3: Talking about Movies"><small>U3</small><span class="nm">Movies</span></a>
+  <a href="#u4" title="Unidade 4: Away from Home"><small>U4</small><span class="nm">Away from Home</span></a>
+  <a href="#u5" title="Unidade 5: Looking Good"><small>U5</small><span class="nm">Looking Good</span></a>
+  <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
  </div>
- <div class="prefs" role="group" aria-label="Preferências de leitura">
-  <div class="grp"><span class="lbl">Tema</span>
-   <div class="seg"><button type="button" id="th-light" data-th="light" aria-pressed="false">Claro</button><button type="button" id="th-dark" data-th="dark" aria-pressed="false">Escuro</button></div>
-  </div>
-  <div class="grp"><span class="lbl">Letra</span>
-   <div class="seg"><button type="button" id="fs-down" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" aria-label="Aumentar a letra">A+</button></div>
-   <span class="fsv" id="fs-val" aria-live="polite">100%</span>
-  </div>
+ <div class="prefs">
+  <a href="#erros" class="ico star" title="Seus erros" aria-label="Seus erros">★</a>
+  <button type="button" class="ico" id="th-toggle" title="Alternar tema claro / escuro" aria-label="Alternar tema">☾</button>
+  <div class="seg"><button type="button" id="fs-down" title="Diminuir a letra" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" title="Aumentar a letra" aria-label="Aumentar a letra">A+</button></div>
+  <span class="fsv" id="fs-val" aria-live="polite">100%</span>
  </div>
 </div></nav>
 
@@ -1363,6 +1362,8 @@ document.addEventListener("play", e => { if(e.target.tagName === "AUDIO") audioE
 const mmss = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
 const normA = s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
 
+// Track list (no book text): used when the transcripts file is not available
+const META = [{"id":"u01_wu_01","u":1,"kind":"rep","title":"Vocabulário: personalidade","ref":"p. 2 B","dur":13},{"id":"u01_wu_02","u":1,"kind":"zoom","title":"Zoom-In: Amanda e Lily","ref":"p. 3 A","dur":89},{"id":"u01_ls01_01","u":1,"kind":"rep","title":"Pronúncia: redução do to → /tə/","ref":"p. 4 D","dur":87},{"id":"u01_ls01_02","u":1,"kind":"conv","title":"Conversation Model: conhecer alguém","ref":"p. 5 A","dur":33},{"id":"u01_ls01_03","u":1,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 5 B","dur":89},{"id":"u01_ls01_04","u":1,"kind":"rep","title":"Vocabulário: hobbies","ref":"p. 5","dur":27},{"id":"u01_ls02_01","u":1,"kind":"rep","title":"Vocabulário: adjetivo + preposição","ref":"p. 6 A","dur":66},{"id":"u01_ls02_02","u":1,"kind":"conv","title":"Conversation Model: animar um amigo","ref":"p. 7 A","dur":33},{"id":"u01_ls02_03","u":1,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 7 B","dur":93},{"id":"u01_ls03_01","u":1,"kind":"read","title":"Leitura: Does birth order determine personality?","ref":"p. 8 A","dur":180},{"id":"u01_ls04_01","u":1,"kind":"rep","title":"Vocabulário: tipos de amigos","ref":"p. 10 A","dur":66},{"id":"u01_ls04_02","u":1,"kind":"listen","title":"Todd e Claire: o segredo da Emma","ref":"p. 10 C · p. 11 D","dur":169},{"id":"atr_u01_ur_01","u":1,"kind":"review","title":"Unit Review: cinco conversas","ref":"extra","dur":98},{"id":"u02_wu_01","u":2,"kind":"rep","title":"Pronúncia: bow, shake hands, kiss, hug","ref":"p. 13","dur":13},{"id":"u02_wu_02","u":2,"kind":"rep","title":"Vocabulário: atividades turísticas","ref":"p. 14 B","dur":50},{"id":"u02_wu_03","u":2,"kind":"zoom","title":"Zoom-In: Ping e Marta","ref":"p. 15 A","dur":81},{"id":"u02_ls01_01","u":2,"kind":"rep","title":"Particípios passados","ref":"p. 16","dur":155},{"id":"u02_ls01_02","u":2,"kind":"rep","title":"Pronounce the grammar: past × present perfect","ref":"p. 16 B","dur":108},{"id":"u02_ls01_03","u":2,"kind":"rep","title":"Pronúncia: o /t/ que some em haven't / hasn't","ref":"p. 16 E","dur":62},{"id":"u02_ls01_04","u":2,"kind":"conv","title":"Conversation Model: reencontrar um amigo","ref":"p. 17 A","dur":32},{"id":"u02_ls01_05","u":2,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 17 B","dur":112},{"id":"u02_ls02_01","u":2,"kind":"rep","title":"Pronounce the grammar: ever, before, yet, already","ref":"p. 18 B","dur":126},{"id":"u02_ls02_02","u":2,"kind":"listen","title":"Seis turistas: o que já fizeram?","ref":"p. 18 C","dur":162},{"id":"u02_ls02_03","u":2,"kind":"conv","title":"Conversation Model: sugerir passeios","ref":"p. 19 A","dur":24},{"id":"u02_ls02_04","u":2,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 19 B","dur":77},{"id":"u02_ls03_01","u":2,"kind":"read","title":"Leitura: The ways we greet each other","ref":"p. 20 A","dur":149},{"id":"u02_ls04_01","u":2,"kind":"rep","title":"Vocabulário: adjetivos -ing / -ed","ref":"p. 22 A","dur":148},{"id":"u02_ls04_02","u":2,"kind":"listen","title":"Três histórias: Chris, Kim e Cecilia","ref":"p. 23 D–E","dur":321},{"id":"atr_u02_ur_01","u":2,"kind":"review","title":"Unit Review: turista em Vancouver","ref":"extra","dur":77},{"id":"u03_wu_01","u":3,"kind":"rep","title":"Vocabulário: gêneros de filme","ref":"p. 26 B","dur":34},{"id":"u03_wu_02","u":3,"kind":"zoom","title":"Zoom-In: Kayla e Max","ref":"p. 27 A","dur":83},{"id":"u03_ls01_01","u":3,"kind":"rep","title":"Vocabulário: desculpas por atraso","ref":"p. 28 A","dur":64},{"id":"u03_ls01_02","u":3,"kind":"listen","title":"Cinco atrasos: o que aconteceu?","ref":"p. 28 B","dur":141},{"id":"u03_ls01_03","u":3,"kind":"rep","title":"Pronounce the grammar: for e since","ref":"p. 28 D","dur":56},{"id":"u03_ls01_04","u":3,"kind":"rep","title":"Pronúncia: o /h/ que some","ref":"p. 29 I","dur":98},{"id":"u03_ls01_05","u":3,"kind":"conv","title":"Conversation Model: desculpar-se pelo atraso","ref":"p. 29 A","dur":30},{"id":"u03_ls01_06","u":3,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 29 B","dur":80},{"id":"u03_ls02_01","u":3,"kind":"rep","title":"Pronounce the grammar: outros usos do present perfect","ref":"p. 30 B","dur":62},{"id":"u03_ls02_02","u":3,"kind":"rep","title":"Pronounce the grammar: would rather","ref":"p. 30 E","dur":60},{"id":"u03_ls02_03","u":3,"kind":"conv","title":"Conversation Model: escolher um filme","ref":"p. 31 A","dur":23},{"id":"u03_ls02_04","u":3,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 31 B","dur":58},{"id":"u03_ls03_01","u":3,"kind":"rep","title":"Vocabulário: adjetivos para filmes","ref":"p. 32 A","dur":50},{"id":"u03_ls03_03","u":3,"kind":"listen","title":"Seis resenhas de filmes","ref":"p. 32 C · p. 33 D–E","dur":319},{"id":"u03_ls04_01","u":3,"kind":"read","title":"Leitura: What is it about our favorite movies?","ref":"p. 34 A","dur":133},{"id":"atr_u03_ur_01","u":3,"kind":"review","title":"Unit Review: Cinema Sid","ref":"extra","dur":176},{"id":"u04_wu_01","u":4,"kind":"rep","title":"Pronúncia: tipos de hospedagem","ref":"p. 37","dur":25},{"id":"u04_wu_02","u":4,"kind":"rep","title":"Vocabulário: instalações e comodidades","ref":"p. 38 B","dur":66},{"id":"u04_wu_03","u":4,"kind":"zoom","title":"Zoom-In: Paula e Brad","ref":"p. 39 A","dur":79},{"id":"u04_ls01_01","u":4,"kind":"rep","title":"Vocabulário: recados por telefone","ref":"p. 40 A","dur":45},{"id":"u04_ls01_02","u":4,"kind":"listen","title":"Quatro ligações: quem atendeu?","ref":"p. 40 B","dur":78},{"id":"u04_ls01_03","u":4,"kind":"rep","title":"Pronounce the grammar: will","ref":"p. 40 D","dur":85},{"id":"u04_ls01_04","u":4,"kind":"listen","title":"Anotando recados","ref":"p. 41 F","dur":155},{"id":"u04_ls01_05","u":4,"kind":"rep","title":"Pronúncia: contrações com will","ref":"p. 41 G","dur":84},{"id":"u04_ls01_06","u":4,"kind":"conv","title":"Conversation Model: deixar recado","ref":"p. 41 A","dur":34},{"id":"u04_ls01_07","u":4,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 41 B","dur":86},{"id":"u04_ls02_01","u":4,"kind":"rep","title":"Vocabulário: quartos e camas","ref":"p. 42 A","dur":61},{"id":"u04_ls02_02","u":4,"kind":"conv","title":"Conversation Model: check-in e check-out","ref":"p. 43 A","dur":51},{"id":"u04_ls02_03","u":4,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 43 B","dur":145},{"id":"u04_ls03_01","u":4,"kind":"rep","title":"Vocabulário: pedir serviços no hotel","ref":"p. 44 A","dur":119},{"id":"u04_ls03_02","u":4,"kind":"listen","title":"Hóspedes ligando para o hotel","ref":"p. 44 C–D","dur":242},{"id":"u04_ls04_01","u":4,"kind":"read","title":"Leitura: H2H MyHouse=YourHotel","ref":"p. 46 A","dur":165},{"id":"atr_u04_ur_01","u":4,"kind":"review","title":"Unit Review: pedidos no hotel","ref":"extra","dur":149},{"id":"u05_wu_01","u":5,"kind":"rep","title":"Pronúncia: piercings, tattoos, nail art","ref":"p. 49","dur":23},{"id":"u05_wu_02","u":5,"kind":"rep","title":"Vocabulário: cuidados pessoais","ref":"p. 50 B","dur":127},{"id":"u05_wu_03","u":5,"kind":"zoom","title":"Zoom-In: Julie e Sam","ref":"p. 51 A","dur":76},{"id":"u05_ls01_01","u":5,"kind":"rep","title":"Pronounce the grammar: some e any","ref":"p. 52 B","dur":87},{"id":"u05_ls01_02","u":5,"kind":"rep","title":"Pronounce the grammar: a lot of, many, much","ref":"p. 52 F","dur":71},{"id":"u05_ls01_03","u":5,"kind":"conv","title":"Conversation Model: pedir algo na loja","ref":"p. 53 A","dur":28},{"id":"u05_ls01_04","u":5,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 53 B","dur":86},{"id":"u05_ls02_01","u":5,"kind":"rep","title":"Vocabulário: serviços de cuidado pessoal","ref":"p. 54 A","dur":59},{"id":"u05_ls02_02","u":5,"kind":"rep","title":"Pronúncia: vogais átonas /ə/","ref":"p. 54 B","dur":61},{"id":"u05_ls02_03","u":5,"kind":"listen","title":"Marcando horário no salão","ref":"p. 54 C","dur":162},{"id":"u05_ls02_04","u":5,"kind":"rep","title":"Pronounce the grammar: someone, no one, anyone","ref":"p. 54 E","dur":93},{"id":"u05_ls02_05","u":5,"kind":"conv","title":"Conversation Model: marcar horário","ref":"p. 55 A","dur":31},{"id":"u05_ls02_06","u":5,"kind":"rep","title":"Pronunciation practice: repita a conversa","ref":"p. 55 B","dur":85},{"id":"u05_ls03_01","u":5,"kind":"rep","title":"Vocabulário: procedimentos estéticos","ref":"p. 56 A","dur":81},{"id":"u05_ls03_02","u":5,"kind":"listen","title":"Mia, Jayden e Tyler","ref":"p. 56 C · p. 57 D","dur":342},{"id":"u05_ls04_01","u":5,"kind":"read","title":"Leitura: Teens Anonymous","ref":"p. 58 A","dur":206},{"id":"atr_u05_ur_01","u":5,"kind":"review","title":"Unit Review: qual é o produto?","ref":"extra","dur":107},{"id":"atr_u05_ur_02","u":5,"kind":"review","title":"Unit Review: someone, no one, anyone","ref":"extra","dur":109}];
 let audioSrc = id => "audio/" + id + ".mp3";   // bundled files; replaced by blob URLs when loaded from the device
 function player(t){
   const a = document.createElement("audio");
@@ -1372,6 +1373,7 @@ function player(t){
   return a;
 }
 function transcript(t, a, open){
+  if(!t.segs || !t.segs.length) return document.createDocumentFragment();
   const d = document.createElement("details"); if(open) d.open = true;
   d.innerHTML = `<summary>Transcrição (${t.segs.length} trechos · toque num trecho para ouvir dali)</summary><div class="tr">${t.segs.map(s=>`<p data-s="${s[0]}" data-e="${s[1]}"><small>${mmss(s[0])}</small>${esc(s[2])}</p>`).join("")}</div>`;
   const ps = [...d.querySelectorAll(".tr p")];
@@ -1407,6 +1409,8 @@ function lquiz(items){
   return w;
 }
 function cloze(t, a){
+  if(!t.lines){ const p = document.createElement("p"); p.className = "why";
+    p.textContent = "O ditado precisa do arquivo de transcrições (audio.json) na pasta dos áudios. Sem ele, dá para ouvir a conversa pelo player."; return p; }
   const w = document.createElement("div"); w.className = "cl";
   let stopAt = null;
   a.addEventListener("timeupdate", () => {
@@ -1483,41 +1487,45 @@ let localMode = false;
 function audioNote(html){ document.querySelectorAll(".audio-unit").forEach(b => b.innerHTML = html); }
 function loaderHTML(msg){
   return `<div class="acard"><header><h5>Carregar os áudios neste aparelho</h5></header>
-    <p>Os áudios do livro não ficam guardados neste site. Escolha a pasta <b>audios-site</b> (80 arquivos .mp3 e o <code>audio.json</code>) que está no seu computador ou celular. O navegador guarda uma cópia (~75 MB), e depois disso não precisa repetir neste aparelho.</p>
+    <p>Os áudios do livro não ficam neste site. Escolha a pasta <b>Connectivity_2_Audio</b>, a pasta original do livro, no seu computador ou celular. A página pega sozinha só os ${META.length} áudios das Unidades 1 a 5 usados aqui e ignora o resto. O navegador guarda uma cópia (~75 MB), e depois disso não precisa repetir neste aparelho.</p>
     ${msg ? `<p class="why">${msg}</p>` : ""}
     <div class="qactions">
-      <label class="btn">Escolher arquivos</label>
-      <label class="btn ghost">Escolher a pasta inteira (computador)<input type="file" class="pick-dir" webkitdirectory multiple hidden></label>
+      <label class="btn">Escolher a pasta<input type="file" class="pick-dir" webkitdirectory multiple hidden></label>
+      <label class="btn ghost">Escolher arquivos (celular)<input type="file" class="pick-files" multiple accept=".mp3,audio/mpeg,.json,application/json" hidden></label>
     </div>
-    <input type="file" class="pick-files" multiple accept=".mp3,audio/mpeg,.json,application/json" hidden>
-    <p class="best">No celular, toque em "Escolher arquivos", abra a pasta audios-site e selecione todos os arquivos.</p></div>`;
+    <p class="best">No celular, se "Escolher a pasta" não funcionar, use "Escolher arquivos", abra a pasta Connectivity_2_Audio e selecione todos. Os que não forem das Unidades 1 a 5 são ignorados.</p></div>`;
 }
 function showLoader(msg){
   audioNote(loaderHTML(msg));
   document.querySelectorAll(".audio-unit").forEach(box => {
-    const inp = box.querySelector(".pick-files"), lab = box.querySelector("label.btn:not(.ghost)");
-    const id = "pick-" + box.dataset.u; inp.id = id; lab.setAttribute("for", id);
-    inp.addEventListener("change", () => importFiles(inp.files));
-    box.querySelector(".pick-dir").addEventListener("change", e => importFiles(e.target.files));
+    box.querySelectorAll(".pick-dir, .pick-files").forEach(inp => {
+      inp.id = (inp.classList.contains("pick-dir") ? "pick-dir-" : "pick-files-") + box.dataset.u;
+      inp.addEventListener("change", () => importFiles(inp.files));
+    });
   });
 }
+// tnac2_asb_u01_wu_01.mp3 → u01_wu_01 · tnac2_atr_u01_ur_01.mp3 → atr_u01_ur_01 · u01_wu_01.mp3 stays as is
+const trackId = name => name.replace(/\.mp3$/i, "").replace(/^tnac2_asb_/i, "").replace(/^tnac2_(atr_)/i, "$1");
 async function importFiles(list){
-  const files = [...list]; const json = files.find(f => /audio\.json$/i.test(f.name));
-  const mp3s = files.filter(f => /\.mp3$/i.test(f.name));
-  if(!json) return showLoader("Faltou o arquivo <code>audio.json</code>. Selecione ele junto com os .mp3.");
-  audioNote('<p class="loading">Guardando os áudios neste aparelho…</p>');
+  const files = [...list], wanted = new Set(META.map(t => t.id));
+  const mp3s = files.filter(f => /\.mp3$/i.test(f.name) && wanted.has(trackId(f.name)));
+  const json = files.find(f => /(^|\/)audio\.json$/i.test(f.webkitRelativePath || f.name) || /^audio\.json$/i.test(f.name));
+  if(!mp3s.length) return showLoader(`Nenhum dos ${META.length} áudios das Unidades 1 a 5 foi encontrado entre os ${files.length} arquivos escolhidos. Confira se é a pasta Connectivity_2_Audio.`);
+  audioNote(`<p class="loading">Guardando ${mp3s.length} áudios neste aparelho…</p>`);
   try{
-    const data = JSON.parse(await json.text());
     try{ await navigator.storage?.persist?.(); }catch(e){}
-    await IDB.putMany([["__audio.json", data], ...mp3s.map(f => [f.name.replace(/\.mp3$/i,""), f])]);
+    const entries = mp3s.map(f => [trackId(f.name), f]);
+    if(json){ try{ entries.push(["__audio.json", JSON.parse(await json.text())]); }catch(e){} }
+    await IDB.putMany(entries);
     startLocal();
   }catch(e){ showLoader("Não foi possível guardar os arquivos (" + esc(e.message || e) + "). Verifique se há espaço livre no aparelho e tente de novo."); }
 }
 async function startLocal(){
   try{
-    const data = await IDB.get("__audio.json");
-    if(!data) return showLoader();
-    const keys = new Set(await IDB.keys()); const urls = {};
+    const keys = new Set(await IDB.keys());
+    if(!META.some(t => keys.has(t.id))) return showLoader();
+    const data = (await IDB.get("__audio.json")) || META;
+    const urls = {};
     for(const t of data){ if(keys.has(t.id)){ const blob = await IDB.get(t.id); urls[t.id] = URL.createObjectURL(blob); } }
     audioSrc = id => urls[id] || "";
     localMode = true;
@@ -1525,7 +1533,7 @@ async function startLocal(){
     renderAudio(data.filter(t => urls[t.id]));
     document.querySelectorAll(".audio-unit").forEach(box => {
       const p = document.createElement("p"); p.className = "best";
-      p.innerHTML = `Áudios carregados deste aparelho${missing ? ` (faltaram ${missing} arquivos)` : ""}. `;
+      p.innerHTML = `Áudios carregados deste aparelho${missing ? ` (faltaram ${missing} de ${data.length})` : ""}.${data === META ? " Sem o arquivo de transcrições: a transcrição e o ditado não aparecem." : ""} `;
       const b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.style.cssText = "font-size:.8rem;padding:4px 10px";
       b.textContent = "Remover os áudios deste aparelho";
       b.onclick = async () => { await IDB.clear(); showLoader("Áudios removidos deste aparelho."); };
@@ -1539,10 +1547,13 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
 (function(){
   const root = document.documentElement;
   const dark = matchMedia("(prefers-color-scheme: dark)");
-  const btns = [...document.querySelectorAll("[data-th]")];
+  const tb = document.getElementById("th-toggle");
   const current = () => root.getAttribute("data-theme") || (dark.matches ? "dark" : "light");
-  const paint = () => btns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.th === current())));
-  btns.forEach(b => b.addEventListener("click", () => { root.setAttribute("data-theme", b.dataset.th); try{ localStorage.setItem("c2-theme", b.dataset.th); }catch(e){} paint(); }));
+  // the symbol shows the theme you switch TO: ☾ in light mode, ☀ in dark mode
+  const paint = () => { const d = current() === "dark"; tb.textContent = d ? "☀" : "☾";
+    const lbl = d ? "Mudar para o tema claro" : "Mudar para o tema escuro"; tb.title = lbl; tb.setAttribute("aria-label", lbl); };
+  tb.addEventListener("click", () => { const next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); try{ localStorage.setItem("c2-theme", next); }catch(e){} paint(); });
   dark.addEventListener?.("change", paint);
   new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:["data-theme"]});
   paint();
