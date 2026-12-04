@@ -289,6 +289,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
    <option value="blank">blank</option><option value="blankq">blank? (subindo)</option><option value="dada">da da DAH</option><option value="hmm">hmm hmm</option>
    <option value="music">Musical (três notas)</option><option value="pause">Só pausa</option></select></div>
   <div class="row"><button type="button" class="btn" id="say-test">Testar</button><span class="best" id="say-msg" aria-live="polite"></span></div>
+  <div class="row"><span class="best" id="say-diag"></span></div>
  </div>
 </div></nav>
 
@@ -1690,7 +1691,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   const save = () => { try{ localStorage.setItem("c2-say", JSON.stringify(P)); }catch(e){} };
 
   // ---- voices ----
-  let voices = [];
+  let voices = [], allCount = 0, deviceDefault = false, lastErr = "";
   const norm = l => (l || "").replace("_", "-").toLowerCase();
   function pickVoice(){
     const acc = P.acc.toLowerCase();
@@ -1699,20 +1700,35 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     if(!list.length){ list = voices; fallback = true; }
     return { voice: list.find(v => v.voiceURI === P.voice) || list[0] || null, list, fallback };
   }
-  function refreshVoices(){
-    voices = synth.getVoices().filter(v => norm(v.lang).startsWith("en"));
+  function diag(){
+    const v = pickVoice().voice;
+    $("say-diag").textContent = "Diagnóstico: vozes listadas pelo navegador " + allCount + " · em inglês " + voices.length +
+      " · em uso: " + (deviceDefault ? "voz padrão do aparelho, pedindo " + P.acc : (v ? v.name + " (" + v.lang + ")" : "nenhuma")) +
+      (lastErr ? " · último erro: " + lastErr : "");
+  }
+  function refreshVoices(final){
+    const all = synth.getVoices() || [];
+    allCount = all.length;
+    voices = all.filter(v => norm(v.lang).startsWith("en"));
+    // D-016: a browser that lists NO voice at all (e.g. Edge on Android) still speaks with the device default
+    if(voices.length || allCount) deviceDefault = false; else if(final) deviceDefault = true;
     const { voice, list, fallback } = pickVoice();
     selVoice.innerHTML = "";
+    if(deviceDefault){ const o = document.createElement("option"); o.textContent = "Voz padrão do aparelho"; selVoice.appendChild(o); }
     list.forEach(v => { const o = document.createElement("option"); o.value = v.voiceURI;
       o.textContent = v.name + (v.localService ? "" : " (internet)"); selVoice.appendChild(o); });
     if(voice) selVoice.value = voice.voiceURI;
     selVoice.disabled = list.length < 2;
-    body.classList.toggle("say-ready", voices.length > 0);
-    msg.textContent = !voices.length ? "Este aparelho não tem voz em inglês. No Android: Configurações → Gerenciamento geral → Saída de texto para fala → Google → Instalar dados de voz → English."
+    body.classList.toggle("say-ready", voices.length > 0 || deviceDefault);
+    const fix = "Nas configurações do Android, procure “texto em voz” (ou “conversão de texto em voz”), escolha o mecanismo do Google e instale o idioma English.";
+    msg.textContent = deviceDefault ? "Este navegador não mostra as vozes do aparelho; a página usa a voz padrão do celular, pedindo inglês. Toque em Testar: se não falar em inglês, " + fix.charAt(0).toLowerCase() + fix.slice(1)
+      : !voices.length ? (allCount ? "As vozes deste aparelho não incluem inglês. " + fix : "Procurando as vozes do aparelho…")
       : (fallback && P.acc === "en-GB") ? "Sem voz britânica neste aparelho; usando a americana." : "";
+    diag();
   }
-  synth.addEventListener?.("voiceschanged", refreshVoices);
-  let tries = 0; (function poll(){ refreshVoices(); if(!voices.length && ++tries < 20) setTimeout(poll, 250); })();
+  let tries = 0;
+  synth.addEventListener?.("voiceschanged", () => refreshVoices(tries >= 6));
+  (function poll(){ refreshVoices(tries >= 6); if(!voices.length && ++tries < 20) setTimeout(poll, 250); })();
 
   // ---- speaking ----
   let run = 0, keep = [], lit = null, activeBtn = null;          // keep: Chrome may drop unreferenced utterances
@@ -1724,7 +1740,8 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
       if(voice){ try{ u.voice = voice; }catch(e){} }
       u.rate = rate; u.pitch = pitch || 1;
       let done = false; const end = () => { if(!done){ done = true; keep = keep.filter(x => x !== u); res(); } };
-      u.onend = end; u.onerror = end; keep.push(u);
+      u.onend = end; keep.push(u);
+      u.onerror = e => { const c = e && e.error; if(c && c !== "interrupted" && c !== "canceled"){ lastErr = c; diag(); } end(); };
       setTimeout(end, 2500 + text.length * 140 / rate);          // safety net if the engine never answers
       synth.speak(u);
     });
