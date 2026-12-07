@@ -289,6 +289,18 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .rep details summary{cursor:pointer;font-size:0.8125rem;color:var(--accent)}
 @media (max-width:620px){.rep > div{grid-template-columns:1fr}}
 .loading{color:var(--muted);font-size:0.9375rem}
+/* "Como usar" tab (D-026, docs/ajuda.md) */
+.help-list{display:grid;gap:10px}
+details.help{background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.help summary{cursor:pointer;padding:13px 18px;font-weight:700;font-family:var(--display);font-size:1.0625rem;list-style:none;display:flex;gap:10px;align-items:center}
+details.help summary::-webkit-details-marker{display:none}
+details.help summary::after{content:"+";font-family:var(--mono);color:var(--muted);margin-left:auto}
+details.help[open] summary::after{content:"–"}
+details.help .hb{padding:0 22px 18px;display:grid;gap:10px;font-size:1rem}
+details.help ul,details.help ol{margin:0;padding-left:22px;display:grid;gap:6px}
+details.help h4{font-size:1rem;font-weight:700;margin-top:4px}
+details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.top .lead a{color:var(--accent)}
 @media (max-width:560px){
   .rule,.quiz,.acard{padding:16px}
   .mist > div{padding:14px 16px}
@@ -310,7 +322,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 <header class="top"><div class="wrap">
   <p class="eyebrow">Inglês 5 · Connectivity Level 2 · Unidades 1–5</p>
   <h1>Revisão Connectivity 2</h1>
-  <p class="lead">Cada unidade tem a gramática explicada em português, o vocabulário e as expressões do livro, os áudios do livro com transcrição e gabarito, e um exercício que corrige na hora e explica o porquê. Comece pela unidade que você acha mais difícil.</p>
+  <p class="lead">Cada unidade tem a gramática explicada em português, o vocabulário e as expressões do livro, os áudios do livro com transcrição e gabarito, e um exercício que corrige na hora e explica o porquê. Comece pela unidade que você acha mais difícil. Primeira vez aqui? Veja <a href="#ajuda">Como usar</a>.</p>
 </div></header>
 
 <nav class="tabs" aria-label="Unidades"><div class="wrap">
@@ -321,6 +333,7 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
   <a href="#u4" title="Unidade 4: Away from Home"><small>U4</small><span class="nm">Away from Home</span></a>
   <a href="#u5" title="Unidade 5: Looking Good"><small>U5</small><span class="nm">Looking Good</span></a>
   <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
+  <a href="#ajuda" title="Como usar esta página"><small>?</small>Como usar</a>
  </div>
  <div class="prefs">
   <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
@@ -1065,6 +1078,165 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div class="qactions"><button class="btn" type="submit">Começar novo simulado</button></div>
   </form>
   <div class="quiz" id="general" data-units="1,2,3,4,5" data-n="25" data-id="geral"></div>
+</section>
+
+<!-- ============ HOW TO USE (D-026, docs/ajuda.md) ============ -->
+<!-- Manual for whoever studies. Any change the student can see must update this tab in the same commit. Portuguese only, no voice marks. -->
+<section class="view" id="v-ajuda" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Manual</p>
+    <h2>Como usar esta página</h2>
+    <p>Toque num assunto para abrir. Tudo o que você ajusta aqui fica salvo só neste aparelho.</p>
+  </div>
+
+  <section class="block"><div class="help-list">
+
+  <details class="help" open><summary>Para começar</summary><div class="hb">
+    <p>A página revisa as <b>Unidades 1 a 5</b> do livro <i>Connectivity Level 2</i>. Cada unidade é uma aba do menu (U1 a U5) e tem a mesma sequência de blocos: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
+    <ul>
+      <li><b>Para estudar um assunto:</b> abra a unidade, leia a Gramática e faça o Pratique no fim. Cada resposta é corrigida na hora, com a explicação.</li>
+      <li><b>Para a prova oral:</b> use o bloco <b>Conversas</b> de cada unidade (veja "Conversas" abaixo).</li>
+      <li><b>Para testar tudo junto:</b> use a aba <b>Simulado</b>.</li>
+      <li><b>Para rever o que você já errou:</b> toque na <b>★</b>.</li>
+    </ul>
+    <p>Funciona no computador e no celular. Não precisa de conta nem de cadastro: suas escolhas e resultados ficam guardados no navegador deste aparelho e não passam para outro.</p>
+  </div></details>
+
+  <details class="help"><summary>A barra do topo</summary><div class="hb">
+    <p>A barra fica sempre visível, mesmo quando você desce a página.</p>
+    <ul>
+      <li><b>U1 … U5, Simulado, Como usar:</b> as abas. Em telas menores aparece só o número da unidade.</li>
+      <li><b>Ícone de texto com alto-falante:</b> abre e fecha o <b>leitor de texto</b>, para ouvir qualquer frase que você escrever ou colar.</li>
+      <li><b>★</b>: abre <b>Seus erros</b>.</li>
+      <li><b>☾ / ☀</b>: troca entre tema claro e escuro.</li>
+      <li><b>Ícone de alto-falante (modo ouvir):</b> liga e desliga a voz que lê o inglês da página. Ligado, ele fica colorido.</li>
+      <li><b>⚙</b>: ajustes da voz. Só funciona com o modo ouvir ligado.</li>
+      <li><b>A− / A+</b>: diminui e aumenta a letra (de 90% a 180%). O número ao lado mostra o tamanho atual.</li>
+    </ul>
+    <p>Se o navegador não tiver voz, o modo ouvir, o ⚙ e o leitor de texto não aparecem. O resto funciona normalmente.</p>
+  </div></details>
+
+  <details class="help"><summary>Uma unidade, bloco a bloco</summary><div class="hb">
+    <h4>Gramática</h4>
+    <p>Cada regra explicada em português, com exemplos em inglês. As linhas <b>Dica</b> (verde) ajudam a decorar; as linhas <b>Pegadinha</b> ou <b>Cuidado</b> (vermelho) mostram o erro comum, marcado com ✗, e a forma certa, marcada com ✓.</p>
+    <h4>Vocabulário</h4>
+    <p>As palavras do livro em listas por assunto, com a tradução. Toque no título de uma lista para abrir ou fechar.</p>
+    <h4>Expressões</h4>
+    <p>As frases prontas do livro para usar na conversa (<i>Zoom-In</i> e <i>Social language</i>), com o sentido em português.</p>
+    <h4>Conversas</h4>
+    <p>Role-play das conversas das lições 1 e 2, para treinar a fala. Explicado em "Conversas" abaixo.</p>
+    <h4>Áudios</h4>
+    <p>Os áudios do livro com exercícios de compreensão, ditado e transcrição. Explicado em "Áudios do livro" abaixo.</p>
+    <h4>Pratique</h4>
+    <p>Exercício de múltipla escolha só daquela unidade. Explicado em "Exercícios" abaixo.</p>
+  </div></details>
+
+  <details class="help"><summary>Conversas (role-play para a prova oral)</summary><div class="hb">
+    <p>A voz faz o papel do seu parceiro e você fala a sua parte <b>em voz alta</b>. A página não grava nem avalia a sua fala: você confere sozinho, comparando com o texto.</p>
+    <ol>
+      <li>Toque no título da conversa para abrir.</li>
+      <li>Em <b>Você fala como</b>, escolha <b>A</b> ou <b>B</b>. A voz faz o outro.</li>
+      <li>Em <b>Versão</b>, escolha:
+        <ul>
+          <li><b>Modelo do livro:</b> as falas exatamente como no livro. Bom para decorar.</li>
+          <li><b>Com suas ideias:</b> as falas com espaços (<span class="k">___</span>) para você completar com o que quiser, como no <i>Pair Work</i> do livro. "Ver um exemplo" mostra uma resposta possível.</li>
+        </ul>
+      </li>
+      <li>Se quiser, marque <b>Esconder minhas falas</b>, para falar de memória (depois toque em "Ver a fala" para conferir), e <b>Voz lenta</b>.</li>
+      <li>Toque em <b>▶ Começar</b>. A fala do parceiro aparece e é lida. Quando aparecer <b>Sua vez: fale em voz alta</b>, fale e toque em <b>Continuar ▶</b>.</li>
+      <li>No fim, toque em <b>⇄ Trocar de papel</b> e repita a conversa pelo outro lado. As ideias do <i>Keep Talking</i> ajudam a continuar a conversa além do livro.</li>
+    </ol>
+    <p>Acima das falas ficam a <b>Social language</b> (a frase em destaque da lição) e as <b>Ideas</b> do livro. A voz das Conversas funciona mesmo com o modo ouvir desligado.</p>
+  </div></details>
+
+  <details class="help"><summary>Áudios do livro</summary><div class="hb">
+    <h4>Na primeira vez em cada aparelho</h4>
+    <p>Se os áudios não aparecerem direto, o bloco Áudios pede para você carregá-los. Você precisa da pasta <b>Connectivity_2_Audio</b>, a pasta original de áudios do livro.</p>
+    <ul>
+      <li><b>No computador:</b> toque em <b>Escolher a pasta</b> e selecione a pasta Connectivity_2_Audio.</li>
+      <li><b>No celular:</b> toque em <b>Escolher arquivos (celular)</b>, abra a pasta Connectivity_2_Audio e selecione todos os arquivos.</li>
+    </ul>
+    <p>A página pega sozinha só os áudios das Unidades 1 a 5 e ignora o resto. O navegador guarda uma cópia (cerca de 75 MB), então isso só precisa ser feito uma vez por aparelho. Se a pasta tiver o arquivo <b>audio.json</b>, aparecem também a transcrição e o ditado.</p>
+    <h4>O que tem em cada unidade</h4>
+    <ul>
+      <li><b>Listenings do livro, com gabarito:</b> ouça primeiro sem ler, responda às perguntas e só depois abra a transcrição para conferir.</li>
+      <li><b>Ditado do Zoom-In:</b> escreva as palavras que faltam. O <b>▶</b> de cada fala toca só aquela fala, quantas vezes quiser. <b>Verificar</b> corrige; <b>Mostrar respostas</b> preenche o que faltou.</li>
+      <li><b>Unit Review:</b> áudios extras, com perguntas feitas a partir do que é dito.</li>
+      <li><b>Conversas e leituras para ouvir lendo junto:</b> a transcrição acompanha o áudio. Toque num trecho para ouvir a partir dali e repita imitando o ritmo.</li>
+      <li><b>Ouvir e repetir:</b> vocabulário, gramática e pronúncia.</li>
+    </ul>
+    <p>As transcrições foram feitas automaticamente e podem ter pequenos erros, principalmente em nomes próprios. Para liberar espaço, use <b>Remover os áudios deste aparelho</b>, no fim do bloco.</p>
+  </div></details>
+
+  <details class="help"><summary>Exercícios: Pratique, Simulado e Seus erros</summary><div class="hb">
+    <h4>Pratique (em cada unidade)</h4>
+    <ul>
+      <li>Toque na alternativa. A correção aparece na hora, com a resposta certa e o porquê. Depois toque em <b>Próxima</b>.</li>
+      <li>No computador, as teclas <span class="k">1</span> a <span class="k">4</span> escolhem a alternativa.</li>
+      <li>No fim aparecem o resultado e a lista das que você errou. <b>Refazer só as erradas</b> repete apenas essas; <b>Recomeçar</b> embaralha tudo de novo.</li>
+      <li>A página guarda o seu melhor resultado em cada exercício ("melhor: …%").</li>
+    </ul>
+    <h4>Simulado</h4>
+    <p>Escolha as unidades e a quantidade de questões (15, 25, 40 ou Todas) e toque em <b>Começar novo simulado</b>. Questões e alternativas são embaralhadas a cada vez.</p>
+    <h4>Seus erros (★)</h4>
+    <p>Os pontos em que já houve erro nos exercícios de aula, com a forma errada riscada, a certa ao lado e a explicação. No fim, <b>Treine só os seus pontos fracos</b> é um exercício só com questões sobre esses pontos.</p>
+  </div></details>
+
+  <details class="help"><summary>Voz: ouvir o inglês da página</summary><div class="hb">
+    <ol>
+      <li>Toque no <b>ícone de alto-falante</b> da barra do topo para ligar o <b>modo ouvir</b>.</li>
+      <li>Aparece um pequeno ícone de voz ao lado de cada frase em inglês. Toque para ouvir; toque de novo para parar.</li>
+      <li>Em Vocabulário e Expressões, <b>▶ Ouvir a lista</b> lê todos os itens em sequência.</li>
+    </ol>
+    <h4>Ajustes (⚙)</h4>
+    <ul>
+      <li><b>Velocidade:</b> Normal ou Lenta.</li>
+      <li><b>Sotaque:</b> Americano ou Britânico.</li>
+      <li><b>Voz:</b> as vozes em inglês do seu aparelho.</li>
+      <li><b>Lacuna:</b> como a voz fala um espaço em branco (<span class="k">___</span>). O padrão é "blank".</li>
+      <li><b>Testar:</b> lê uma frase de exemplo, para conferir a voz.</li>
+    </ul>
+    <h4>O que a voz lê e o que não lê</h4>
+    <ul>
+      <li>Lê só o inglês. Nunca lê a parte em português nem a forma errada de uma frase.</li>
+      <li>Nos exercícios, você pode ouvir a pergunta e cada alternativa isolada antes de responder. A frase completa só é lida com a resposta certa, depois que você responde.</li>
+      <li>A voz é do próprio aparelho: serve para a pronúncia das palavras, mas pode errar nomes, horários e entonação. O modelo de entonação é o áudio do livro.</li>
+    </ul>
+  </div></details>
+
+  <details class="help"><summary>Ler um texto (qualquer frase)</summary><div class="hb">
+    <p>Para ouvir uma frase que não está na página: uma frase do professor, de um exercício ou de um texto.</p>
+    <ol>
+      <li>Toque no <b>ícone de texto com alto-falante</b> da barra do topo.</li>
+      <li>Escreva ou cole o texto (até 5.000 caracteres).</li>
+      <li>Toque em <b>▶ Ouvir</b>. <b>Devagar</b> lê mais lento; <b>Limpar</b> apaga o texto.</li>
+    </ol>
+    <p>Frases em inglês são lidas com a voz em inglês; frases em português, com a voz do idioma do aparelho. Use <span class="k">___</span> para marcar uma lacuna. O último texto fica guardado. O leitor funciona mesmo com o modo ouvir desligado.</p>
+  </div></details>
+
+  <details class="help"><summary>O que fica salvo neste aparelho</summary><div class="hb">
+    <ul>
+      <li>Tema, tamanho da letra e ajustes da voz.</li>
+      <li>O seu melhor resultado em cada exercício.</li>
+      <li>O último texto do leitor.</li>
+      <li>Os áudios, se você os carregou (cerca de 75 MB).</li>
+    </ul>
+    <p>Nada disso sai do aparelho nem passa para outro computador ou celular. Em janela anônima, nada fica salvo. Limpar os dados do site no navegador apaga tudo; os áudios também podem ser apagados pelo botão <b>Remover os áudios deste aparelho</b>.</p>
+  </div></details>
+
+  <details class="help"><summary>Problemas comuns</summary><div class="hb">
+    <ul>
+      <li><b>Não aparece o ícone de alto-falante:</b> este navegador não tem voz. Tente outro navegador (Edge ou Chrome).</li>
+      <li><b>O modo ouvir liga, mas os ícones de voz somem:</b> o aparelho não tem voz em inglês. No Android: <i>Configurações → Gerenciamento geral → Saída de texto para fala → Google → Instalar dados de voz → English</i>. Depois feche e abra a página.</li>
+      <li><b>A voz lê o inglês com sotaque de português:</b> abra o ⚙, escolha outra voz e toque em <b>Testar</b>. A linha de diagnóstico do ⚙ ajuda a identificar o problema (uma foto dela basta).</li>
+      <li><b>A voz demora a aparecer:</b> a lista de vozes chega alguns segundos depois de a página abrir. Espere um pouco e tente de novo.</li>
+      <li><b>Os áudios não aparecem:</b> confira se escolheu a pasta <b>Connectivity_2_Audio</b>. No celular, se "Escolher a pasta" não funcionar, use "Escolher arquivos".</li>
+      <li><b>A transcrição e o ditado não aparecem:</b> falta o arquivo <b>audio.json</b> na pasta dos áudios. Os players funcionam sem ele.</li>
+      <li><b>"Não foi possível guardar os arquivos":</b> falta espaço no aparelho, ou a página está numa janela anônima.</li>
+    </ul>
+  </div></details>
+
+  </div></section>
 </section>
 
 </main>
@@ -2251,7 +2423,7 @@ const RP = [
 
 
 // routing
-const views = ["u1","u2","u3","u4","u5","erros","quiz"];
+const views = ["u1","u2","u3","u4","u5","erros","quiz","ajuda"];
 function route(){
   const h = location.hash.slice(1); const v = views.includes(h) ? h : "u1";
   views.forEach(x => { document.getElementById("v-"+x).hidden = x !== v; });
