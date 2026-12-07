@@ -89,6 +89,42 @@ body.say-on.say-ready .saybar{display:flex}
 .reader .rd-count{margin-left:auto;font-variant-numeric:tabular-nums}
 .reader .rd-now:empty{display:none}
 @media (max-width:560px){ .reader{left:8px;right:8px;width:auto;bottom:max(8px,env(safe-area-inset-bottom,0px));padding:12px 14px} }
+/* role-play of the conversations (docs/role-play.md, D-025) */
+.rp-intro{color:var(--muted);max-width:75ch}
+.rp-card [hidden]{display:none!important}
+.rp-list{display:grid;gap:12px}
+.rp-card{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:0}
+.rp-card > summary{cursor:pointer;padding:14px 20px;font-size:1.0625rem;list-style-position:inside}
+.rp-card[open] > summary{border-bottom:1px solid var(--line)}
+.rp-n,.rp-card .lbl{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rp-pt{color:var(--muted);font-size:0.9375rem}
+.rp-body{display:grid;gap:14px;padding:16px 20px 20px}
+.rp-ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.rp-opt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp-chk{display:inline-flex;align-items:center;gap:6px;font-size:0.9375rem;cursor:pointer;min-height:32px}
+.rp-chk input{width:18px;height:18px;accent-color:var(--accent)}
+.rp-help{display:grid;gap:6px;font-size:0.9375rem;background:var(--accent-soft);border-radius:8px;padding:10px 14px}
+.rp-idea{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 10px;margin:2px 0;font-size:0.875rem}
+.rp-log{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rp-log:empty{display:none}
+.rp-log li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-width:min(46rem,92%);border-radius:12px;padding:10px 14px;min-width:0}
+.rp-log .rp-them{background:var(--paper);border:1px solid var(--line);justify-self:start}
+.rp-log .rp-me{background:var(--ok-soft);border:1px solid var(--ok);justify-self:end}
+.rp-log .rp-h{font-family:var(--mono);font-size:0.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:2px 0;justify-self:center}
+.rp-who{flex:1 1 100%;font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rp-cue{flex:1 1 100%;font-weight:700;color:var(--ok);font-size:0.9375rem}
+.rp-txt{font-size:1.0625rem;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.rp-hidden{font-style:italic;color:var(--muted)}
+.rp-gap{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--ok);color:transparent;line-height:1.1}
+.rp-shown{display:inline-flex;align-items:center;gap:6px 10px;flex-wrap:wrap;flex:1 1 100%}
+.rp-rev{font:inherit;font-size:0.875rem;font-weight:600;padding:5px 12px;border-radius:7px;border:1.5px solid var(--ok);background:transparent;color:var(--ok);cursor:pointer;min-height:32px}
+.rp-say{display:none;align-items:center;justify-content:center;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;padding:0;line-height:0;vertical-align:middle}
+body.say-ready .rp-say{display:inline-flex}
+.rp-end{display:grid;gap:6px;font-size:0.9375rem;border-left:3px solid var(--ok);padding:4px 0 4px 12px}
+.rp-end ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.rp-bar{display:flex;flex-wrap:wrap;gap:10px}
+.rp-bar .btn{min-height:44px}
+@media (max-width:560px){ .rp-card > summary{padding:12px 14px} .rp-body{padding:12px 14px 16px} .rp-log li{max-width:100%} .rp-say{width:34px;height:34px} }
 /* narrower screens: unit tabs show only U1…U5 so the menu never needs a scrollbar */
 @media (max-width:1100px){ nav.tabs a .nm{display:none} nav.tabs a small{margin-right:0;font-size:0.8125rem;color:inherit} }
 @media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end;flex-wrap:wrap} nav.tabs a{padding:7px 11px} .saypanel{padding:10px 12px;gap:10px 14px} .saypanel .row{width:100%} .say{width:32px;height:32px} }
@@ -434,6 +470,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div><b class="en">That might cheer you up.</b><span>Isso pode te animar.</span></div>
   </div></section>
 
+  <section class="block" id="conv-u1"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
+    <div class="rp-list" data-u="1"></div>
+  </section>
+
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 1</span></h3>
     <div class="audio-unit" data-u="1"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
@@ -558,6 +599,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div><b data-rid="U2-E-05" data-say="I hope you don't mind my asking, but ___">I hope you don't mind my asking, but…</b><span>Espero que não se importe, mas…</span></div>
   </div></section>
 
+  <section class="block" id="conv-u2"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
+    <div class="rp-list" data-u="2"></div>
+  </section>
+
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 2</span></h3>
     <div class="audio-unit" data-u="2"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
@@ -676,6 +722,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div><b class="en">Have you been here long?</b><span>Faz tempo que você chegou?</span></div>
   </div></section>
 
+  <section class="block" id="conv-u3"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
+    <div class="rp-list" data-u="3"></div>
+  </section>
+
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 3</span></h3>
     <div class="audio-unit" data-u="3"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
@@ -792,6 +843,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div><b class="en">Would you like to leave a message?</b><span>Quer deixar recado?</span></div>
     <div><b class="en">Could you spell your last name?</b><span>Pode soletrar seu sobrenome?</span></div>
   </div></section>
+
+  <section class="block" id="conv-u4"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
+    <div class="rp-list" data-u="4"></div>
+  </section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 4</span></h3>
     <div class="audio-unit" data-u="4"><p class="loading">Carregando os áudios da unidade…</p></div>
@@ -919,6 +975,11 @@ label.btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
     <div><b class="en">beauty isn't skin deep</b><span>beleza não é só aparência</span></div>
     <div><b class="en">A picture is worth a thousand words.</b><span>Uma imagem vale mais que mil palavras.</span></div>
   </div></section>
+
+  <section class="block" id="conv-u5"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
+    <div class="rp-list" data-u="5"></div>
+  </section>
 
   <section class="block"><h3>Áudios <span class="tag">listening · unidade 5</span></h3>
     <div class="audio-unit" data-u="5"><p class="loading">Carregando os áudios da unidade…</p></div>
@@ -1915,8 +1976,279 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
   selVoice.addEventListener("change", () => { P.voice = selVoice.value; save(); });
   selGap.addEventListener("change", () => { P.gap = selGap.value; save(); });
   $("say-test").addEventListener("click", () => { warm(); stop(); const my = run; synth.cancel(); sleep(60).then(() => sayText("I can't stand ___ movies.", my)); });
+  // ---- small API for the role-play (D-025): works with the 🔊 mode off, like the reader ----
+  window.C2SAY = {
+    ok: () => body.classList.contains("say-ready"),
+    stop,
+    async say(t, slow){ warm(); stop(); const my = run; await sleep(60); if(my !== run) return false; await sayText(t, my, slow ? 0.7 : P.rate); return my === run; }
+  };
   paint();
 })();
+
+// ---- Role-play: conversations of lessons 1 and 2 of each unit (docs/role-play.md, D-025) ----
+// Line: [role, model (book), frame (Pair Work; null = same as model), example (ours; null = frame without "___", else model)]
+const RP = [
+ {u:1, t:"Get to know someone", pt:"Conhecer alguém", pg:5,
+  soc:["What a coincidence!", "Quando você descobre um interesse em comum."],
+  ideas:["repairing motorcycles","gardening","playing video games","baking","collecting coins"],
+  ideasPt:"Hobbies (use a forma -ing):",
+  keep:[["Pergunte quando a pessoa faz o hobby.","When do you usually go gardening?"],["Pergunte por que ela não gosta de algo.","Why don't you like driving?"]],
+  parts:[{L:[
+   ["A","So tell me about yourself."],
+   ["B","Sure! What would you like to know?"],
+   ["A","Well, for example, do you have any hobbies?"],
+   ["B","Hobbies? Not really.","Hobbies? ___.","Hobbies? Yes. I love baking."],
+   ["A","What about other interests?"],
+   ["B","Well, I like cooking and watching classic movies.","Well, I like ___.","Well, I like reading and playing video games."],
+   ["A","Me too! And is there anything you definitely don't enjoy?","___. And is there anything you definitely don't enjoy?","Me too! And is there anything you definitely don't enjoy?"],
+   ["B","Let me think… Oh, yeah! I really don't like driving.","Let me think… Oh, yeah! I really don't like ___.","Let me think… Oh, yeah! I really don't like exercising."],
+   ["A","Me neither! What a coincidence! We have a lot in common.","___.","Me neither! What a coincidence! We have a lot in common."]
+  ]}]},
+ {u:1, t:"Cheer up a friend", pt:"Animar um amigo", pg:7,
+  soc:["Are you sure?", "Reforça que você quer mesmo ajudar."],
+  ideas:["going out for a cup of coffee","taking a walk in the park with me","taking a day off"],
+  ideasPt:"Sugestões (depois de how about, use -ing):",
+  keep:[["Faça perguntas específicas.","Is your boss very critical?"],["Convide a pessoa a contar mais.","Anything else?"],["Dê outras sugestões.","How about calling your mom?"]],
+  parts:[{L:[
+   ["A","Hey, Leon, what's up? You look down.","Hey, ___, what's up? You look ___.","Hey, Paula, what's up? You look tired."],
+   ["B","Just some minor problems at work. Thanks for asking. It's nothing serious.","Just some minor problems at ___. Thanks for asking. It's nothing serious.","Just some minor problems at school. Thanks for asking. It's nothing serious."],
+   ["A","Are you sure?"],
+   ["B","Well, actually, I'm thinking of quitting my job. The situation is impossible.","Well, actually, ___.","Well, actually, I'm worried about failing my English test."],
+   ["A","I'm so sorry. Is there anything I can do?","___. Is there anything I can do?","Oh, that's too bad. Is there anything I can do?"],
+   ["B","Probably not, but I appreciate your concern."],
+   ["A","Well, how about meeting to see a movie sometime? That might cheer you up.","Well, how about ___? That might cheer you up.","Well, how about going out for a cup of coffee? That might cheer you up."],
+   ["B","OK! How's this weekend?","…","Good idea! How's this afternoon?"]
+  ]}]},
+ {u:2, t:"Catch up with an old friend", pt:"Pôr a conversa em dia com um velho amigo", pg:17,
+  soc:["It's been a long time! Nice to see you again!", "Para alguém que você não vê há algum tempo. Também: It's been too long! / Great to see you again!"],
+  ideas:["You've gotten engaged.","You've changed careers.","You've moved.","Nothing has changed."],
+  ideasPt:"Novidades (present perfect):",
+  keep:[["Faça mais perguntas sobre o que a pessoa tem feito.","Where did you go?"],["Dê mais detalhes.","We got married two weeks ago!"]],
+  parts:[{L:[
+   ["A","Daniel! It's been a long time! How have you been?","___! It's been ___! How have you been?","Paula! It's been too long! How have you been?"],
+   ["B","Cody! Nice to see you again! I've been fine, thanks. And you?","___! ___. I've been fine, thanks. And you?","Rafael! Great to see you again! I've been fine, thanks. And you?"],
+   ["A","Not bad. So what have you been up to?","___. So what have you been up to?","Pretty good. So what have you been up to?"],
+   ["B","Actually, I've been on vacation. I took a cruise. What about you?","Actually, ___. What about you?","Actually, I've changed careers. I'm a nurse now. What about you?"],
+   ["A","Me? I've been pretty busy. I just started a new job this week.","Me? ___.","Me? I've moved. I live downtown now."],
+   ["B","That's great! Listen, I've got to go. But I'd love to catch up some time.","___! Listen, I've got to go. But I'd love to catch up some time.","That's great! Listen, I've got to go. But I'd love to catch up some time."],
+   ["A","Absolutely. Let's get together soon.","___. Let's get together ___.","Absolutely. Let's get together next week."]
+  ]}]},
+ {u:2, t:"Suggest tourist activities", pt:"Sugerir passeios turísticos", pg:19,
+  soc:["I hope you don't mind my asking, but…", "Quando a pergunta pode parecer indiscreta."],
+  ideas:["take a tour of the National Museum","go to the beach","try the local food","take the cable car"],
+  ideasPt:"Passeios (Have you … yet? / Have you ever …?):",
+  keep:[["Pergunte sobre outros passeios e lugares.","Have you ever been to the old town?"],["Faça outras sugestões.","You should try the local food."]],
+  parts:[{L:[
+   ["A","I hope you don't mind my asking, but where are you from?"],
+   ["B","Me? I'm from Brazil.","Me? I'm from ___.","Me? I'm from Canada."],
+   ["A","Welcome to Tokyo! Have you been here before?","Welcome to ___! Have you been here before?","Welcome to Rio! Have you been here before?"],
+   ["B","Actually, it's my first time. I arrived last Tuesday.","Actually, ___.","Actually, it's my second time. I was here in 2019."],
+   ["A","Have you gone shopping in the Ginza yet?","Have you ___?","Have you taken the cable car to Sugarloaf Mountain yet?"],
+   ["B","No, I haven't.","…","No, I haven't. Is it far from here?"],
+   ["A","Well, it's awesome. You should go.","…","Not really. It's awesome. You should go."],
+   ["B","Thanks for the suggestion!"]
+  ]}]},
+ {u:3, t:"Apologize for being late", pt:"Pedir desculpas pelo atraso", pg:29,
+  soc:["The tickets are on me. / My treat.", "Para oferecer pagar. Também: Let me get the tickets. / I'll get the tickets."],
+  ideas:["I got stuck in traffic.","I missed the bus.","I couldn't get a taxi.","I had to work late."],
+  ideasPt:"Explicações para o atraso:",
+  keep:[["Pergunte sobre o filme.","Who's in it? What's it about? Is it a comedy?"],["Combinem o que fazer depois do filme.","How about getting something to eat after the show?"]],
+  parts:[{L:[
+   ["A","Sorry I'm late. I couldn't find parking. Have you been here long?","Sorry I'm late. ___. Have you been here long?","Sorry I'm late. I got stuck in traffic. Have you been here long?"],
+   ["B","For about five minutes. But no worries.","For about ___. But no worries.","For about ten minutes. But no worries."],
+   ["A","Have you checked the show times?"],
+   ["B","Yes. Unfortunately, the 7:00 show for Funny Weekend is sold out. But The Cable Car is playing at 7:10.","Yes. ___.","Yes. Unfortunately, the 6:55 show for Bad Traffic is sold out. But it's playing again at 9:10."],
+   ["A","That sounds good. Hey, the tickets are on me.","That sounds ___. Hey, ___.","That sounds great. Hey, let me get the tickets."],
+   ["B","That's really not necessary."],
+   ["A","My treat. I insist!"]
+  ]}]},
+ {u:3, t:"Choose a movie to watch", pt:"Escolher um filme para ver", pg:31,
+  soc:["That works for me.", "Para concordar com um plano."],
+  ideas:["an action movie","a comedy","a horror film","a documentary","a science-fiction film","an animated film"],
+  ideasPt:"Gêneros (I can't stand… / I'd rather see…):",
+  keep:[["Sugira outros filmes e gêneros.","What about a documentary?"],["Faça mais perguntas.","Who's in it? Have you seen it before?"],["Fale mais sobre um filme.","It's the best movie I've ever seen."]],
+  parts:[{L:[
+   ["A","Hi, Liz! How about a movie tonight?","Hi, ___! How about a movie tonight?","Hi, Ana! How about a movie tonight?"],
+   ["B","That works for me. What are you in the mood for—a good love story?","That works for me. What are you in the mood for—a ___?","That works for me. What are you in the mood for—a horror film?"],
+   ["A","No offense, but I can't stand love stories. I think I'd rather see a classic film like Men in Black. What do you think?","No offense, but I can't stand ___. I think I'd rather see ___. What do you think?","No offense, but I can't stand horror films. I think I'd rather see a comedy. What do you think?"],
+   ["B","That sounds good. I've always wanted to see that one.","…","That sounds good. I'd rather not see anything scary tonight."]
+  ]}]},
+ {u:4, t:"Leave and take telephone messages", pt:"Deixar e anotar recados por telefone", pg:41,
+  soc:["Is that all?", "Mostra que você está disposto a fazer mais."],
+  ideas:["I'll call back later.","I'll be at the Frank Hotel.","I'll meet her in an hour."],
+  ideasPt:"Recados (futuro com will):",
+  keep:[["Deixe outro recado.","And please tell him I'll call back tomorrow."],["Confirme que entendeu o recado.","Could you please repeat that?"],["Peça mais informações.","What's your phone number?"]],
+  parts:[{L:[
+   ["A","Hello? I'd like to speak to Jack Bates.","Hello? I'd like to speak to ___.","Hello? I'd like to speak to Maria Lopes."],
+   ["B","I'll ring that room for you… I'm sorry. He's not answering. Would you like to leave a message?","I'll ___… I'm sorry. ___. Would you like to leave a message?","I'll ring that room for you… I'm sorry. She's not answering. Would you like to leave a message?"],
+   ["A","Yes. Please tell him that Chris Oliver called.","Yes. Please tell ___ that ___ called.","Yes. Please tell her that Paulo Souza called."],
+   ["B","Could you spell your last name for me?"],
+   ["A","Sure. It's O-L-I-V-E-R. Oh. And please tell him that I'll meet him at the Clancy Hotel at 6:00 this evening.","Sure. It's ___. And please tell ___ that ___.","Sure. It's S-O-U-Z-A. And please tell her that I'll call back after lunch."],
+   ["B","Is that all?"],
+   ["A","Yes, thanks.","___!","Yes, thanks!"]
+  ]}]},
+ {u:4, t:"Check in to and out of a hotel", pt:"Fazer check-in e check-out num hotel", pg:43,
+  soc:["By the way, …", "Para introduzir um assunto novo."],
+  ideas:["the airport shuttle","a taxi","the subway","a city bus"],
+  ideasPt:"Transporte (By the way, I need…):",
+  keep:[["Hóspede: pergunte sobre serviços.","Is the business center open?"],["Hóspede: relate um problema.","Actually, my TV wasn't working."],["Recepção: pergunte sobre a estadia.","How was your stay?"]],
+  parts:[{h:"Checking in", L:[
+   ["A","Hello! I'm checking in. The name's Arnold.","___. I'm checking in. The name's ___.","Good evening. I'm checking in. The name's Costa."],
+   ["B","Do you have a reservation?"],
+   ["A","Yes. For a double room with two queen-size beds.","Yes. For a ___.","Yes. For a single room with a king-size bed."],
+   ["B","Oh, yes. Here it is. May I have your credit card?"],
+   ["A","Here you go.","…","Here you go."]
+  ]},{h:"Checking out", L:[
+   ["A","Hello. I'm checking out of room 211. Here's the key.","___. I'm checking out of room ___. Here's the key.","Good morning. I'm checking out of room 305. Here's the key."],
+   ["B","Thank you. Did you have anything from the minibar?","Thank you. Did you have anything from the minibar yesterday?","Thank you. Did you have anything from the minibar yesterday?"],
+   ["A","Yes, I did. A bottle of water.","___…","Yes, I did. Two sodas."],
+   ["B","OK. I'll add that to your bill. Would you like to put this on your credit card?","___. Would you like to put this on your credit card?","OK. I'll add that to your bill. Would you like to put this on your credit card?"],
+   ["A","Yes, please. Here you go. By the way, I need to go to the airport.","Yes, please. By the way, I need ___.","Yes, please. By the way, I need a taxi."],
+   ["B","No problem. If you step outside, you can get the airport shuttle.","…","No problem. If you wait here, I'll call one for you."]
+  ]}]},
+ {u:5, t:"Ask for something in a store", pt:"Pedir algo numa loja", pg:53,
+  soc:["I appreciate it.", "Para agradecer o esforço de alguém."],
+  ideas:["Tooth care: aisle 4","Shaving supplies: aisle 3","Nail care: aisle 2","Hair care: aisle 2","Skin care: aisle 1","Makeup: aisle 1"],
+  ideasPt:"Corredores da loja (store directory):",
+  keep:[["Pergunte sobre os produtos.","How much is this sunscreen?"],["Peça outro tamanho ou cor.","Can I get this nail polish in purple?"],["Pergunte por algo mais barato.","Do you have any cheaper razors?"]],
+  parts:[{L:[
+   ["A","Excuse me. I'm looking for dental floss.","Excuse me. I'm looking for ___.","Excuse me. I'm looking for shampoo."],
+   ["B","Dental floss? That should be in aisle 4, in the tooth care section.","___? That should be in ___.","Shampoo? That should be in aisle 2, in the hair care section."],
+   ["A","I looked and there wasn't any.","I looked and there ___ any.","I looked and there wasn't any."],
+   ["B","Oh, I'm sorry. Let me get you some from the back. Anything else?","Oh, I'm sorry. Let me get you ___ from the back. Anything else?","Oh, I'm sorry. Let me get you some from the back. Anything else?"],
+   ["A","Actually, yes. I need a toothbrush.","Actually, yes. I need ___.","Actually, yes. I need some razors."],
+   ["B","No problem. There are some right over there.","No problem. There ___ right over there.","No problem. There are some right over there."],
+   ["A","Thanks.","…","Thanks."],
+   ["B","And I'll be right back with your dental floss.","…","And I'll be right back with your shampoo."],
+   ["A","Thanks. I appreciate it.","…","Thanks. I appreciate it."]
+  ]}]},
+ {u:5, t:"Make an appointment for personal care", pt:"Marcar um horário num salão", pg:55,
+  soc:["That won't work.", "Para recusar um horário sugerido."],
+  ideas:["haircut: Eva / Rob","pedicure: Karla / Jun","shave: Frank / Nick","manicure: Marie / Rose","massage: Rachel / Eric","facial: Sofia / Violeta"],
+  ideasPt:"Serviços e profissionais do salão:",
+  keep:[["Pergunte sobre outros serviços.","While I'm here, can someone give me a manicure?"],["Pergunte o preço e a forma de pagamento.","How much is a massage? Do you accept credit cards?"]],
+  parts:[{L:[
+   ["A","Hello. Omni Salon and Spa."],
+   ["B","Hi. This is Carl Miller. I'd like to make an appointment for a haircut.","___. This is ___. I'd like to make an appointment for ___.","Hello. This is Paulo Lima. I'd like to make an appointment for a massage."],
+   ["A","When would you like to come in, Mr. Miller?","When would you like to come in, ___?","When would you like to come in, Mr. Lima?"],
+   ["B","Today, if possible.","___, if possible.","Tomorrow morning, if possible."],
+   ["A","Let me check… Rob has an opening at 12:30.","Let me check… ___ has an opening at ___.","Let me check… Rachel has an opening at 10:00."],
+   ["B","Actually, that won't work. I have a business lunch at 1:00. Is someone available after 4:00?","Actually, that won't work. ___. Is someone available ___?","Actually, that won't work. I have a class at 10:00. Is someone available after 2:00?"],
+   ["A","Yes. Eva can see you then. What time would be good?","Yes. ___ can see you then…","Yes. Eric can see you then. What time would be good?"]
+  ]}]}
+];
+
+// ---- Role-play UI: the voice plays the partner, the student speaks the other part (docs/role-play.md) ----
+(function(){
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const speech = s => s.replace(/\b[A-Z](?:-[A-Z])+\b/g, m => m.split("-").join(", ")).replace(/—/g, ", "); // O-L-I-V-E-R → O, L, I, V, E, R
+  const gapHTML = s => esc(s).replace(/___/g, '<span class="rp-gap" aria-label="espaço para completar">______</span>');
+  const SPK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+  const sayB = t => '<button type="button" class="rp-say" data-t="' + esc(t) + '" title="Ouvir" aria-label="Ouvir">' + SPK + '</button>';
+  const V = () => window.C2SAY || null;
+  const cards = [];
+
+  function line(l){                                   // [role, model, frame, example]
+    const model = l[1], frame = l[2] == null ? model : l[2];
+    const example = l[3] == null ? (frame.includes("___") ? model : frame) : l[3];
+    return { r: l[0], model, frame, example };
+  }
+
+  function build(c, n){
+    const steps = [];
+    c.parts.forEach(p => { if(p.h) steps.push({ h: p.h }); p.L.forEach(l => steps.push(line(l))); });
+    const st = { role: "B", mode: "model", hide: false, slow: false, i: 0, tok: 0, steps };
+    const el = document.createElement("details"); el.className = "rp-card";
+    el.innerHTML =
+      '<summary><span class="rp-n">Lição ' + n + '</span> <b>' + esc(c.t) + '</b> <span class="rp-pt">' + esc(c.pt) + ' · p. ' + c.pg + '</span></summary>' +
+      '<div class="rp-body">' +
+       '<div class="rp-ctl">' +
+        '<div class="rp-opt"><span class="lbl">Você fala como</span><div class="seg"><button type="button" data-role="A">A</button><button type="button" data-role="B">B</button></div></div>' +
+        '<div class="rp-opt"><span class="lbl">Versão</span><div class="seg"><button type="button" data-mode="model">Modelo do livro</button><button type="button" data-mode="ideas">Com suas ideias</button></div></div>' +
+        '<label class="rp-chk"><input type="checkbox" data-k="hide"> Esconder minhas falas</label>' +
+        '<label class="rp-chk"><input type="checkbox" data-k="slow"> Voz lenta</label>' +
+       '</div>' +
+       '<div class="rp-help">' +
+        '<p><span class="lbl">Social language</span> <b>' + esc(c.soc[0]) + '</b> ' + sayB(c.soc[0]) + ' <span class="rp-pt">' + esc(c.soc[1]) + '</span></p>' +
+        '<p><span class="lbl">Ideas</span> <span class="rp-pt">' + esc(c.ideasPt) + '</span> ' + c.ideas.map(x => '<span class="rp-idea">' + esc(x) + '</span>').join(" ") + '</p>' +
+       '</div>' +
+       '<ol class="rp-log" aria-live="polite"></ol>' +
+       '<div class="rp-end" hidden><p><b>Fim da conversa.</b> Troque de papel e repita. Para ir além, continue a conversa <span class="rp-pt">(Keep Talking)</span>:</p><ul>' +
+        c.keep.map(k => '<li><span class="rp-pt">' + esc(k[0]) + '</span> <b>' + esc(k[1]) + '</b> ' + sayB(k[1]) + '</li>').join("") + '</ul></div>' +
+       '<div class="rp-bar"><button type="button" class="btn" data-act="go">▶ Começar</button><button type="button" class="btn ghost" data-act="swap" hidden>⇄ Trocar de papel</button></div>' +
+      '</div>';
+    const log = el.querySelector(".rp-log"), go = el.querySelector('[data-act="go"]'), swap = el.querySelector('[data-act="swap"]'), end = el.querySelector(".rp-end");
+
+    function paint(){
+      el.querySelectorAll("[data-role]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === st.role)));
+      el.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === st.mode)));
+      el.querySelector('[data-k="hide"]').checked = st.hide; el.querySelector('[data-k="slow"]').checked = st.slow;
+    }
+    function reset(){ st.tok++; st.i = 0; log.innerHTML = ""; end.hidden = true; swap.hidden = true; go.textContent = "▶ Começar"; go.hidden = false; }
+    function add(html, cls){ const li = document.createElement("li"); li.className = cls; li.innerHTML = html; log.appendChild(li); li.scrollIntoView({ block: "nearest", behavior: "smooth" }); return li; }
+    const say = t => { const v = V(); return v && v.ok() ? v.say(speech(t), st.slow) : Promise.resolve(true); };
+
+    async function next(){
+      const tok = ++st.tok;
+      go.hidden = true;
+      while(st.i < st.steps.length){
+        const s = st.steps[st.i++];
+        if(s.h){ add(esc(s.h), "rp-h"); continue; }
+        if(s.r !== st.role){                           // partner: shown and spoken
+          const t = st.mode === "model" ? s.model : s.example;
+          add('<span class="rp-who">' + s.r + '</span><span class="rp-txt">' + esc(t) + '</span>' + sayB(t), "rp-them");
+          await say(t);
+          if(tok !== st.tok) return;
+          continue;
+        }
+        // your turn
+        let body, reveal = "", show = "";
+        if(st.mode === "model"){
+          show = s.model;
+          body = st.hide ? '<span class="rp-hidden">Fale de memória e depois confira.</span>' : '<span class="rp-txt">' + esc(s.model) + '</span>' + sayB(s.model);
+          if(st.hide) reveal = "Ver a fala";
+        } else {
+          const free = !/[a-z]/i.test(s.frame);
+          body = free ? '<span class="rp-hidden">Continue a conversa com as suas palavras.</span>' : '<span class="rp-txt">' + gapHTML(s.frame) + '</span>';
+          if(s.frame.includes("___") || free){ reveal = "Ver um exemplo"; show = s.example; }
+          else body += sayB(s.frame);
+        }
+        const li = add('<span class="rp-who">' + s.r + ' · você</span><span class="rp-cue">Sua vez: fale em voz alta.</span>' + body +
+          (reveal ? '<button type="button" class="rp-rev">' + reveal + '</button><span class="rp-shown" hidden><span class="rp-txt">' + esc(show) + '</span>' + sayB(show) + '</span>' : ""), "rp-me");
+        const rv = li.querySelector(".rp-rev");
+        if(rv) rv.addEventListener("click", () => { rv.hidden = true; li.querySelector(".rp-shown").hidden = false; });
+        go.textContent = st.i < st.steps.length ? "Continuar ▶" : "Terminar ▶"; go.hidden = false; go.focus({ preventScroll: true });
+        return;
+      }
+      end.hidden = false; swap.hidden = false; go.textContent = "↺ Recomeçar"; go.hidden = false;
+      st.i = st.steps.length + 1;                      // marks "finished"
+    }
+
+    go.addEventListener("click", () => {
+      if(st.i > st.steps.length || st.i === 0){ reset(); }
+      next();
+    });
+    swap.addEventListener("click", () => { st.role = st.role === "A" ? "B" : "A"; paint(); reset(); next(); });
+    el.querySelectorAll("[data-role]").forEach(b => b.addEventListener("click", () => { st.role = b.dataset.role; paint(); V()?.stop(); reset(); }));
+    el.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { st.mode = b.dataset.mode; paint(); V()?.stop(); reset(); }));
+    el.querySelectorAll("input[data-k]").forEach(i => i.addEventListener("change", () => { st[i.dataset.k] = i.checked; }));
+    el.addEventListener("click", e => {
+      const b = e.target.closest(".rp-say"); if(!b) return;
+      e.preventDefault(); const v = V(); if(v) v.say(speech(b.dataset.t), st.slow);
+    });
+    el.addEventListener("toggle", () => { if(!el.open){ V()?.stop(); reset(); } });
+    paint();
+    cards.push({ stop(){ reset(); } });
+    return el;
+  }
+
+  document.querySelectorAll(".rp-list").forEach(box => {
+    const u = +box.dataset.u; let n = 0;
+    RP.filter(c => c.u === u).forEach(c => box.appendChild(build(c, ++n)));
+  });
+  addEventListener("hashchange", () => { cards.forEach(c => c.stop()); window.C2SAY?.stop(); });
+})();
+
 
 // routing
 const views = ["u1","u2","u3","u4","u5","erros","quiz"];
