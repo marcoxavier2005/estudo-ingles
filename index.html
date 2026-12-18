@@ -49,23 +49,46 @@ mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;pad
 em.en{font-style:normal;font-weight:600}
 code,.mono{font-family:var(--mono);font-size:.82em}
 
-/* header */
-.top{padding-block:28px 18px}
-.top .eyebrow{font-family:var(--mono);font-size:0.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.top h1{font-size:clamp(1.875rem,5vw,2.875rem);font-weight:800;margin-top:6px}
-.top p.lead{color:var(--muted);margin-top:8px;max-width:62ch}
-
-/* tabs */
+/* D-029 E2 · barra do topo, coleção e menu de unidades (docs/design-d029.md) */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
-nav.tabs .tablist{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
+html{scroll-padding-top:72px}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
+.appbar .apin{display:flex;align-items:center;gap:8px;min-height:56px}
+.bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;margin-left:-12px;border:0;border-radius:var(--rt);background:transparent;color:var(--ink);font:inherit;font-family:var(--display);font-weight:700;font-size:1.0625rem;cursor:pointer;white-space:nowrap}
+.bk:hover,.bk[aria-expanded="true"]{background:var(--accent-soft)}
+.pop{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 62px);right:max(16px,env(safe-area-inset-right,0px));width:min(44rem,calc(100% - 32px));max-height:calc(100% - 80px);overflow:auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#bk-panel{left:max(16px,env(safe-area-inset-left,0px));right:auto;width:min(26rem,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:6px}
+#bk-panel[hidden]{display:none}
+.mlbl{font-family:var(--mono);font-size:0.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.books{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.books li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:calc(var(--r) - 4px);color:var(--muted);font-size:0.9375rem}
+.books li b{color:var(--ink);font-weight:600;font-size:1rem}
+.books li.cur{background:var(--accent-soft)}
+.books li.cur a{color:var(--ink);text-decoration:none}
+.books li.cur a b{font-weight:700}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;margin-inline:-16px;border-bottom:1px solid var(--line)}
+.side .mlbl{display:none}
+.side a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:var(--rt);border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.side a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
+.side a .nm{display:none}
+.side a.u small{margin-right:0;font-size:0.8125rem;color:inherit}
+.side a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.side a[aria-current="page"] small{color:var(--paper);opacity:.8}
+@media (max-width:899px){ html{scroll-padding-top:160px} }
+@media (min-width:900px){
+  .shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;align-items:start}
+  .side{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:0;padding:22px 0;border:0;max-height:calc(100vh - 60px);overflow:auto}
+  .side .mlbl{display:block;padding:14px 12px 4px}
+  .side .mlbl:first-child{padding-top:0}
+  .side a{display:flex;align-items:baseline;gap:10px;border:0;background:transparent;white-space:normal;padding:9px 12px}
+  .side a:hover:not([aria-current="page"]){background:var(--accent-soft)}
+  .side a small,.side a.u small{margin-right:0;min-width:1.9em;font-size:0.6875rem;color:var(--muted)}
+  .side a .nm{display:inline;font-weight:500}
+}
 .prefs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .prefs .ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.125rem;line-height:1;cursor:pointer;text-decoration:none;padding:0}
 .prefs .ico:hover:not(:disabled){border-color:var(--accent)}
 .prefs .ico:disabled{opacity:.35;cursor:default}
-.prefs .star{color:var(--accent)}
-.prefs .star[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .prefs .seg button{min-height:38px;min-width:42px}
 .prefs .seg button:disabled{opacity:.4;cursor:default}
 .prefs .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
@@ -133,14 +156,8 @@ body.say-ready .rp-say{display:inline-flex}
 .rp-bar{display:flex;flex-wrap:wrap;gap:10px}
 .rp-bar .btn{min-height:44px}
 @media (max-width:560px){ .rp-card > summary{padding:12px 14px} .rp-body{padding:12px 14px 16px} .rp-log li{max-width:100%} .rp-say{width:34px;height:34px} }
-/* narrower screens: unit tabs show only U1…U5 so the menu never needs a scrollbar */
-@media (max-width:1100px){ nav.tabs a .nm{display:none} nav.tabs a small{margin-right:0;font-size:0.8125rem;color:inherit} }
-@media (max-width:560px){ .prefs{margin-left:0;width:100%;justify-content:flex-end;flex-wrap:wrap} nav.tabs a{padding:7px 11px} .saypanel{padding:10px 12px;gap:10px 14px} .saypanel .row{width:100%} .say{width:32px;height:32px} }
-nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
-nav.tabs a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
-nav.tabs a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-nav.tabs a[aria-current="page"] small{color:var(--paper);opacity:.8}
-nav.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){ .prefs{gap:6px} .side a{padding:7px 11px} .saypanel{padding:10px 12px;gap:10px 14px} .saypanel .row{width:100%} .say{width:32px;height:32px} }
+.side a:focus-visible,.books a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 main{padding-block:26px 60px}
 .view{display:grid;gap:34px}
@@ -308,7 +325,6 @@ details.help .hb{padding:0 22px 18px;display:grid;gap:10px;font-size:1rem}
 details.help ul,details.help ol{margin:0;padding-left:22px;display:grid;gap:6px}
 details.help h4{font-size:1rem;font-weight:700;margin-top:4px}
 details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
-.top .lead a{color:var(--accent)}
 @media (max-width:560px){
   .rule,.quiz,.acard{padding:16px}
   .mist > div{padding:14px 16px}
@@ -322,8 +338,7 @@ details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--pape
 :root:not([data-estilo="apple"]):not([data-estilo="material"]) :is(.rule,details.vocab,.quiz,.mist > div,.acard,.rep,details.help,.rp-card){border:var(--bd)}
 :root:is([data-estilo="apple"],[data-estilo="material"]) :is(.rule,details.vocab,.quiz,.mist > div,.acard,.rep,details.help,.rp-card){border-color:transparent}
 .opts button.opt,.btn,.lq .ch button.opt,.rp-rev{border-radius:var(--rb)}
-nav.tabs a{border-radius:var(--rt)}
-h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
+h1,h2,.unit-head h2{font-weight:var(--hw)}
 /* D-029 · painel Aparência */
 .appanel .seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
 .appanel .seg button:disabled{opacity:.4;cursor:default}
@@ -345,30 +360,28 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
 })();
 </script>
 
-<header class="top"><div class="wrap">
-  <p class="eyebrow">Inglês 5 · Connectivity Level 2 · Unidades 1–5</p>
-  <h1>Revisão Connectivity 2</h1>
-  <p class="lead">Cada unidade tem a gramática explicada em português, o vocabulário e as expressões do livro, os áudios do livro com transcrição e gabarito, e um exercício que corrige na hora e explica o porquê. Comece pela unidade que você acha mais difícil. Primeira vez aqui? Veja <a href="#ajuda">Como usar</a>.</p>
-</div></header>
 
-<nav class="tabs" aria-label="Unidades"><div class="wrap">
- <div class="tablist">
-  <a href="#u1" title="Unidade 1: Making New Friends"><small>U1</small><span class="nm">Making New Friends</span></a>
-  <a href="#u2" title="Unidade 2: Sharing Life Experiences"><small>U2</small><span class="nm">Life Experiences</span></a>
-  <a href="#u3" title="Unidade 3: Talking about Movies"><small>U3</small><span class="nm">Movies</span></a>
-  <a href="#u4" title="Unidade 4: Away from Home"><small>U4</small><span class="nm">Away from Home</span></a>
-  <a href="#u5" title="Unidade 5: Looking Good"><small>U5</small><span class="nm">Looking Good</span></a>
-  <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
-  <a href="#ajuda" title="Como usar esta página"><small>?</small>Como usar</a>
- </div>
+<header class="appbar"><div class="wrap apin">
+ <button type="button" class="bk" id="bk-toggle" aria-expanded="false" aria-controls="bk-panel" title="Livros da coleção"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Connectivity 2</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
  <div class="prefs">
   <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
-  <a href="#erros" class="ico star" title="Seus erros" aria-label="Seus erros">★</a>
   <button type="button" class="ico" id="ap-toggle" aria-expanded="false" aria-controls="ap-panel" title="Aparência: estilo, cores e tamanho da letra" aria-label="Aparência"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.4" fill="currentColor"/><circle cx="15" cy="7.4" r="1.4" fill="currentColor"/></svg></button>
   <button type="button" class="ico" id="say-toggle" hidden aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button type="button" class="ico" id="say-cfg" hidden aria-expanded="false" aria-controls="say-panel" title="Ajustes da voz" aria-label="Ajustes da voz">⚙</button>
  </div>
-  <div class="saypanel appanel" id="ap-panel" hidden role="group" aria-label="Aparência">
+</div>
+ <div class="pop" id="bk-panel" hidden role="group" aria-label="Coleção Connectivity">
+  <p class="mlbl">Coleção Connectivity</p>
+  <ul class="books">
+   <li><b>Connectivity Foundations</b><span>planejado</span></li>
+   <li><b>Connectivity Level 1</b><span>planejado</span></li>
+   <li class="cur"><a href="#u1" aria-current="true"><b>Connectivity Level 2</b></a><span>5 unidades · em uso</span></li>
+   <li><b>Connectivity Level 3</b><span>planejado</span></li>
+   <li><b>Connectivity Level 4</b><span>planejado</span></li>
+   <li><b>Connectivity Level 5</b><span>planejado</span></li>
+  </ul>
+ </div>
+  <div class="saypanel appanel pop" id="ap-panel" hidden role="group" aria-label="Aparência">
   <div class="row"><span class="lbl">Estilo</span><div class="seg"><button type="button" data-estilo="apple" aria-pressed="false">Apple</button><button type="button" data-estilo="material" aria-pressed="false">Material</button><button type="button" data-estilo="cartoes" aria-pressed="false">Cartões</button><button type="button" data-estilo="compacto" aria-pressed="false">Compacto</button></div></div>
   <div class="row"><span class="lbl">Cores</span><div class="seg"><button type="button" data-cores="suave" aria-pressed="false">Claro suave</button><button type="button" data-cores="creme" aria-pressed="false">Creme</button><button type="button" data-cores="escuro" aria-pressed="false">Escuro</button></div></div>
   <div class="row"><span class="lbl">Letra</span>
@@ -377,7 +390,7 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
   </div>
   <div class="row"><span class="best">Fica salvo neste aparelho.</span></div>
  </div>
- <div class="saypanel" id="say-panel" hidden role="group" aria-label="Ajustes da voz">
+ <div class="saypanel pop" id="say-panel" hidden role="group" aria-label="Ajustes da voz">
   <div class="row"><span class="lbl">Velocidade</span><div class="seg"><button type="button" data-rate="1" aria-pressed="true">Normal</button><button type="button" data-rate="0.7" aria-pressed="false">Lenta</button></div></div>
   <div class="row"><span class="lbl">Sotaque</span><div class="seg"><button type="button" data-acc="en-US" aria-pressed="true">Americano</button><button type="button" data-acc="en-GB" aria-pressed="false">Britânico</button></div></div>
   <div class="row"><label class="lbl" for="say-voice">Voz</label><select id="say-voice"></select></div>
@@ -387,7 +400,7 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
   <div class="row"><button type="button" class="btn" id="say-test">Testar</button><span class="best" id="say-msg" aria-live="polite"></span></div>
   <div class="row"><span class="best" id="say-diag"></span></div>
  </div>
-</div></nav>
+</header>
 
 <div class="reader" id="reader" hidden role="dialog" aria-label="Ler um texto">
   <div class="rd-head"><strong>Ler um texto</strong><button type="button" class="rd-x" id="rd-close" aria-label="Fechar">✕</button></div>
@@ -402,7 +415,20 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
   <p class="best rd-now" id="rd-now" aria-live="polite"></p>
 </div>
 
-<main class="wrap">
+<div class="wrap shell">
+<nav class="side" aria-label="Unidades e revisões">
+ <p class="mlbl">Unidades</p>
+ <a href="#u1" class="u" title="Unidade 1: Making New Friends"><small>U1</small><span class="nm">Making New Friends</span></a>
+ <a href="#u2" class="u" title="Unidade 2: Sharing Life Experiences"><small>U2</small><span class="nm">Sharing Life Experiences</span></a>
+ <a href="#u3" class="u" title="Unidade 3: Talking about Movies"><small>U3</small><span class="nm">Talking about Movies</span></a>
+ <a href="#u4" class="u" title="Unidade 4: Away from Home"><small>U4</small><span class="nm">Away from Home</span></a>
+ <a href="#u5" class="u" title="Unidade 5: Looking Good"><small>U5</small><span class="nm">Looking Good</span></a>
+ <p class="mlbl">Revisar</p>
+ <a href="#erros" title="Seus erros, corrigidos"><small>★</small>Seus erros</a>
+ <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
+ <a href="#ajuda" title="Como usar esta página"><small>?</small>Como usar</a>
+</nav>
+<main>
 
 <!-- ============ UNIT 1 ============ -->
 <section class="view" id="v-u1">
@@ -1125,26 +1151,27 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
   <section class="block"><div class="help-list">
 
   <details class="help" open><summary>Para começar</summary><div class="hb">
-    <p>A página revisa as <b>Unidades 1 a 5</b> do livro <i>Connectivity Level 2</i>. Cada unidade é uma aba do menu (U1 a U5) e tem a mesma sequência de blocos: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
+    <p>A página revisa as <b>Unidades 1 a 5</b> do livro <i>Connectivity Level 2</i>. Cada unidade está no menu de unidades (U1 a U5: à esquerda no computador, logo abaixo da barra no celular) e tem a mesma sequência de blocos: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
     <ul>
       <li><b>Para estudar um assunto:</b> abra a unidade, leia a Gramática e faça o Pratique no fim. Cada resposta é corrigida na hora, com a explicação.</li>
       <li><b>Para a prova oral:</b> use o bloco <b>Conversas</b> de cada unidade (veja "Conversas" abaixo).</li>
-      <li><b>Para testar tudo junto:</b> use a aba <b>Simulado</b>.</li>
-      <li><b>Para rever o que você já errou:</b> toque na <b>★</b>.</li>
+      <li><b>Para testar tudo junto:</b> abra o <b>Simulado</b> no menu.</li>
+      <li><b>Para rever o que você já errou:</b> abra <b>★ Seus erros</b> no menu.</li>
     </ul>
     <p>Funciona no computador e no celular. Não precisa de conta nem de cadastro: suas escolhas e resultados ficam guardados no navegador deste aparelho e não passam para outro.</p>
   </div></details>
 
   <details class="help"><summary>A barra do topo</summary><div class="hb">
-    <p>A barra fica sempre visível, mesmo quando você desce a página.</p>
+    <p>A barra e o menu ficam sempre visíveis, mesmo quando você desce a página.</p>
     <ul>
-      <li><b>U1 … U5, Simulado, Como usar:</b> as abas. Em telas menores aparece só o número da unidade.</li>
+      <li><b>Connectivity 2 ▾:</b> abre a coleção de livros. Por enquanto só o livro 2 está na página; os outros aparecem como "planejado".</li>
+      <li><b>Menu de unidades:</b> U1 a U5 e, em "Revisar", ★ Seus erros, Simulado e Como usar. No computador fica numa coluna à esquerda, com o nome de cada unidade; no celular, numa fileira de botões abaixo da barra, só com o número.</li>
       <li><b>Ícone de texto com alto-falante:</b> abre e fecha o <b>leitor de texto</b>, para ouvir qualquer frase que você escrever ou colar.</li>
-      <li><b>★</b>: abre <b>Seus erros</b>.</li>
       <li><b>Ícone de paleta (Aparência):</b> abre o painel com o <b>estilo</b> da página (Apple, Material, Cartões ou Compacto), as <b>cores</b> (Claro suave, Creme ou Escuro) e o <b>tamanho da letra</b> (A− / A+, de 90% a 180%). O estilo muda a letra, os cantos e as sombras; o conteúdo fica no mesmo lugar.</li>
       <li><b>Ícone de alto-falante (modo ouvir):</b> liga e desliga a voz que lê o inglês da página. Ligado, ele fica colorido.</li>
       <li><b>⚙</b>: ajustes da voz. Só funciona com o modo ouvir ligado.</li>
     </ul>
+    <p>Os painéis (coleção, Aparência, ajustes da voz) abrem por cima da página; toque de novo no botão ou aperte Esc para fechar.</p>
     <p>Se o navegador não tiver voz, o modo ouvir, o ⚙ e o leitor de texto não aparecem. O resto funciona normalmente.</p>
   </div></details>
 
@@ -1272,6 +1299,7 @@ h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
 </section>
 
 </main>
+</div>
 
 <script>
 /* Each question: u = unit, t = topic, q = prompt, o = options (first one is correct; they get shuffled), e = explanation, m = 1 if it matches a mistake from the student's notes */
@@ -1942,6 +1970,12 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     const k = b.dataset.estilo ? "estilo" : "cores"; root.setAttribute("data-" + k, b.dataset[k]);
     try{ localStorage.setItem("c2-" + k, b.dataset[k]); }catch(e){} paintAp(); });
   paintAp();
+  // D-029 E2 · menu da coleção; Esc fecha os painéis abertos
+  const bkT = document.getElementById("bk-toggle"), bkP = document.getElementById("bk-panel");
+  bkT.addEventListener("click", () => { const open = bkP.hidden; bkP.hidden = !open; bkT.setAttribute("aria-expanded", String(open)); });
+  addEventListener("keydown", e => { if(e.key !== "Escape") return;
+    [[bkT,bkP],[apT,apP],[document.getElementById("say-cfg"),document.getElementById("say-panel")]].forEach(([t,pn]) => {
+      if(pn && !pn.hidden){ pn.hidden = true; t?.setAttribute("aria-expanded","false"); } }); });
 
   const STEPS = [0.9, 1, 1.12, 1.25, 1.4, 1.6, 1.8];
   const val = document.getElementById("fs-val");
@@ -2319,10 +2353,10 @@ const views = ["u1","u2","u3","u4","u5","erros","quiz","ajuda"];
 function route(){
   const h = location.hash.slice(1); const v = views.includes(h) ? h : "u1";
   views.forEach(x => { document.getElementById("v-"+x).hidden = x !== v; });
-  document.querySelectorAll("nav.tabs a").forEach(a => {
-    const on = a.getAttribute("href") === "#"+v;
-    if(on){ a.setAttribute("aria-current","page"); a.scrollIntoView({block:"nearest",inline:"nearest"}); } else a.removeAttribute("aria-current");
+  document.querySelectorAll(".side a").forEach(a => {
+    if(a.getAttribute("href") === "#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
   });
+  const bk = document.getElementById("bk-panel"); if(bk && !bk.hidden){ bk.hidden = true; document.getElementById("bk-toggle").setAttribute("aria-expanded","false"); }
 }
 addEventListener("hashchange", () => { route(); window.scrollTo({top:0}); });
 route();
