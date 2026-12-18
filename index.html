@@ -84,6 +84,7 @@ html{scroll-padding-top:72px}
   .side a:hover:not([aria-current="page"]){background:var(--accent-soft)}
   .side a small,.side a.u small{margin-right:0;min-width:1.9em;font-size:0.6875rem;color:var(--muted)}
   .side a .nm{display:inline;font-weight:500}
+  .side a[aria-current="page"] small{color:var(--paper);opacity:.85}
 }
 .prefs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
 .prefs .ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.125rem;line-height:1;cursor:pointer;text-decoration:none;padding:0}
@@ -167,6 +168,25 @@ main{padding-block:26px 60px}
 .unit-head p{color:var(--muted)}
 
 section.block{display:grid;gap:14px}
+/* D-029 E3 · abas por etapa dentro da unidade */
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-14px}
+.steps [role="tab"]{font:inherit;font-weight:600;font-size:0.9375rem;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--rt);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.steps .cnt{font-family:var(--mono);font-size:0.75rem;font-weight:500;color:var(--muted)}
+.steps [aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.steps [aria-selected="true"] .cnt{color:var(--paper);opacity:.85}
+:root[data-estilo="apple"] .steps{gap:3px;padding:3px;border-radius:12px;background:var(--line);width:fit-content;max-width:100%}
+:root[data-estilo="apple"] .steps [role="tab"]{border:0;border-radius:9px;background:transparent;color:var(--muted);min-height:40px}
+:root[data-estilo="apple"] .steps [aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+:root[data-estilo="apple"] .steps [aria-selected="true"] .cnt{color:var(--muted);opacity:1}
+:root:is([data-estilo="material"],[data-estilo="compacto"]) .steps{gap:0;border-bottom:1px solid var(--line)}
+:root:is([data-estilo="material"],[data-estilo="compacto"]) .steps [role="tab"]{border:0;border-radius:0;background:transparent;color:var(--muted)}
+:root[data-estilo="material"] .steps [aria-selected="true"]{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+:root[data-estilo="material"] .steps .cnt{padding:1px 7px;border-radius:999px;background:var(--line);color:var(--ink)}
+:root[data-estilo="material"] .steps [aria-selected="true"] .cnt{background:var(--accent);color:var(--paper);opacity:1}
+:root[data-estilo="compacto"] .steps [role="tab"]{padding:0 10px}
+:root[data-estilo="compacto"] .steps [aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+:root[data-estilo="compacto"] .steps .cnt{padding:0 7px;border-radius:10px;background:var(--accent-soft);color:var(--ink);opacity:1}
+.nextstep{display:flex;justify-content:flex-end;padding-top:6px}
 section.block > h3{font-size:1.375rem;font-weight:700;display:flex;align-items:baseline;gap:10px}
 section.block > h3 .tag{font-family:var(--mono);font-size:0.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
@@ -438,7 +458,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <p>Conhecer alguém · animar um amigo · diferenças entre irmãos · tipos de amizade</p>
   </div>
 
-  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 1">
+    <button type="button" role="tab" id="st-u1-gram" aria-controls="b-u1-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">4</span></button>
+    <button type="button" role="tab" id="st-u1-vocab" aria-controls="b-u1-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">30</span></button>
+    <button type="button" role="tab" id="st-u1-expr" aria-controls="b-u1-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">16</span></button>
+    <button type="button" role="tab" id="st-u1-conv" aria-controls="conv-u1" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">2</span></button>
+    <button type="button" role="tab" id="st-u1-audio" aria-controls="b-u1-audio" data-step="audio" aria-selected="false" tabindex="-1">Áudios<span class="cnt">13</span></button>
+    <button type="button" role="tab" id="st-u1-prat" aria-controls="b-u1-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">30</span></button>
+  </div>
+
+  <section class="block" id="b-u1-gram" data-step="gram" role="tabpanel" aria-labelledby="st-u1-gram"><h3>Gramática <span class="tag">grammar</span></h3>
   <div class="rules">
     <article class="rule">
       <h4>Gerúndio ou infinitivo depois de um verbo?</h4>
@@ -482,7 +511,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </article>
   </div></section>
 
-  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <section class="block" id="b-u1-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-u1-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Tipos de amigos <span>p. 10</span></summary><div class="wl">
       <div><b class="en">an acquaintance</b><i>um conhecido</i></div>
@@ -522,7 +551,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </div></details>
   </div></section>
 
-  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <section class="block" id="b-u1-expr" data-step="expr" role="tabpanel" aria-labelledby="st-u1-expr" hidden><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
     <div><b class="en">It's pretty short notice.</b><span>É meio em cima da hora.</span></div>
     <div><b class="en">Are you up for that?</b><span>Vocês estão a fim? Topam?</span></div>
@@ -542,16 +571,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <div><b class="en">That might cheer you up.</b><span>Isso pode te animar.</span></div>
   </div></section>
 
-  <section class="block" id="conv-u1"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+  <section class="block" id="conv-u1" data-step="conv" role="tabpanel" aria-labelledby="st-u1-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
     <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
     <div class="rp-list" data-u="1"></div>
   </section>
 
-  <section class="block"><h3>Áudios <span class="tag">listening · unidade 1</span></h3>
+  <section class="block" id="b-u1-audio" data-step="audio" role="tabpanel" aria-labelledby="st-u1-audio" hidden><h3>Áudios <span class="tag">listening · unidade 1</span></h3>
     <div class="audio-unit" data-u="1"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
 
-  <section class="block"><h3>Pratique <span class="tag">unidade 1</span></h3>
+  <section class="block" id="b-u1-prat" data-step="prat" role="tabpanel" aria-labelledby="st-u1-prat" hidden><h3>Pratique <span class="tag">unidade 1</span></h3>
     <div class="quiz" data-units="1" data-id="u1"></div>
   </section>
 </section>
@@ -564,7 +593,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <p>Reencontrar um velho amigo · sugerir passeios · costumes de cumprimento · uma experiência marcante</p>
   </div>
 
-  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 2">
+    <button type="button" role="tab" id="st-u2-gram" aria-controls="b-u2-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">4</span></button>
+    <button type="button" role="tab" id="st-u2-vocab" aria-controls="b-u2-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">21</span></button>
+    <button type="button" role="tab" id="st-u2-expr" aria-controls="b-u2-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">16</span></button>
+    <button type="button" role="tab" id="st-u2-conv" aria-controls="conv-u2" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">2</span></button>
+    <button type="button" role="tab" id="st-u2-audio" aria-controls="b-u2-audio" data-step="audio" aria-selected="false" tabindex="-1">Áudios<span class="cnt">16</span></button>
+    <button type="button" role="tab" id="st-u2-prat" aria-controls="b-u2-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">31</span></button>
+  </div>
+
+  <section class="block" id="b-u2-gram" data-step="gram" role="tabpanel" aria-labelledby="st-u2-gram"><h3>Gramática <span class="tag">grammar</span></h3>
   <div class="rules">
     <article class="rule">
       <h4>Simple past × present perfect</h4>
@@ -620,7 +658,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </article>
   </div></section>
 
-  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <section class="block" id="b-u2-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-u2-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Atividades turísticas <span>p. 14</span></summary><div class="wl">
       <div><b class="en">take a tour of</b><i>fazer um tour por</i></div>
@@ -651,7 +689,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <p class="intro">Leitura da p. 20, que pode cair: EUA, aperto de mão curto e firme olhando nos olhos. Turquia, aperto menos forte e mais longo. Paris, 2 beijos; Langeac, 3; Córsega, 5. Itália, <i>air kiss</i>. Japão, reverência, mais profunda para pessoas mais velhas ou chefes. Filipinas, a mão do mais velho é levada à testa. Tailândia e Índia, palmas juntas e uma leve reverência. EUA e Canadá, novos costumes informais como o <i>fist bump</i>.</p>
   </section>
 
-  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <section class="block" id="b-u2-expr" data-step="expr" role="tabpanel" aria-labelledby="st-u2-expr" hidden><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
     <div><b class="en">You look familiar.</b><span>Seu rosto não me é estranho.</span></div>
     <div><b class="en">Have we met somewhere before?</b><span>A gente já se conheceu?</span></div>
@@ -671,16 +709,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <div><b data-rid="U2-E-05" data-say="I hope you don't mind my asking, but ___">I hope you don't mind my asking, but…</b><span>Espero que não se importe, mas…</span></div>
   </div></section>
 
-  <section class="block" id="conv-u2"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+  <section class="block" id="conv-u2" data-step="conv" role="tabpanel" aria-labelledby="st-u2-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
     <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
     <div class="rp-list" data-u="2"></div>
   </section>
 
-  <section class="block"><h3>Áudios <span class="tag">listening · unidade 2</span></h3>
+  <section class="block" id="b-u2-audio" data-step="audio" role="tabpanel" aria-labelledby="st-u2-audio" hidden><h3>Áudios <span class="tag">listening · unidade 2</span></h3>
     <div class="audio-unit" data-u="2"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
 
-  <section class="block"><h3>Pratique <span class="tag">unidade 2</span></h3>
+  <section class="block" id="b-u2-prat" data-step="prat" role="tabpanel" aria-labelledby="st-u2-prat" hidden><h3>Pratique <span class="tag">unidade 2</span></h3>
     <div class="quiz" data-units="2" data-id="u2"></div>
   </section>
 </section>
@@ -693,7 +731,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <p>Pedir desculpas pelo atraso · escolher um filme · dar opinião · o que faz um filme ser bom</p>
   </div>
 
-  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 3">
+    <button type="button" role="tab" id="st-u3-gram" aria-controls="b-u3-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">4</span></button>
+    <button type="button" role="tab" id="st-u3-vocab" aria-controls="b-u3-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">30</span></button>
+    <button type="button" role="tab" id="st-u3-expr" aria-controls="b-u3-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">14</span></button>
+    <button type="button" role="tab" id="st-u3-conv" aria-controls="conv-u3" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">2</span></button>
+    <button type="button" role="tab" id="st-u3-audio" aria-controls="b-u3-audio" data-step="audio" aria-selected="false" tabindex="-1">Áudios<span class="cnt">16</span></button>
+    <button type="button" role="tab" id="st-u3-prat" aria-controls="b-u3-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">29</span></button>
+  </div>
+
+  <section class="block" id="b-u3-gram" data-step="gram" role="tabpanel" aria-labelledby="st-u3-gram"><h3>Gramática <span class="tag">grammar</span></h3>
   <div class="rules">
     <article class="rule">
       <h4>Present perfect com for e since</h4>
@@ -734,7 +781,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </article>
   </div></section>
 
-  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <section class="block" id="b-u3-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-u3-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Desculpas por atraso <span>p. 28</span></summary><div class="wl">
       <div><b class="en">I overslept.</b><i>Perdi a hora.</i></div>
@@ -776,7 +823,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </div></details>
   </div></section>
 
-  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <section class="block" id="b-u3-expr" data-step="expr" role="tabpanel" aria-labelledby="st-u3-expr" hidden><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
     <div><b class="en">I'm beat.</b><span>Estou morto de cansado.</span></div>
     <div><b class="en">It's a classic.</b><span>É um clássico: antigo, mas todo mundo ainda gosta.</span></div>
@@ -794,16 +841,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <div><b class="en">Have you been here long?</b><span>Faz tempo que você chegou?</span></div>
   </div></section>
 
-  <section class="block" id="conv-u3"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+  <section class="block" id="conv-u3" data-step="conv" role="tabpanel" aria-labelledby="st-u3-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
     <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
     <div class="rp-list" data-u="3"></div>
   </section>
 
-  <section class="block"><h3>Áudios <span class="tag">listening · unidade 3</span></h3>
+  <section class="block" id="b-u3-audio" data-step="audio" role="tabpanel" aria-labelledby="st-u3-audio" hidden><h3>Áudios <span class="tag">listening · unidade 3</span></h3>
     <div class="audio-unit" data-u="3"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
 
-  <section class="block"><h3>Pratique <span class="tag">unidade 3</span></h3>
+  <section class="block" id="b-u3-prat" data-step="prat" role="tabpanel" aria-labelledby="st-u3-prat" hidden><h3>Pratique <span class="tag">unidade 3</span></h3>
     <div class="quiz" data-units="3" data-id="u3"></div>
   </section>
 </section>
@@ -816,7 +863,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <p>Recados por telefone · check-in e check-out · pedir serviços no hotel · escolher hospedagem</p>
   </div>
 
-  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 4">
+    <button type="button" role="tab" id="st-u4-gram" aria-controls="b-u4-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">3</span></button>
+    <button type="button" role="tab" id="st-u4-vocab" aria-controls="b-u4-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">34</span></button>
+    <button type="button" role="tab" id="st-u4-expr" aria-controls="b-u4-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">15</span></button>
+    <button type="button" role="tab" id="st-u4-conv" aria-controls="conv-u4" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">2</span></button>
+    <button type="button" role="tab" id="st-u4-audio" aria-controls="b-u4-audio" data-step="audio" aria-selected="false" tabindex="-1">Áudios<span class="cnt">17</span></button>
+    <button type="button" role="tab" id="st-u4-prat" aria-controls="b-u4-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">25</span></button>
+  </div>
+
+  <section class="block" id="b-u4-gram" data-step="gram" role="tabpanel" aria-labelledby="st-u4-gram"><h3>Gramática <span class="tag">grammar</span></h3>
   <div class="rules">
     <article class="rule">
       <h4>Futuro com will</h4>
@@ -851,7 +907,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </article>
   </div></section>
 
-  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <section class="block" id="b-u4-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-u4-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Hospedagem, quartos e camas <span>p. 37, 42</span></summary><div class="wl">
       <div><b class="en">a youth hostel</b><i>albergue</i></div>
@@ -897,7 +953,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </div></details>
   </div></section>
 
-  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <section class="block" id="b-u4-expr" data-step="expr" role="tabpanel" aria-labelledby="st-u4-expr" hidden><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
     <div><b class="en">I'm with you.</b><span>Concordo com você.</span></div>
     <div><b class="en">It costs an arm and a leg.</b><span>Custa os olhos da cara.</span></div>
@@ -916,16 +972,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <div><b class="en">Could you spell your last name?</b><span>Pode soletrar seu sobrenome?</span></div>
   </div></section>
 
-  <section class="block" id="conv-u4"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+  <section class="block" id="conv-u4" data-step="conv" role="tabpanel" aria-labelledby="st-u4-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
     <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
     <div class="rp-list" data-u="4"></div>
   </section>
 
-  <section class="block"><h3>Áudios <span class="tag">listening · unidade 4</span></h3>
+  <section class="block" id="b-u4-audio" data-step="audio" role="tabpanel" aria-labelledby="st-u4-audio" hidden><h3>Áudios <span class="tag">listening · unidade 4</span></h3>
     <div class="audio-unit" data-u="4"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
 
-  <section class="block"><h3>Pratique <span class="tag">unidade 4</span></h3>
+  <section class="block" id="b-u4-prat" data-step="prat" role="tabpanel" aria-labelledby="st-u4-prat" hidden><h3>Pratique <span class="tag">unidade 4</span></h3>
     <div class="quiz" data-units="4" data-id="u4"></div>
   </section>
 </section>
@@ -938,7 +994,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <p>Pedir algo numa loja · marcar horário · procedimentos estéticos · beleza interior e exterior</p>
   </div>
 
-  <section class="block"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 5">
+    <button type="button" role="tab" id="st-u5-gram" aria-controls="b-u5-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">5</span></button>
+    <button type="button" role="tab" id="st-u5-vocab" aria-controls="b-u5-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">24</span></button>
+    <button type="button" role="tab" id="st-u5-expr" aria-controls="b-u5-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">17</span></button>
+    <button type="button" role="tab" id="st-u5-conv" aria-controls="conv-u5" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">2</span></button>
+    <button type="button" role="tab" id="st-u5-audio" aria-controls="b-u5-audio" data-step="audio" aria-selected="false" tabindex="-1">Áudios<span class="cnt">18</span></button>
+    <button type="button" role="tab" id="st-u5-prat" aria-controls="b-u5-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">28</span></button>
+  </div>
+
+  <section class="block" id="b-u5-gram" data-step="gram" role="tabpanel" aria-labelledby="st-u5-gram"><h3>Gramática <span class="tag">grammar</span></h3>
   <div class="rules">
     <article class="rule">
       <h4>Contável × incontável</h4>
@@ -993,7 +1058,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     </article>
   </div></section>
 
-  <section class="block"><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <section class="block" id="b-u5-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-u5-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
   <div class="vgroup">
     <details class="vocab" open><summary>Ferramentas e produtos <span>p. 50</span></summary><div class="wl">
       <div><b data-rid="U5-V-01" data-say="a comb. a brush.">a comb / a brush</b><i>pente / escova de cabelo</i></div>
@@ -1027,7 +1092,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <p class="intro">Pronúncia (p. 54): a vogal da sílaba sem acento vira /ə/: m<b>a</b>ssage, f<b>a</b>cial, man<b>i</b>cure, ped<b>i</b>cure, d<b>e</b>od<b>o</b>rant.</p>
   </section>
 
-  <section class="block"><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
+  <section class="block" id="b-u5-expr" data-step="expr" role="tabpanel" aria-labelledby="st-u5-expr" hidden><h3>Expressões <span class="tag">zoom-in & social language</span></h3>
   <div class="phr">
     <div><b class="en">salt and pepper hair</b><span>cabelo grisalho</span></div>
     <div><b data-rid="U5-E-01" data-say="distinguished. gorgeous.">distinguished / gorgeous</b><span>distinto, elegante / lindo</span></div>
@@ -1048,16 +1113,16 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <div><b class="en">A picture is worth a thousand words.</b><span>Uma imagem vale mais que mil palavras.</span></div>
   </div></section>
 
-  <section class="block" id="conv-u5"><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+  <section class="block" id="conv-u5" data-step="conv" role="tabpanel" aria-labelledby="st-u5-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
     <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições 1 e 2.</p>
     <div class="rp-list" data-u="5"></div>
   </section>
 
-  <section class="block"><h3>Áudios <span class="tag">listening · unidade 5</span></h3>
+  <section class="block" id="b-u5-audio" data-step="audio" role="tabpanel" aria-labelledby="st-u5-audio" hidden><h3>Áudios <span class="tag">listening · unidade 5</span></h3>
     <div class="audio-unit" data-u="5"><p class="loading">Carregando os áudios da unidade…</p></div>
   </section>
 
-  <section class="block"><h3>Pratique <span class="tag">unidade 5</span></h3>
+  <section class="block" id="b-u5-prat" data-step="prat" role="tabpanel" aria-labelledby="st-u5-prat" hidden><h3>Pratique <span class="tag">unidade 5</span></h3>
     <div class="quiz" data-units="5" data-id="u5"></div>
   </section>
 </section>
@@ -1151,9 +1216,9 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <section class="block"><div class="help-list">
 
   <details class="help" open><summary>Para começar</summary><div class="hb">
-    <p>A página revisa as <b>Unidades 1 a 5</b> do livro <i>Connectivity Level 2</i>. Cada unidade está no menu de unidades (U1 a U5: à esquerda no computador, logo abaixo da barra no celular) e tem a mesma sequência de blocos: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
+    <p>A página revisa as <b>Unidades 1 a 5</b> do livro <i>Connectivity Level 2</i>. Cada unidade está no menu de unidades (U1 a U5: à esquerda no computador, logo abaixo da barra no celular) e tem a mesma sequência de abas: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
     <ul>
-      <li><b>Para estudar um assunto:</b> abra a unidade, leia a Gramática e faça o Pratique no fim. Cada resposta é corrigida na hora, com a explicação.</li>
+      <li><b>Para estudar um assunto:</b> abra a unidade, leia a aba Gramática e termine na aba Pratique. Cada resposta é corrigida na hora, com a explicação.</li>
       <li><b>Para a prova oral:</b> use o bloco <b>Conversas</b> de cada unidade (veja "Conversas" abaixo).</li>
       <li><b>Para testar tudo junto:</b> abra o <b>Simulado</b> no menu.</li>
       <li><b>Para rever o que você já errou:</b> abra <b>★ Seus erros</b> no menu.</li>
@@ -1176,6 +1241,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </div></details>
 
   <details class="help"><summary>Uma unidade, bloco a bloco</summary><div class="hb">
+    <p>Cada unidade tem uma barra de abas logo abaixo do título: <b>Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique</b>. O número em cada aba mostra quantos itens ela tem (quadros, palavras, expressões, conversas, faixas ou questões). Só a aba escolhida aparece. No fim de cada uma, o botão <b>Próxima etapa</b> leva à seguinte. A página lembra a última aba aberta em cada unidade. No teclado, as setas ← e → trocam de aba.</p>
     <h4>Gramática</h4>
     <p>Cada regra explicada em português, com exemplos em inglês. As linhas <b>Dica</b> (verde) ajudam a decorar; as linhas <b>Pegadinha</b> ou <b>Cuidado</b> (vermelho) mostram o erro comum, marcado com ✗, e a forma certa, marcada com ✓.</p>
     <h4>Vocabulário</h4>
@@ -2358,6 +2424,32 @@ function route(){
   });
   const bk = document.getElementById("bk-panel"); if(bk && !bk.hidden){ bk.hidden = true; document.getElementById("bk-toggle").setAttribute("aria-expanded","false"); }
 }
+// D-029 E3 · abas por etapa dentro de cada unidade (docs/design-d029.md)
+document.querySelectorAll(".steps").forEach(bar => {
+  const view = bar.closest(".view"), u = view.id.slice(2);
+  const tabs = [...bar.querySelectorAll('[role="tab"]')];
+  const blocks = tabs.map(t => document.getElementById(t.getAttribute("aria-controls")));
+  const name = t => t.firstChild.textContent;
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { const on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; blocks[k].hidden = !on; });
+    if(focus) tabs[i].focus();
+    try{ localStorage.setItem("c2-etapa-" + u, tabs[i].dataset.step); }catch(e){}
+  };
+  const change = (i, focus) => { window.C2SAY?.stop(); view.querySelectorAll("audio").forEach(a => a.pause()); pick(i, focus); };
+  tabs.forEach((t, i) => t.addEventListener("click", () => change(i)));
+  bar.addEventListener("keydown", e => {
+    const i = tabs.indexOf(document.activeElement); if(i < 0) return;
+    const j = {ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1}[e.key];
+    if(j !== undefined){ e.preventDefault(); change(j, true); }
+  });
+  blocks.forEach((b, i) => { if(i === blocks.length - 1) return;
+    const nx = document.createElement("div"); nx.className = "nextstep";
+    const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn ghost"; btn.textContent = "Próxima etapa: " + name(tabs[i + 1]) + " ›";
+    btn.addEventListener("click", () => { change(i + 1); bar.scrollIntoView({block: "start"}); });
+    nx.appendChild(btn); b.appendChild(nx); });
+  let saved = null; try{ saved = localStorage.getItem("c2-etapa-" + u); }catch(e){}
+  const k = tabs.findIndex(t => t.dataset.step === saved); pick(k < 0 ? 0 : k);
+});
 addEventListener("hashchange", () => { route(); window.scrollTo({top:0}); });
 route();
 </script>
