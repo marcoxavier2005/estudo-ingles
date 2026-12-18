@@ -11,25 +11,33 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: study notebook — sticky unit tabs, one unit per view, rule cards then word lists then a practice drill. Highlighter marks echo the book's highlighted pronunciation lines. */
 :root{
-  --paper:#f5f6fa; --card:#ffffff; --ink:#18203a; --muted:#596381; --line:#dde1ec;
-  --accent:#2446c8; --accent-soft:#e6ebfb; --hl:#ffe45c; --hl-ink:#18203a;
-  --ok:#17804a; --ok-soft:#e3f4ea; --bad:#bf3434; --bad-soft:#fbe7e7;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  /* D-029 · cores: Claro suave (padrão). Creme e Escuro abaixo. Nenhuma usa branco puro. */
+  --paper:#ECEDF1; --card:#F8F8F6; --ink:#1C1E26; --muted:#565B69; --line:#D9DBE2;
+  --hl:#ffe45c; --hl-ink:#1C1E26;
+  --ok:#17703A; --ok-soft:#DDF0E3; --bad:#B3261E; --bad-soft:#F8E0DE;
+  /* D-029 · estilo Apple (padrão). Material, Cartões e Compacto abaixo. */
+  --accent:#0062C4; --accent-soft:#E1ECF9;
+  --display:"Inter", "Segoe UI", system-ui, sans-serif; --body:"Inter", "Segoe UI", system-ui, sans-serif; --hw:700;
+  --r:12px; --rb:12px; --rt:10px; --sh:none; --bd:0;
   --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#0f1424; --card:#161d33; --ink:#e6eaf5; --muted:#9ba5c2; --line:#28324f;
-  --accent:#8ea4ff; --accent-soft:#1f2a4d; --hl:#6b5a00; --hl-ink:#fff6c4;
-  --ok:#55c98b; --ok-soft:#12301f; --bad:#ff8080; --bad-soft:#3a1717; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --paper:#0f1424; --card:#161d33; --ink:#e6eaf5; --muted:#9ba5c2; --line:#28324f;
-  --accent:#8ea4ff; --accent-soft:#1f2a4d; --hl:#6b5a00; --hl-ink:#fff6c4;
-  --ok:#55c98b; --ok-soft:#12301f; --bad:#ff8080; --bad-soft:#3a1717; color-scheme:dark }
+:root[data-cores="creme"]{ --paper:#EDE6D8; --card:#F8F3E8; --ink:#2A251D; --muted:#655C4C; --line:#DCD2BF; --hl-ink:#2A251D }
+:root[data-cores="escuro"]{ --paper:#14161C; --card:#1E212A; --ink:#E8EAF0; --muted:#A3A9B8; --line:#2F3441;
+  --hl:#6b5a00; --hl-ink:#fff6c4; --ok:#7EDCA4; --ok-soft:#173322; --bad:#FF9F97; --bad-soft:#3D1C1A;
+  --accent:#5AA9FF; --accent-soft:#1B2A40; color-scheme:dark }
+:root[data-estilo="material"]{ --accent:#6750A4; --accent-soft:#ECE6F6; --display:"Roboto", system-ui, sans-serif; --body:"Roboto", system-ui, sans-serif; --hw:500;
+  --r:16px; --rb:999px; --rt:999px; --sh:0 1px 3px rgba(0,0,0,.16), 0 1px 2px rgba(0,0,0,.08) }
+:root[data-estilo="cartoes"]{ --accent:#B8304A; --accent-soft:#F7E3E7; --display:"Plus Jakarta Sans", system-ui, sans-serif; --body:"Plus Jakarta Sans", system-ui, sans-serif; --hw:800;
+  --r:18px; --rb:999px; --rt:999px; --bd:1px solid var(--line) }
+:root[data-estilo="compacto"]{ --accent:#1F66B8; --accent-soft:#E2ECF7; --display:"IBM Plex Sans", system-ui, sans-serif; --body:"IBM Plex Sans", system-ui, sans-serif; --hw:600;
+  --r:6px; --rb:4px; --rt:4px; --bd:1px solid var(--line) }
+:root[data-cores="escuro"][data-estilo="material"]{ --accent:#CFBCFF; --accent-soft:#2A2540; --sh:0 1px 3px rgba(0,0,0,.5) }
+:root[data-cores="escuro"][data-estilo="cartoes"]{ --accent:#FF8FA3; --accent-soft:#3A1F27 }
+:root[data-cores="escuro"][data-estilo="compacto"]{ --accent:#7DB4F0; --accent-soft:#1C2A3B }
 
 *{box-sizing:border-box}
 html{font-size:calc(var(--fs,1) * 100%)}
@@ -309,12 +317,30 @@ details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--pape
   .unit-head{padding-left:12px}
   .opts button.opt{padding:12px}
 }
+/* D-029 · estilo escolhido: cantos, sombra e borda dos blocos, botões e abas */
+.rule,details.vocab,.quiz,.mist > div,.acard,.rep,details.help,.rp-card,.saypanel,.reader{border-radius:var(--r);box-shadow:var(--sh)}
+:root:not([data-estilo="apple"]):not([data-estilo="material"]) :is(.rule,details.vocab,.quiz,.mist > div,.acard,.rep,details.help,.rp-card){border:var(--bd)}
+:root:is([data-estilo="apple"],[data-estilo="material"]) :is(.rule,details.vocab,.quiz,.mist > div,.acard,.rep,details.help,.rp-card){border-color:transparent}
+.opts button.opt,.btn,.lq .ch button.opt,.rp-rev{border-radius:var(--rb)}
+nav.tabs a{border-radius:var(--rt)}
+h1,h2,.top h1,.unit-head h2{font-weight:var(--hw)}
+/* D-029 · painel Aparência */
+.appanel .seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.appanel .seg button:disabled{opacity:.4;cursor:default}
+.appanel .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.prefs #ap-toggle[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>
 /* Apply saved reading preferences before the page paints */
 (function(){ var d = document.documentElement;
-  try { var th = localStorage.getItem("c2-theme"); if (th === "light" || th === "dark") d.setAttribute("data-theme", th);
+  try { /* D-029: estilo e cores; o tema antigo (c2-theme) é convertido */
+        var es = localStorage.getItem("c2-estilo"), co = localStorage.getItem("c2-cores"), th = localStorage.getItem("c2-theme");
+        if (!/^(apple|material|cartoes|compacto)$/.test(es || "")) es = "apple";
+        if (!/^(suave|creme|escuro)$/.test(co || "")) co = th === "dark" ? "escuro" : th === "light" ? "suave" : null;
+        if (co) localStorage.setItem("c2-cores", co);
+        d.setAttribute("data-estilo", es);
+        d.setAttribute("data-cores", co || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "suave"));
         var fs = parseFloat(localStorage.getItem("c2-fs")); if (fs >= 0.8 && fs <= 2) d.style.setProperty("--fs", fs); } catch (e) {}
 })();
 </script>
@@ -338,11 +364,18 @@ details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--pape
  <div class="prefs">
   <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
   <a href="#erros" class="ico star" title="Seus erros" aria-label="Seus erros">★</a>
-  <button type="button" class="ico" id="th-toggle" title="Alternar tema claro / escuro" aria-label="Alternar tema">☾</button>
+  <button type="button" class="ico" id="ap-toggle" aria-expanded="false" aria-controls="ap-panel" title="Aparência: estilo, cores e tamanho da letra" aria-label="Aparência"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.4" fill="currentColor"/><circle cx="15" cy="7.4" r="1.4" fill="currentColor"/></svg></button>
   <button type="button" class="ico" id="say-toggle" hidden aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
   <button type="button" class="ico" id="say-cfg" hidden aria-expanded="false" aria-controls="say-panel" title="Ajustes da voz" aria-label="Ajustes da voz">⚙</button>
-  <div class="seg"><button type="button" id="fs-down" title="Diminuir a letra" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" title="Aumentar a letra" aria-label="Aumentar a letra">A+</button></div>
-  <span class="fsv" id="fs-val" aria-live="polite">100%</span>
+ </div>
+  <div class="saypanel appanel" id="ap-panel" hidden role="group" aria-label="Aparência">
+  <div class="row"><span class="lbl">Estilo</span><div class="seg"><button type="button" data-estilo="apple" aria-pressed="false">Apple</button><button type="button" data-estilo="material" aria-pressed="false">Material</button><button type="button" data-estilo="cartoes" aria-pressed="false">Cartões</button><button type="button" data-estilo="compacto" aria-pressed="false">Compacto</button></div></div>
+  <div class="row"><span class="lbl">Cores</span><div class="seg"><button type="button" data-cores="suave" aria-pressed="false">Claro suave</button><button type="button" data-cores="creme" aria-pressed="false">Creme</button><button type="button" data-cores="escuro" aria-pressed="false">Escuro</button></div></div>
+  <div class="row"><span class="lbl">Letra</span>
+    <div class="seg"><button type="button" id="fs-down" title="Diminuir a letra" aria-label="Diminuir a letra">A−</button><button type="button" id="fs-up" title="Aumentar a letra" aria-label="Aumentar a letra">A+</button></div>
+    <span class="fsv" id="fs-val" aria-live="polite">100%</span>
+  </div>
+  <div class="row"><span class="best">Fica salvo neste aparelho.</span></div>
  </div>
  <div class="saypanel" id="say-panel" hidden role="group" aria-label="Ajustes da voz">
   <div class="row"><span class="lbl">Velocidade</span><div class="seg"><button type="button" data-rate="1" aria-pressed="true">Normal</button><button type="button" data-rate="0.7" aria-pressed="false">Lenta</button></div></div>
@@ -1108,10 +1141,9 @@ details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--pape
       <li><b>U1 … U5, Simulado, Como usar:</b> as abas. Em telas menores aparece só o número da unidade.</li>
       <li><b>Ícone de texto com alto-falante:</b> abre e fecha o <b>leitor de texto</b>, para ouvir qualquer frase que você escrever ou colar.</li>
       <li><b>★</b>: abre <b>Seus erros</b>.</li>
-      <li><b>☾ / ☀</b>: troca entre tema claro e escuro.</li>
+      <li><b>Ícone de paleta (Aparência):</b> abre o painel com o <b>estilo</b> da página (Apple, Material, Cartões ou Compacto), as <b>cores</b> (Claro suave, Creme ou Escuro) e o <b>tamanho da letra</b> (A− / A+, de 90% a 180%). O estilo muda a letra, os cantos e as sombras; o conteúdo fica no mesmo lugar.</li>
       <li><b>Ícone de alto-falante (modo ouvir):</b> liga e desliga a voz que lê o inglês da página. Ligado, ele fica colorido.</li>
       <li><b>⚙</b>: ajustes da voz. Só funciona com o modo ouvir ligado.</li>
-      <li><b>A− / A+</b>: diminui e aumenta a letra (de 90% a 180%). O número ao lado mostra o tamanho atual.</li>
     </ul>
     <p>Se o navegador não tiver voz, o modo ouvir, o ⚙ e o leitor de texto não aparecem. O resto funciona normalmente.</p>
   </div></details>
@@ -1216,7 +1248,7 @@ details.help .k{font-family:var(--mono);font-size:0.875rem;background:var(--pape
 
   <details class="help"><summary>O que fica salvo neste aparelho</summary><div class="hb">
     <ul>
-      <li>Tema, tamanho da letra e ajustes da voz.</li>
+      <li>Estilo, cores, tamanho da letra e ajustes da voz.</li>
       <li>O seu melhor resultado em cada exercício.</li>
       <li>O último texto do leitor.</li>
       <li>Os áudios, se você os carregou (cerca de 75 MB).</li>
@@ -1901,17 +1933,15 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
 // ================= READING PREFERENCES =================
 (function(){
   const root = document.documentElement;
-  const dark = matchMedia("(prefers-color-scheme: dark)");
-  const tb = document.getElementById("th-toggle");
-  const current = () => root.getAttribute("data-theme") || (dark.matches ? "dark" : "light");
-  // the symbol shows the theme you switch TO: ☾ in light mode, ☀ in dark mode
-  const paint = () => { const d = current() === "dark"; tb.textContent = d ? "☀" : "☾";
-    const lbl = d ? "Mudar para o tema claro" : "Mudar para o tema escuro"; tb.title = lbl; tb.setAttribute("aria-label", lbl); };
-  tb.addEventListener("click", () => { const next = current() === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next); try{ localStorage.setItem("c2-theme", next); }catch(e){} paint(); });
-  dark.addEventListener?.("change", paint);
-  new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:["data-theme"]});
-  paint();
+  // D-029 · painel Aparência: estilo e cores, salvos no aparelho (docs/design-d029.md)
+  const apT = document.getElementById("ap-toggle"), apP = document.getElementById("ap-panel");
+  apT.addEventListener("click", () => { const open = apP.hidden; apP.hidden = !open; apT.setAttribute("aria-expanded", String(open)); });
+  const paintAp = () => apP.querySelectorAll("button[data-estilo],button[data-cores]").forEach(b => {
+    const k = b.dataset.estilo ? "estilo" : "cores"; b.setAttribute("aria-pressed", String(root.getAttribute("data-" + k) === b.dataset[k])); });
+  apP.addEventListener("click", e => { const b = e.target.closest("button[data-estilo],button[data-cores]"); if(!b) return;
+    const k = b.dataset.estilo ? "estilo" : "cores"; root.setAttribute("data-" + k, b.dataset[k]);
+    try{ localStorage.setItem("c2-" + k, b.dataset[k]); }catch(e){} paintAp(); });
+  paintAp();
 
   const STEPS = [0.9, 1, 1.12, 1.25, 1.4, 1.6, 1.8];
   const val = document.getElementById("fs-val");
