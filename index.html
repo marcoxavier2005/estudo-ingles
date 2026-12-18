@@ -187,6 +187,21 @@ section.block{display:grid;gap:14px}
 :root[data-estilo="compacto"] .steps [aria-selected="true"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 :root[data-estilo="compacto"] .steps .cnt{padding:0 7px;border-radius:10px;background:var(--accent-soft);color:var(--ink);opacity:1}
 .nextstep{display:flex;justify-content:flex-end;padding-top:6px}
+/* D-029 E4 · quadro de exercício */
+.quiz{padding:20px 24px;gap:16px}
+.qmeta{font-size:0.8125rem}
+.qmeta .chip{font-weight:600;padding:3px 10px}
+.bar{height:6px}
+.qtext{font-size:1.3125rem;line-height:1.4}
+.opts button.opt{min-height:50px;align-items:center;padding:10px 16px}
+.opts button.opt .mk{margin-left:auto;padding-left:10px;font-size:0.9375rem;font-weight:700;white-space:nowrap}
+.opts button.opt.ok{color:var(--ok);border-width:2px}
+.opts button.opt.ok > span:not(.mk){color:var(--ink)}
+.opts button.opt.bad{color:var(--bad);border-width:2px}
+.opts button.opt.dim{opacity:.55}
+.fb{border-radius:max(6px,calc(var(--r) - 4px));padding:14px 16px}
+.qactions .next{min-height:48px;min-width:11rem;font-size:1.0625rem}
+@media (max-width:560px){ .quiz{padding:16px} .qactions .next{width:100%} }
 section.block > h3{font-size:1.375rem;font-weight:700;display:flex;align-items:baseline;gap:10px}
 section.block > h3 .tag{font-family:var(--mono);font-size:0.6875rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
@@ -1296,7 +1311,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <details class="help"><summary>Exercícios: Pratique, Simulado e Seus erros</summary><div class="hb">
     <h4>Pratique (em cada unidade)</h4>
     <ul>
-      <li>Toque na alternativa. A correção aparece na hora, com a resposta certa e o porquê. Depois toque em <b>Próxima</b>.</li>
+      <li>Uma questão por quadro, com a barra de progresso no topo. Toque na alternativa: a certa ganha <b>✓ Certo</b>, a sua (se errou) ganha <b>✕ Errado</b>, e o porquê aparece logo abaixo. Depois toque em <b>Próxima</b>.</li>
       <li>No computador, as teclas <span class="k">1</span> a <span class="k">4</span> escolhem a alternativa.</li>
       <li>No fim aparecem o resultado e a lista das que você errou. <b>Refazer só as erradas</b> repete apenas essas; <b>Recomeçar</b> embaralha tudo de novo.</li>
       <li>A página guarda o seu melhor resultado em cada exercício ("melhor: …%").</li>
@@ -1609,10 +1624,10 @@ function Quiz(el, questions, id, n){
     const q = list[i]; answered = false;
     const best = LS.get("c2best-"+id);
     el.innerHTML = `
-      <div class="qmeta"><span>Questão ${i+1} de ${list.length}</span><span class="chip">${esc(q.t)} · U${q.u}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
+      <div class="qmeta"><span class="chip">${esc(q.t)} · U${q.u}</span><span>Questão ${i+1} de ${list.length}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
       <div class="bar"><span style="width:${(i/list.length)*100}%"></span></div>
       <p class="qtext">${fmt(q.q)} ${sayBtn(sayQ(q.q))}</p>
-      <div class="opts">${q.opts.map((o,k)=>`<div class="optrow">${sayBtn(sayOpt(o))}<button type="button" class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span></button></div>`).join("")}</div>
+      <div class="opts">${q.opts.map((o,k)=>`<div class="optrow">${sayBtn(sayOpt(o))}<button type="button" class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span><span class="mk"></span></button></div>`).join("")}</div>
       <div class="fb" hidden></div>
       <div class="qactions"><button type="button" class="btn next" hidden>${i+1<list.length?"Próxima":"Ver resultado"}</button></div>`;
     el.querySelectorAll(".opts button.opt").forEach(b => b.addEventListener("click", () => answer(+b.dataset.k)));
@@ -1624,8 +1639,9 @@ function Quiz(el, questions, id, n){
     if(ok) score++; else wrong.push(q);
     el.querySelectorAll(".opts button.opt").forEach((b,j) => {
       b.disabled = true;
-      if(q.opts[j] === correct) b.classList.add("ok");
-      else if(j === k) b.classList.add("bad");
+      if(q.opts[j] === correct){ b.classList.add("ok"); b.querySelector(".mk").textContent = "✓ Certo"; }
+      else if(j === k){ b.classList.add("bad"); b.querySelector(".mk").textContent = "✕ Errado"; }
+      else b.classList.add("dim");
     });
     const fb = el.querySelector(".fb");
     fb.className = "fb " + (ok ? "ok" : "bad");
@@ -1633,6 +1649,7 @@ function Quiz(el, questions, id, n){
     fb.innerHTML = (ok ? `<strong>Certo! ${full}</strong>` : `<strong>Resposta: ${esc(correct)} ${full}</strong>`) + `<span>${esc(q.e)}</span>`;
     fb.hidden = false;
     el.querySelector(".qmeta .score").firstChild.textContent = "Acertos: " + score;
+    el.querySelector(".bar span").style.width = ((i + 1) / list.length * 100) + "%";
     const nx = el.querySelector(".next"); nx.hidden = false; nx.focus({preventScroll:true});
   }
   function finish(){
