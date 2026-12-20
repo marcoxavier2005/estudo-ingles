@@ -64,10 +64,13 @@ html{scroll-padding-top:72px}
 .books li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:calc(var(--r) - 4px);color:var(--muted);font-size:0.9375rem}
 .books li b{color:var(--ink);font-weight:600;font-size:1rem}
 .books li.cur{background:var(--accent-soft)}
-.books li.cur a{color:var(--ink);text-decoration:none}
+.books li a{color:var(--ink);text-decoration:none;flex:1}
+.books li[data-livro]:not(.cur):hover{background:var(--line)}
 .books li.cur a b{font-weight:700}
 .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 57px);z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;margin-inline:-16px;border-bottom:1px solid var(--line)}
 .side .mlbl{display:none}
+.side .ub{display:contents}
+.side [hidden]{display:none}
 .side a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:0.9375rem;padding:7px 13px;border-radius:var(--rt);border:1px solid var(--line);background:var(--card);white-space:nowrap}
 .side a small{font-family:var(--mono);font-size:0.6875rem;color:var(--muted);margin-right:6px}
 .side a .nm{display:none}
@@ -397,7 +400,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
 
 
 <header class="appbar"><div class="wrap apin">
- <button type="button" class="bk" id="bk-toggle" aria-expanded="false" aria-controls="bk-panel" title="Livros da coleção"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Connectivity 2</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+ <button type="button" class="bk" id="bk-toggle" aria-expanded="false" aria-controls="bk-panel" title="Livros da coleção"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="bk-nome">Connectivity 2</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
  <div class="prefs">
   <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
   <button type="button" class="ico" id="ap-toggle" aria-expanded="false" aria-controls="ap-panel" title="Aparência: estilo, cores e tamanho da letra" aria-label="Aparência"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.4" fill="currentColor"/><circle cx="15" cy="7.4" r="1.4" fill="currentColor"/></svg></button>
@@ -408,9 +411,9 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
  <div class="pop" id="bk-panel" hidden role="group" aria-label="Coleção Connectivity">
   <p class="mlbl">Coleção Connectivity</p>
   <ul class="books">
-   <li><b>Connectivity Foundations</b><span>planejado</span></li>
+   <li data-livro="connectivity-foundations"><a href="#f1"><b>Connectivity Foundations</b></a><span>1 unidade · sem áudios</span></li>
    <li><b>Connectivity Level 1</b><span>planejado</span></li>
-   <li class="cur"><a href="#u1" aria-current="true"><b>Connectivity Level 2</b></a><span>10 unidades · em uso</span></li>
+   <li data-livro="connectivity-2"><a href="#u1"><b>Connectivity Level 2</b></a><span>10 unidades</span></li>
    <li><b>Connectivity Level 3</b><span>planejado</span></li>
    <li><b>Connectivity Level 4</b><span>planejado</span></li>
    <li><b>Connectivity Level 5</b><span>planejado</span></li>
@@ -453,6 +456,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
 <div class="wrap shell">
 <nav class="side" aria-label="Unidades e revisões">
  <p class="mlbl">Unidades</p>
+ <div class="ub" data-livro="connectivity-2">
  <a href="#u1" class="u" title="Unidade 1: Making New Friends"><small>U1</small><span class="nm">Making New Friends</span></a>
  <a href="#u2" class="u" title="Unidade 2: Sharing Life Experiences"><small>U2</small><span class="nm">Sharing Life Experiences</span></a>
  <a href="#u3" class="u" title="Unidade 3: Talking about Movies"><small>U3</small><span class="nm">Talking about Movies</span></a>
@@ -463,14 +467,18 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
  <a href="#u8" class="u" title="Unidade 8: Doing the Right Thing"><small>U8</small><span class="nm">Doing the Right Thing</span></a>
  <a href="#u9" class="u" title="Unidade 9: Enjoying the Arts"><small>U9</small><span class="nm">Enjoying the Arts</span></a>
  <a href="#u10" class="u" title="Unidade 10: Technology"><small>U10</small><span class="nm">Technology</span></a>
+ </div>
+ <div class="ub" data-livro="connectivity-foundations" hidden>
+ <a href="#f1" class="u" title="Unidade 1: People and Occupations"><small>U1</small><span class="nm">People and Occupations</span></a>
+ </div>
  <p class="mlbl">Revisar</p>
- <a href="#erros" title="Seus erros, corrigidos"><small>★</small>Seus erros</a>
- <a href="#quiz" title="Simulado com todas as unidades"><small>∑</small>Simulado</a>
+ <a href="#erros" data-livro="connectivity-2" title="Seus erros, corrigidos"><small>★</small>Seus erros</a>
+ <a href="#quiz" title="Simulado com as unidades do livro em uso"><small>∑</small>Simulado</a>
  <a href="#ajuda" title="Como usar esta página"><small>?</small>Como usar</a>
 </nav>
 <main>
 
-<!-- ============ UNIT 1 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 1 ============ -->
 <section class="view" id="v-u1">
   <div class="unit-head">
     <p class="eyebrow">Unidade 1 · livro p. 1–12</p>
@@ -605,7 +613,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 2 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 2 ============ -->
 <section class="view" id="v-u2" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 2 · livro p. 13–24</p>
@@ -743,7 +751,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 3 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 3 ============ -->
 <section class="view" id="v-u3" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 3 · livro p. 25–36</p>
@@ -875,7 +883,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 4 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 4 ============ -->
 <section class="view" id="v-u4" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 4 · livro p. 37–48</p>
@@ -1006,7 +1014,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 5 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 5 ============ -->
 <section class="view" id="v-u5" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 5 · livro p. 49–60</p>
@@ -1147,7 +1155,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 6 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 6 ============ -->
 <section class="view" id="v-u6" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 6 · livro p. 61–72</p>
@@ -1320,7 +1328,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 7 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 7 ============ -->
 <section class="view" id="v-u7" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 7 · livro p. 73–84</p>
@@ -1495,7 +1503,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 8 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 8 ============ -->
 <section class="view" id="v-u8" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 8 · livro p. 85–96</p>
@@ -1658,7 +1666,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 9 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 9 ============ -->
 <section class="view" id="v-u9" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 9 · livro p. 97–108</p>
@@ -1829,7 +1837,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
-<!-- ============ UNIT 10 ============ -->
+<!-- ============ Connectivity Level 2 · UNIT 10 ============ -->
 <section class="view" id="v-u10" hidden>
   <div class="unit-head">
     <p class="eyebrow">Unidade 10 · livro p. 109–120</p>
@@ -1997,6 +2005,170 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   </section>
 </section>
 
+<!-- ============ Connectivity Foundations · UNIT 1 ============ -->
+<section class="view" id="v-f1" hidden>
+  <div class="unit-head">
+    <p class="eyebrow">Unidade 1 · livro p. 2–17</p>
+    <h2 class="en">People and Occupations</h2>
+    <p>Cumprimentar e se apresentar · apresentar e identificar pessoas · soletrar nomes · profissões e o verbo be</p>
+  </div>
+
+  <div class="steps" role="tablist" aria-label="Etapas da unidade 1">
+    <button type="button" role="tab" id="st-f1-gram" aria-controls="b-f1-gram" data-step="gram" aria-selected="true">Gramática<span class="cnt">3</span></button>
+    <button type="button" role="tab" id="st-f1-vocab" aria-controls="b-f1-vocab" data-step="vocab" aria-selected="false" tabindex="-1">Vocabulário<span class="cnt">58</span></button>
+    <button type="button" role="tab" id="st-f1-expr" aria-controls="b-f1-expr" data-step="expr" aria-selected="false" tabindex="-1">Expressões<span class="cnt">24</span></button>
+    <button type="button" role="tab" id="st-f1-conv" aria-controls="conv-f1" data-step="conv" aria-selected="false" tabindex="-1">Conversas<span class="cnt">6</span></button>
+    <button type="button" role="tab" id="st-f1-prat" aria-controls="b-f1-prat" data-step="prat" aria-selected="false" tabindex="-1">Pratique<span class="cnt">47</span></button>
+  </div>
+
+  <section class="block" id="b-f1-gram" data-step="gram" role="tabpanel" aria-labelledby="st-f1-gram"><h3>Gramática <span class="tag">grammar</span></h3>
+  <div class="rules">
+    <article class="rule">
+      <h4>Verbo be: afirmativa e negativa</h4>
+      <p><b>be</b> = ser / estar. Na fala, quase sempre com contração.</p>
+      <div class="scroll"><table>
+        <tr><th>pessoa</th><th>afirmativa</th><th>negativa</th><th>exemplo</th></tr>
+        <tr><td>I</td><td>I am = I'm</td><td>I'm not</td><td class="en"><mark>I'm</mark> a chef. I'm not a doctor.</td></tr>
+        <tr><td>he / she</td><td>is = 's</td><td>isn't = 's not</td><td class="en"><mark>She's</mark> a teacher. She isn't a writer.</td></tr>
+        <tr><td>you / we / they</td><td>are = 're</td><td>aren't = 're not</td><td class="en"><mark>They're</mark> engineers. They aren't students.</td></tr>
+      </table></div>
+      <p data-rid="F1-G-01" data-say="Pam's a chef. Pam isn't an actor."><b>Com o nome da pessoa</b> também dá para contrair: <mark>Pam's</mark> a chef. · Pam <mark>isn't</mark> an actor.</p>
+      <p class="warn" data-rid="F1-G-02" data-say="I'm a student. He's a pilot."><b>Cuidado:</b><span>em português dá para dizer só "é piloto"; em inglês, a pessoa e o verbo têm de aparecer. ✓ <mark>He's</mark> a pilot. ✗ Is a pilot. · E não existe <i>amn't</i>: ✓ I'm not.</span></p>
+    </article>
+
+    <article class="rule">
+      <h4>Perguntas com be e respostas curtas</h4>
+      <p>Na pergunta, <b>be vem antes da pessoa</b>.</p>
+      <ul>
+        <li data-rid="F1-G-03" data-say="Are you a scientist? Yes, I am. No, I'm not."><mark>Are you</mark> a scientist? — Yes, I am. / No, I'm not.</li>
+        <li data-rid="F1-G-04" data-say="Is she a photographer? Yes, she is. No, she isn't."><mark>Is she</mark> a photographer? — Yes, she is. / No, she isn't.</li>
+        <li data-rid="F1-G-05" data-say="Are they chefs? Yes, they are. No, they aren't."><mark>Are they</mark> chefs? — Yes, they are. / No, they aren't.</li>
+      </ul>
+      <p class="warn" data-rid="F1-G-06" data-say="Yes, I am. Yes, she is. Yes, they are."><b>Pegadinha:</b><span>a resposta curta com <i>yes</i> nunca se contrai. ✓ Yes, <mark>I am</mark>. ✗ Yes, I'm. · ✓ Yes, <mark>she is</mark>. ✗ Yes, she's.</span></p>
+      <p class="tip" data-rid="F1-G-07" data-say="Are you and Ann doctors? Yes, we are."><b>Dica:</b> perguntou com <i>you and Ann</i> (vocês), a resposta é com <i>we</i>: Yes, <mark>we are</mark>.</p>
+    </article>
+
+    <article class="rule">
+      <h4>a / an, plural e nomes próprios</h4>
+      <ul>
+        <li data-rid="F1-G-08" data-say="a pilot. a doctor. a manager."><b>a</b> antes de som de consoante: <mark>a</mark> pilot · <mark>a</mark> doctor · <mark>a</mark> manager</li>
+        <li data-rid="F1-G-09" data-say="an actor. an engineer. an athlete."><b>an</b> antes de som de vogal: <mark>an</mark> actor · <mark>an</mark> engineer · <mark>an</mark> athlete</li>
+        <li data-rid="F1-G-10" data-say="one athlete, two athletes. one doctor, three doctors."><b>Plural</b> com -s, sem a / an: an athlete → two athlete<mark>s</mark> · a doctor → three doctor<mark>s</mark></li>
+      </ul>
+      <p class="warn" data-rid="F1-G-11" data-say="He's a musician. They're musicians."><b>Cuidado:</b><span>profissão no singular sempre leva artigo. ✓ He's <mark>a</mark> musician. ✗ He's musician. · No plural, sem artigo: ✓ They're musicians.</span></p>
+      <p data-rid="F1-G-12" data-say="New York. Canada. Emma. a city. a student."><b>Nomes próprios</b> (pessoas e lugares) começam com letra maiúscula: <b>N</b>ew <b>Y</b>ork, <b>C</b>anada, <b>E</b>mma. Os comuns, não: a city, a student.</p>
+    </article>
+  </div></section>
+  <section class="block" id="b-f1-vocab" data-step="vocab" role="tabpanel" aria-labelledby="st-f1-vocab" hidden><h3>Vocabulário <span class="tag">vocabulary</span></h3>
+  <div class="vgroup">
+    <details class="vocab" open><summary>Na sala de aula (Welcome Unit) <span>p. 2</span></summary><div class="wl">
+      <div><b class="en">read</b><i>ler</i></div>
+      <div><b class="en">listen</b><i>ouvir</i></div>
+      <div><b class="en">repeat</b><i>repetir</i></div>
+      <div><b class="en">write</b><i>escrever</i></div>
+      <div><b class="en">practice with a partner</b><i>praticar com um colega</i></div>
+      <div><b class="en">a board</b><i>um quadro</i></div>
+      <div><b class="en">a table</b><i>uma mesa</i></div>
+      <div><b class="en">a chair</b><i>uma cadeira</i></div>
+      <div><b class="en">a book</b><i>um livro</i></div>
+      <div><b class="en">a desk</b><i>uma carteira, escrivaninha</i></div>
+      <div><b class="en">a pen</b><i>uma caneta</i></div>
+      <div><b class="en">a pencil</b><i>um lápis</i></div>
+      <div><b class="en">a notebook</b><i>um caderno</i></div>
+    </div></details>
+    <details class="vocab"><summary>Pronomes <span>p. 6</span></summary><div class="wl">
+      <div><b class="en">I</b><i>eu</i></div>
+      <div><b class="en">you</b><i>você, vocês</i></div>
+      <div><b class="en">he</b><i>ele</i></div>
+      <div><b class="en">she</b><i>ela</i></div>
+      <div><b class="en">we</b><i>nós</i></div>
+      <div><b class="en">they</b><i>eles, elas</i></div>
+    </div></details>
+    <details class="vocab"><summary>Profissões <span>p. 7–8</span></summary><div class="wl">
+      <div><b class="en">a teacher</b><i>um professor, uma professora</i></div>
+      <div><b class="en">a student</b><i>um estudante</i></div>
+      <div><b class="en">a singer</b><i>um cantor</i></div>
+      <div><b class="en">a musician</b><i>um músico</i></div>
+      <div><b class="en">a chef</b><i>um chef de cozinha</i></div>
+      <div><b class="en">a doctor</b><i>um médico</i></div>
+      <div><b class="en">a flight attendant</b><i>um comissário de bordo</i></div>
+      <div><b class="en">a writer</b><i>um escritor</i></div>
+      <div><b class="en">a manager</b><i>um gerente</i></div>
+      <div><b class="en">a scientist</b><i>um cientista</i></div>
+      <div><b class="en">a photographer</b><i>um fotógrafo</i></div>
+      <div><b class="en">a pilot</b><i>um piloto</i></div>
+      <div><b class="en">an actor</b><i>um ator</i></div>
+      <div><b class="en">an athlete</b><i>um atleta</i></div>
+      <div><b class="en">an artist</b><i>um artista</i></div>
+      <div><b class="en">an engineer</b><i>um engenheiro</i></div>
+    </div></details>
+    <details class="vocab"><summary>Mais profissões (Vocabulary Expander) <span>p. 128</span></summary><div class="wl">
+      <div><b class="en">an accountant</b><i>um contador</i></div>
+      <div><b class="en">an electrician</b><i>um eletricista</i></div>
+      <div><b class="en">an architect</b><i>um arquiteto</i></div>
+      <div><b class="en">a florist</b><i>um florista</i></div>
+      <div><b class="en">a salesperson</b><i>um vendedor</i></div>
+      <div><b class="en">a hairdresser</b><i>um cabeleireiro</i></div>
+      <div><b class="en">a gardener</b><i>um jardineiro</i></div>
+      <div><b class="en">a grocery clerk</b><i>um atendente de mercado</i></div>
+      <div><b class="en">a mechanic</b><i>um mecânico</i></div>
+      <div><b class="en">a professor</b><i>um professor universitário</i></div>
+      <div><b class="en">a reporter</b><i>um repórter</i></div>
+      <div><b class="en">a veterinarian</b><i>um veterinário</i></div>
+      <div><b class="en">a secretary</b><i>um secretário</i></div>
+      <div><b data-rid="F1-V-01" data-say="a server. a waiter.">a server / a waiter</b><i>um garçom</i></div>
+      <div><b class="en">a nurse</b><i>um enfermeiro</i></div>
+      <div><b class="en">a lawyer</b><i>um advogado</i></div>
+    </div></details>
+    <details class="vocab"><summary>Palavras sobre nomes <span>p. 12–13</span></summary><div class="wl">
+      <div><b class="en">the alphabet</b><i>o alfabeto</i></div>
+      <div><b class="en">a letter</b><i>uma letra</i></div>
+      <div><b class="en">a capital letter</b><i>uma letra maiúscula</i></div>
+      <div><b class="en">a lowercase letter</b><i>uma letra minúscula</i></div>
+      <div><b class="en">a syllable</b><i>uma sílaba</i></div>
+      <div><b class="en">a name</b><i>um nome</i></div>
+      <div><b class="en">an occupation</b><i>uma profissão</i></div>
+    </div></details>
+  </div></section>
+
+  <section class="block" id="b-f1-expr" data-step="expr" role="tabpanel" aria-labelledby="st-f1-expr" hidden><h3>Expressões <span class="tag">social language</span></h3>
+  <div class="phr">
+    <div><b class="en">Nice to meet you.</b><span>Prazer em conhecer você.</span></div>
+    <div><b class="en">Nice to meet you, too.</b><span>O prazer é meu. (também)</span></div>
+    <div><b class="en">Glad to meet you.</b><span>Prazer em conhecer você.</span></div>
+    <div><b class="en">It's a pleasure to meet you.</b><span>É um prazer conhecer você.</span></div>
+    <div><b class="en">How are you?</b><span>Como vai?</span></div>
+    <div><b class="en">How's everything?</b><span>Como vão as coisas?</span></div>
+    <div><b class="en">How's it going?</b><span>Como vai? (informal)</span></div>
+    <div><b data-rid="F1-E-01" data-say="I'm fine. Fine, thanks.">I'm fine. / Fine, thanks.</b><span>Estou bem. / Bem, obrigado.</span></div>
+    <div><b class="en">Not bad.</b><span>Nada mal.</span></div>
+    <div><b class="en">So-so.</b><span>Mais ou menos.</span></div>
+    <div><b class="en">And you?</b><span>E você?</span></div>
+    <div><b class="en">Good morning.</b><span>Bom dia.</span></div>
+    <div><b class="en">Good afternoon.</b><span>Boa tarde.</span></div>
+    <div><b class="en">Good evening.</b><span>Boa noite. (ao chegar)</span></div>
+    <div><b class="en">Good night.</b><span>Boa noite. (ao ir embora ou dormir)</span></div>
+    <div><b class="en">See you later.</b><span>Até mais tarde.</span></div>
+    <div><b class="en">Take care.</b><span>Se cuida.</span></div>
+    <div><b class="en">This is Eva.</b><span>Esta é a Eva. (para apresentar alguém)</span></div>
+    <div><b class="en">Excuse me. Are you Paula?</b><span>Com licença. Você é a Paula?</span></div>
+    <div><b class="en">Right over there.</b><span>Logo ali.</span></div>
+    <div><b class="en">You're welcome.</b><span>De nada.</span></div>
+    <div><b class="en">Excuse me?</b><span>Como? (não entendi)</span></div>
+    <div><b class="en">How do you spell that?</b><span>Como se soletra?</span></div>
+    <div><b class="en">What's your occupation?</b><span>Qual é a sua profissão?</span></div>
+  </div></section>
+
+  <section class="block" id="conv-f1" data-step="conv" role="tabpanel" aria-labelledby="st-f1-conv" hidden><h3>Conversas <span class="tag">role-play · prova oral</span></h3>
+    <p class="rp-intro">A voz faz o parceiro e você fala a sua parte em voz alta. No fim, troque de papel e repita. São as conversas do <i>Communication Activator</i> das lições.</p>
+    <div class="rp-list" data-u="101"></div>
+  </section>
+
+  <section class="block" id="b-f1-prat" data-step="prat" role="tabpanel" aria-labelledby="st-f1-prat" hidden><h3>Pratique <span class="tag">unidade 1</span></h3>
+    <div class="quiz" data-units="101" data-id="f1"></div>
+  </section>
+</section>
+
 <!-- ============ MISTAKES ============ -->
 <section class="view" id="v-erros" hidden>
   <div class="unit-head">
@@ -2051,12 +2223,13 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
 <!-- ============ GENERAL QUIZ ============ -->
 <section class="view" id="v-quiz" hidden>
   <div class="unit-head">
-    <p class="eyebrow">Todas as unidades</p>
+    <p class="eyebrow" id="quiz-livro">Connectivity Level 2</p>
     <h2>Simulado</h2>
     <p>Escolha as unidades e o número de questões. As questões e as alternativas são embaralhadas a cada vez.</p>
   </div>
   <form class="setup" id="setup">
     <fieldset><legend>Unidades</legend>
+      <div data-livro="connectivity-2">
       <label><input type="checkbox" id="su1" value="1" checked> Unidade 1</label>
       <label><input type="checkbox" id="su2" value="2" checked> Unidade 2</label>
       <label><input type="checkbox" id="su3" value="3" checked> Unidade 3</label>
@@ -2067,6 +2240,10 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
       <label><input type="checkbox" id="su8" value="8" checked> Unidade 8</label>
       <label><input type="checkbox" id="su9" value="9" checked> Unidade 9</label>
       <label><input type="checkbox" id="su10" value="10" checked> Unidade 10</label>
+      </div>
+      <div data-livro="connectivity-foundations" hidden>
+      <label><input type="checkbox" id="sf1" value="101" checked> Unidade 1</label>
+      </div>
     </fieldset>
     <fieldset><legend>Quantidade</legend>
       <label><input type="radio" name="n" id="n15" value="15"> 15</label>
@@ -2091,7 +2268,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <section class="block"><div class="help-list">
 
   <details class="help" open><summary>Para começar</summary><div class="hb">
-    <p>A página revisa as <b>Unidades 1 a 10</b> do livro <i>Connectivity Level 2</i>. Cada unidade está no menu de unidades (U1 a U10: à esquerda no computador, logo abaixo da barra no celular) e tem a mesma sequência de abas: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique.</p>
+    <p>A página revisa os livros da coleção <i>Connectivity</i>: o <b>Level 2</b> inteiro (Unidades 1 a 10) e o <b>Foundations</b>, o livro de base, com as unidades que aparecem no menu dele. Para trocar de livro, toque no nome do livro no topo. Cada unidade está no menu de unidades (U1, U2…: à esquerda no computador, logo abaixo da barra no celular) e tem a mesma sequência de abas: Gramática, Vocabulário, Expressões, Conversas, Áudios e Pratique. O Foundations não tem a aba Áudios, porque ainda não há áudios gravados dele; a voz do aparelho lê tudo.</p>
     <ul>
       <li><b>Para estudar um assunto:</b> abra a unidade, leia a aba Gramática e termine na aba Pratique. Cada resposta é corrigida na hora, com a explicação.</li>
       <li><b>Para a prova oral:</b> use o bloco <b>Conversas</b> de cada unidade (veja "Conversas" abaixo).</li>
@@ -2104,8 +2281,8 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
   <details class="help"><summary>A barra do topo</summary><div class="hb">
     <p>A barra e o menu ficam sempre visíveis, mesmo quando você desce a página.</p>
     <ul>
-      <li><b>Connectivity 2 ▾:</b> abre a coleção de livros. Por enquanto só o livro 2 está na página; os outros aparecem como "planejado".</li>
-      <li><b>Menu de unidades:</b> U1 a U5 e, em "Revisar", ★ Seus erros, Simulado e Como usar. No computador fica numa coluna à esquerda, com o nome de cada unidade; no celular, numa fileira de botões abaixo da barra, só com o número.</li>
+      <li><b>Nome do livro ▾:</b> abre a coleção de livros. Toque em <b>Connectivity Foundations</b> ou <b>Connectivity Level 2</b> para trocar; os outros aparecem como "planejado". O menu de unidades e o Simulado passam a ser do livro escolhido, e a página lembra a escolha.</li>
+      <li><b>Menu de unidades:</b> as unidades do livro escolhido e, em "Revisar", ★ Seus erros (só no livro 2), Simulado e Como usar. No computador fica numa coluna à esquerda, com o nome de cada unidade; no celular, numa fileira de botões abaixo da barra, só com o número.</li>
       <li><b>Ícone de texto com alto-falante:</b> abre e fecha o <b>leitor de texto</b>, para ouvir qualquer frase que você escrever ou colar.</li>
       <li><b>Ícone de paleta (Aparência):</b> abre o painel com o <b>estilo</b> da página (Apple, Material, Cartões ou Compacto), as <b>cores</b> (Claro suave, Creme ou Escuro) e o <b>tamanho da letra</b> (A− / A+, de 90% a 180%). O estilo muda a letra, os cantos e as sombras; o conteúdo fica no mesmo lugar.</li>
       <li><b>Ícone de alto-falante (modo ouvir):</b> liga e desliga a voz que lê o inglês da página. Ligado, ele fica colorido.</li>
@@ -2124,7 +2301,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
     <h4>Expressões</h4>
     <p>As frases prontas do livro para usar na conversa (<i>Zoom-In</i> e <i>Social language</i>), com o sentido em português.</p>
     <h4>Conversas</h4>
-    <p>Role-play das conversas das lições 1 e 2, para treinar a fala. Explicado em "Conversas" abaixo.</p>
+    <p>Role-play das conversas das lições, para treinar a fala. Explicado em "Conversas" abaixo.</p>
     <h4>Áudios</h4>
     <p>Os áudios do livro com exercícios de compreensão, ditado e transcrição. Explicado em "Áudios do livro" abaixo.</p>
     <h4>Pratique</h4>
@@ -2177,7 +2354,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
       <li>A página guarda o seu melhor resultado em cada exercício ("melhor: …%").</li>
     </ul>
     <h4>Simulado</h4>
-    <p>Escolha as unidades e a quantidade de questões (15, 25, 40 ou Todas) e toque em <b>Começar novo simulado</b>. Questões e alternativas são embaralhadas a cada vez.</p>
+    <p>Usa só as unidades do livro escolhido no topo. Escolha as unidades e a quantidade de questões (15, 25, 40 ou Todas) e toque em <b>Começar novo simulado</b>. Questões e alternativas são embaralhadas a cada vez.</p>
     <h4>Seus erros (★)</h4>
     <p>Os pontos em que já houve erro nos exercícios de aula, com a forma errada riscada, a certa ao lado e a explicação. No fim, <b>Treine só os seus pontos fracos</b> é um exercício só com questões sobre esses pontos.</p>
   </div></details>
@@ -2245,7 +2422,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
 <script>
 /* Each question: u = unit, t = topic, q = prompt, o = options (first one is correct; they get shuffled), e = explanation, m = 1 if it matches a mistake from the student's notes */
 const Q = [
-// ---------- UNIT 1 ----------
+// ---------- connectivity-2 · UNIT 1 ----------
 {u:1,t:"Gerúndio/infinitivo",q:"She suggested ___ to the late show with their new friends.",o:["going","to go","go"],e:"suggest pede gerúndio (-ing)."},
 {u:1,t:"Gerúndio/infinitivo",q:"Lisa hopes ___ her job and study nursing next year.",o:["to quit","quitting","quit"],e:"hope pede infinitivo (to + verbo). Você já errou esse no workbook: hope TO get out.",m:1},
 {u:1,t:"Gerúndio/infinitivo",q:"If you don't mind ___ me at the restaurant, I can be there at 1:00.",o:["meeting","to meet","meet"],e:"don't mind pede gerúndio."},
@@ -2277,7 +2454,7 @@ const Q = [
 {u:1,t:"Expressões",q:"\"Two heads are better than one\" means…",o:["It's easier to solve a problem if two people work on it.","Two bosses are better than one.","You should ask for a second opinion from a doctor."],e:"Duas cabeças pensam melhor que uma."},
 {u:1,t:"Expressões",q:"Which phrase do you use when you discover you and someone share an interest?",o:["What a coincidence!","Let me think…","Are you sure?"],e:"What a coincidence! = que coincidência!"},
 
-// ---------- UNIT 2 ----------
+// ---------- connectivity-2 · UNIT 2 ----------
 {u:2,t:"Past × perfect",q:"Hana and I ___ at Carla's Café last Sunday.",o:["met","have met","has met"],e:"last Sunday é tempo definido → simple past."},
 {u:2,t:"Past × perfect",q:"I haven't seen Bob in a long time. Have you? — Actually, I ___ him yesterday.",o:["saw","have seen","seen"],e:"yesterday é tempo definido → simple past. Nunca 'I've seen him yesterday'."},
 {u:2,t:"Past × perfect",q:"We ___ at Carla's Café many times. The food is great.",o:["'ve had lunch","had lunch yesterday","has had lunch"],e:"many times, sem data definida → present perfect. Com I/we/you/they usamos have ('ve)."},
@@ -2310,7 +2487,7 @@ const Q = [
 {u:2,t:"Leitura",q:"According to the article, in Japan, when you greet someone older or a boss, you…",o:["bow down even more","give three kisses","touch their hand to your forehead"],e:"Japão: reverência mais profunda. A mão na testa é nas Filipinas."},
 {u:2,t:"Leitura",q:"In which place does a greeting include more than four kisses?",o:["Corsica","Paris","Italy"],e:"Córsega: cinco beijos. Paris: dois. Itália: air kiss."},
 
-// ---------- UNIT 3 ----------
+// ---------- connectivity-2 · UNIT 3 ----------
 {u:3,t:"for × since",q:"I've worked at the bank ___ three years.",o:["for","since"],e:"three years é duração → for."},
 {u:3,t:"for × since",q:"She's worked there ___ 2015.",o:["since","for"],e:"2015 é o ponto de início → since."},
 {u:3,t:"for × since",q:"They've been here ___ an hour.",o:["for","since"],e:"an hour é duração → for. Nunca 'since an hour'."},
@@ -2341,7 +2518,7 @@ const Q = [
 {u:3,t:"Vocabulário",q:"The person who writes the screenplay is the…",o:["screenwriter","cinematographer","director"],e:"screenwriter = roteirista. Cinematographer cuida de luz e câmera."},
 {u:3,t:"Vocabulário",q:"A movie with real facts about nature, people, or events is…",o:["a documentary","a musical","a drama"],e:"documentary = documentário."},
 
-// ---------- UNIT 4 ----------
+// ---------- connectivity-2 · UNIT 4 ----------
 {u:4,t:"Will",q:"Please tell Tom I ___ back in fifteen minutes.",o:["'ll call","will calls","calling"],e:"will + verbo base, sem -s."},
 {u:4,t:"Will",q:"Will you meet us at the coffee shop? — Yes, ___.",o:["I will","I'll","I do"],e:"Resposta curta afirmativa sem contração: Yes, I will."},
 {u:4,t:"Will",q:"Your husband's flight is delayed. He ___ from the airport before 6:00.",o:["won't arrive","willn't arrive","doesn't will arrive"],e:"Negativa: won't (= will not) + verbo."},
@@ -2368,7 +2545,7 @@ const Q = [
 {u:4,t:"Expressões",q:"When Brad says there's \"a fee\" for cleaning, he means…",o:["Guests have to pay for cleaning.","Guests have to clean the house.","Cleaning is free."],e:"fee = taxa."},
 {u:4,t:"Expressões",q:"Which phrase introduces a new thought?",o:["By the way, …","Here you go.","Is that all?"],e:"By the way = a propósito."},
 
-// ---------- UNIT 5 ----------
+// ---------- connectivity-2 · UNIT 5 ----------
 {u:5,t:"some × any",q:"She bought ___ razors. Now she has some.",o:["some","any"],e:"Afirmativa → some."},
 {u:5,t:"some × any",q:"I don't have ___ nail clippers.",o:["any","some"],e:"Negativa → any."},
 {u:5,t:"some × any",q:"Please get ___ shaving cream when you go to the store. There isn't any.",o:["some","any"],e:"Pedido afirmativo → some."},
@@ -2398,7 +2575,7 @@ const Q = [
 {u:5,t:"Leitura",q:"If you have a good handle on something, you…",o:["understand it","disagree with it","hold it"],e:"have a good handle on = entender bem."},
 {u:5,t:"Leitura",q:"If something is idealized, it appears…",o:["more beautiful than reality","equally beautiful as reality","less beautiful than reality"],e:"idealized = idealizado, melhor que a realidade."},
 
-// ---------- UNIT 6 ----------
+// ---------- connectivity-2 · UNIT 6 ----------
 {u:6,t:"Pergunta negativa",q:"___ you been on a diet? Yes, but it's driving me crazy!",o:["Haven't","Didn't","Aren't"],e:"\"you been\" é present perfect → Haven't."},
 {u:6,t:"Pergunta negativa",q:"___ David's chicken stew delicious? It was awesome.",o:["Wasn't","Isn't","Didn't"],e:"A resposta está no passado (It was) → Wasn't."},
 {u:6,t:"Pergunta negativa",q:"___ your husband allergic to chocolate? Yes, he is.",o:["Isn't","Doesn't","Hasn't"],e:"Verbo be no presente (he is) → Isn't."},
@@ -2436,7 +2613,7 @@ const Q = [
 {u:6,t:"Leitura",q:"The word ethical relates to the concept of what's…",o:["right or wrong","healthful or not healthful"],e:"ethical = ligado ao que é certo ou errado."},
 {u:6,t:"Leitura",q:"Beneficial and harmful are two words with ___ meanings.",o:["different","similar"],e:"beneficial (benéfico) é o contrário de harmful (prejudicial)."},
 
-// ---------- UNIT 7 ----------
+// ---------- connectivity-2 · UNIT 7 ----------
 {u:7,t:"Present perfect continuous",q:"Norma and Matt ___ that old car for twenty years.",o:["have been driving","has been driving","are driving"],e:"Começou há vinte anos e continua → have been + -ing (sujeito no plural)."},
 {u:7,t:"Present perfect continuous",q:"My family ___ cars at the Martinson Dealership since 2010.",o:["has been buying","have been buying","is buying"],e:"my family é singular → has been buying. Com since, use o present perfect continuous, não o presente."},
 {u:7,t:"Present perfect continuous",q:"Sandra ___ for the new Atlantis to come out. She doesn't want any other kind of car.",o:["has been waiting","have been waiting","has waiting"],e:"Ação que continua → has been + -ing."},
@@ -2485,7 +2662,7 @@ const Q = [
 {u:7,t:"Leitura",q:"Why should you check your tire pressure frequently?",o:["so you don't get a flat tire","so you don't run out of gas","so you don't have braking problems"],e:"A carta diz: para ajudar a evitar pneu furado."},
 {u:7,t:"Leitura",q:"Why should you maintain a safe following distance?",o:["to avoid rear-ending the car in front","to observe the speed limit","to use less gas"],e:"Assim você não bate na traseira se o carro da frente parar de repente."},
 
-// ---------- UNIT 8 ----------
+// ---------- connectivity-2 · UNIT 8 ----------
 {u:8,t:"Possessivos",q:"Whose backpack is this, ___ or his?",o:["hers","her","she"],e:"Sem substantivo depois → pronome possessivo: hers."},
 {u:8,t:"Possessivos",q:"I'm not sure. Ask them if it's ___.",o:["theirs","their","them"],e:"No fim da frase, sozinho → theirs."},
 {u:8,t:"Possessivos",q:"Is that ___ suitcase? No. I already got ours.",o:["our","ours","us"],e:"Antes de substantivo (suitcase) → adjetivo possessivo: our."},
@@ -2540,7 +2717,7 @@ const Q = [
 {u:8,t:"Leitura",q:"Why do some researchers think people returned the wallets?",o:["They knew they would feel guilty if they didn't.","They wanted a reward.","The police asked them to."],e:"Eles se sentiriam culpados se fossem desonestos."},
 {u:8,t:"Leitura",q:"\"Most people figure that no one would return it.\" Here, figure means…",o:["think","count","draw"],e:"figure = achar, imaginar."},
 
-// ---------- UNIT 9 ----------
+// ---------- connectivity-2 · UNIT 9 ----------
 {u:9,t:"Voz passiva",q:"This photo ___ by my wife in San Francisco.",o:["was taken","took","was took"],e:"Passiva = be + particípio: was taken."},
 {u:9,t:"Voz passiva",q:"Van Gogh's paintings ___ by everyone.",o:["are loved","love","are love"],e:"Presente da passiva: are + loved."},
 {u:9,t:"Voz passiva",q:"The Guggenheim Museum in Spain ___ by architect Frank Gehry.",o:["was designed","designed","is designing"],e:"O museu recebeu a ação → was designed."},
@@ -2590,7 +2767,7 @@ const Q = [
 {u:9,t:"Leitura",q:"True or false? The Mona Lisa was painted before the Louvre was opened to the public.",o:["True","False"],e:"Foi pintada no século 16; o Louvre abriu em 1793."},
 {u:9,t:"Leitura",q:"Why doesn't the Museum of Bad Art accept some donations?",o:["They're not bad enough.","They're too expensive.","They're too big."],e:"O museu diz que algumas obras \"not bad enough\"."},
 
-// ---------- UNIT 10 ----------
+// ---------- connectivity-2 · UNIT 10 ----------
 {u:10,t:"Infinitivo de finalidade",q:"I contacted Online Support ___ some help with my laptop.",o:["to get","for get","for to get"],e:"Finalidade → to + verbo."},
 {u:10,t:"Infinitivo de finalidade",q:"Why did you call the bank?",o:["To cancel my credit cards.","For cancel my credit cards.","For to cancel my credit cards."],e:"Na fala, responda ao Why só com o infinitivo: To cancel…"},
 {u:10,t:"Infinitivo de finalidade",q:"Why did you just restart your computer?",o:["To speed up its performance.","For speed up its performance.","For to speed up its performance."],e:"Infinitivo de finalidade: To speed up…"},
@@ -2638,7 +2815,57 @@ const Q = [
 {u:10,t:"Leitura",q:"\"Privacy\" is something you have when you are…",o:["alone","with other people"],e:"privacy = privacidade."},
 {u:10,t:"Leitura",q:"A \"victim\" of cyberbullying is someone who…",o:["has been bullied online","has never experienced bullying online"],e:"victim = vítima."},
 {u:10,t:"Leitura",q:"An Internet \"troll\" is someone who tries to…",o:["create strong emotional reactions online","begin thoughtful discussions online"],e:"O troll quer deixar as pessoas com raiva."},
-{u:10,t:"Leitura",q:"How many children and teens say they have been victims of cyberbullying?",o:["more than 30%","less than 10%","about 80%"],e:"O texto diz: more than 30%."}
+{u:10,t:"Leitura",q:"How many children and teens say they have been victims of cyberbullying?",o:["more than 30%","less than 10%","about 80%"],e:"O texto diz: more than 30%."},
+
+// ---------- connectivity-foundations · UNIT 1 ----------
+{u:101,t:"Verbo be: frases",q:"Ana ___ a doctor.",o:["is","are","am"],e:"Ana = she → is."},
+{u:101,t:"Verbo be: frases",q:"I ___ a student.",o:["am","is","are"],e:"I → am."},
+{u:101,t:"Verbo be: frases",q:"Tom and Lucy ___ musicians.",o:["are","is","am"],e:"Duas pessoas (they) → are."},
+{u:101,t:"Verbo be: frases",q:"We ___ engineers.",o:["are","am","is"],e:"we → are."},
+{u:101,t:"Verbo be: frases",q:"Carla is not a chef. = Carla ___ a chef.",o:["isn't","aren't","not"],e:"is not = isn't."},
+{u:101,t:"Verbo be: frases",q:"They ___ athletes. They're artists.",o:["aren't","isn't","am not"],e:"they → aren't (are not)."},
+{u:101,t:"Verbo be: frases",q:"I ___ a pilot. I'm a flight attendant.",o:["'m not","amn't","isn't"],e:"I am not = I'm not. Não existe amn't."},
+{u:101,t:"Verbo be: frases",q:"Which sentence is correct?",o:["She's a scientist.","She a scientist.","She are a scientist."],e:"Em inglês o verbo be nunca some da frase."},
+{u:101,t:"Verbo be: frases",q:"You and Paul ___ managers.",o:["are","is","am"],e:"you and Paul = vocês → are."},
+{u:101,t:"Verbo be: frases",q:"He's a writer. He ___ a singer.",o:["isn't","aren't","'m not"],e:"he → isn't."},
+{u:101,t:"Verbo be: perguntas",q:"___ you a teacher?",o:["Are","Is","Am"],e:"you → Are."},
+{u:101,t:"Verbo be: perguntas",q:"Is Marta a photographer? Yes, ___.",o:["she is","she's","is she"],e:"Resposta curta afirmativa não se contrai: Yes, she is."},
+{u:101,t:"Verbo be: perguntas",q:"Are they doctors? No, ___.",o:["they aren't","they not","they isn't"],e:"No, they aren't = No, they're not."},
+{u:101,t:"Verbo be: perguntas",q:"Are you Kevin? No, ___. I'm Mark.",o:["I'm not","I amn't","I not"],e:"No, I'm not."},
+{u:101,t:"Verbo be: perguntas",q:"Are you and Sue students? Yes, ___.",o:["we are","we're","they are"],e:"you and Sue → a resposta é com we; sem contração."},
+{u:101,t:"Verbo be: perguntas",q:"Which question is correct?",o:["Is he an actor?","He is an actor?","Is an actor he?"],e:"Na pergunta, be vem antes da pessoa."},
+{u:101,t:"Verbo be: perguntas",q:"___ Peter and Amy chefs?",o:["Are","Is","Am"],e:"Duas pessoas → Are."},
+{u:101,t:"Verbo be: perguntas",q:"Is Dr. Lima a scientist? No, he's ___.",o:["not","isn't","no"],e:"No, he's not = No, he isn't."},
+{u:101,t:"a / an e plural",q:"She's ___ engineer.",o:["an","a","one"],e:"Som de vogal no começo → an."},
+{u:101,t:"a / an e plural",q:"He's ___ pilot.",o:["a","an","the"],e:"Som de consoante → a."},
+{u:101,t:"a / an e plural",q:"Jack is ___ athlete.",o:["an","a","some"],e:"athlete começa com som de vogal → an."},
+{u:101,t:"a / an e plural",q:"They're ___.",o:["singers","a singer","singer"],e:"they pede plural: singers, sem artigo."},
+{u:101,t:"a / an e plural",q:"Ed and Rosa are ___.",o:["teachers","a teachers","teacher"],e:"Plural não usa a / an."},
+{u:101,t:"a / an e plural",q:"Which sentence is correct?",o:["I'm a musician.","I'm musician.","I'm an musician."],e:"Diferente do português, a profissão no singular leva a / an."},
+{u:101,t:"a / an e plural",q:"Are you and Lee ___?",o:["managers","a manager","manager"],e:"Duas pessoas → plural."},
+{u:101,t:"Nomes próprios",q:"Qual é um nome próprio (proper noun)?",o:["Canada","city","teacher"],e:"Nome de lugar: começa com maiúscula."},
+{u:101,t:"Nomes próprios",q:"Qual é um substantivo comum (common noun)?",o:["photo","Chile","Emma"],e:"photo não é nome de pessoa nem de lugar."},
+{u:101,t:"Nomes próprios",q:"Which one is correct?",o:["Buenos Aires","buenos aires","Buenos aires"],e:"Todas as palavras do nome próprio começam com maiúscula."},
+{u:101,t:"Nomes próprios",q:"Qual é a divisão certa das sílabas de \"engineer\"?",o:["en-gin-eer","engi-neer","en-gi-ne-er"],e:"São 3 sílabas, com a força na última."},
+{u:101,t:"Vocabulário",q:"Qual é a profissão de quem atende os passageiros no avião?",o:["a flight attendant","a pilot","an engineer"],e:"flight attendant = comissário de bordo."},
+{u:101,t:"Vocabulário",q:"A ___ works in a hospital.",o:["doctor","singer","writer"],e:"doctor = médico."},
+{u:101,t:"Vocabulário",q:"A ___ works in a restaurant.",o:["chef","scientist","pilot"],e:"chef = chef de cozinha."},
+{u:101,t:"Vocabulário",q:"Which one is for writing?",o:["a pen","a chair","a board"],e:"pen = caneta."},
+{u:101,t:"Vocabulário",q:"Mary and I are students. = ___ are students.",o:["We","They","You"],e:"Mary e eu = nós → we."},
+{u:101,t:"Vocabulário",q:"My brother is a chef. = ___ is a chef.",o:["He","She","They"],e:"brother = irmão → he."},
+{u:101,t:"Vocabulário",q:"Qual palavra significa \"gerente\"?",o:["a manager","a musician","a mechanic"],e:"manager = gerente."},
+{u:101,t:"Vocabulário",q:"Qual é a profissão de quem conserta carros?",o:["a mechanic","a lawyer","an accountant"],e:"mechanic = mecânico."},
+{u:101,t:"Vocabulário",q:"Qual é a profissão de quem cuida de animais doentes?",o:["a veterinarian","a nurse","a gardener"],e:"veterinarian = veterinário."},
+{u:101,t:"Vocabulário",q:"Qual palavra significa \"advogado\"?",o:["a lawyer","a reporter","a salesperson"],e:"lawyer = advogado."},
+{u:101,t:"Conversa",q:"Hi, I'm Dan. Nice to meet you. → ___",o:["Nice to meet you, too.","I'm fine, thanks.","See you later."],e:"too = também: devolve o cumprimento."},
+{u:101,t:"Conversa",q:"How are you? → ___",o:["Fine, thanks. And you?","Nice to meet you.","You're welcome."],e:"Responda e devolva a pergunta: And you?"},
+{u:101,t:"Conversa",q:"São 8 da noite e você chega a uma festa. Você diz:",o:["Good evening.","Good night.","Good afternoon."],e:"Good evening é ao chegar; Good night é ao ir embora."},
+{u:101,t:"Conversa",q:"É tarde e você vai para casa. Você diz:",o:["Good night.","Good evening.","Good morning."],e:"Good night = despedida."},
+{u:101,t:"Conversa",q:"Para apresentar a Eva, você diz:",o:["This is Eva.","She is this Eva.","Here Eva."],e:"This is + nome."},
+{u:101,t:"Conversa",q:"Você não entendeu o nome da pessoa. Você diz:",o:["Excuse me?","You're welcome.","Take care."],e:"Excuse me? com a voz subindo = Como?"},
+{u:101,t:"Conversa",q:"Você quer saber como se escreve o nome. Você pergunta:",o:["How do you spell that?","How are you?","What's your occupation?"],e:"spell = soletrar."},
+{u:101,t:"Conversa",q:"Thank you. → ___",o:["You're welcome.","Nice to meet you.","So-so."],e:"You're welcome = de nada."},
+
 ];
 
 const LS = {
@@ -2737,7 +2964,7 @@ function Quiz(el, questions, id, n){
     const q = list[i]; answered = false;
     const best = LS.get("c2best-"+id);
     el.innerHTML = `
-      <div class="qmeta"><span class="chip">${esc(q.t)} · U${q.u}</span><span>Questão ${i+1} de ${list.length}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
+      <div class="qmeta"><span class="chip">${esc(q.t)} · U${q.u % 100}</span><span>Questão ${i+1} de ${list.length}</span><span class="score">Acertos: ${score}${best!=null?` · melhor: ${best}%`:""}</span></div>
       <div class="bar"><span style="width:${(i/list.length)*100}%"></span></div>
       <p class="qtext">${fmt(q.q)} ${sayBtn(sayQ(q.q))}</p>
       <div class="opts">${q.opts.map((o,k)=>`<div class="optrow">${sayBtn(sayOpt(o))}<button type="button" class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${fmt(o)}</span><span class="mk"></span></button></div>`).join("")}</div>
@@ -2778,7 +3005,7 @@ function Quiz(el, questions, id, n){
     el.querySelector(".again").addEventListener("click", () => start(questions()));
   }
   start(questions());
-  return { restart(){ start(questions()); }, setN(v){ n=v; } };
+  return { restart(){ start(questions()); }, setN(v){ n=v; }, setId(v){ id=v; } };
 }
 
 const quizzes = {};
@@ -2788,8 +3015,9 @@ document.querySelectorAll(".quiz").forEach(el => {
   const n = el.dataset.n ? +el.dataset.n : null;
   const id = el.dataset.id;
   if(id === "geral"){
-    const getUnits = () => [...document.querySelectorAll('#setup input[type=checkbox]:checked')].map(c=>+c.value);
-    quizzes[id] = Quiz(el, () => pool(getUnits().length?getUnits():units, false), id, n);
+    // D-032: só as unidades do livro em uso; nenhuma marcada = todas dele
+    const getUnits = () => { const all = [...document.querySelectorAll('#setup [data-livro]:not([hidden]) input[type=checkbox]')], on = all.filter(c => c.checked); return (on.length ? on : all).map(c => +c.value); };
+    quizzes[id] = Quiz(el, () => pool(getUnits(), false), id, n);
   } else {
     quizzes[id] = Quiz(el, () => pool(units, mine), id, n);
   }
@@ -3574,7 +3802,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
 
 // ---- Role-play: conversations of lessons 1 and 2 of each unit (docs/role-play.md, D-025) ----
 // Line: [role, model (book), frame (Pair Work; null = same as model), example (ours; null = frame without "___", else model)]
-const RP = [
+const RP = [...[
  {"u": 1, "t": "Get to know someone", "pt": "Conhecer alguém", "pg": 5, "soc": ["What a coincidence!", "Quando você descobre um interesse em comum."], "ideas": ["repairing motorcycles", "gardening", "playing video games", "baking", "collecting coins"], "ideasPt": "Hobbies (use a forma -ing):", "keep": [["Pergunte quando a pessoa faz o hobby.", "When do you usually go gardening?"], ["Pergunte por que ela não gosta de algo.", "Why don't you like driving?"]], "parts": [{"L": [["A", "So tell me about yourself."], ["B", "Sure! What would you like to know?"], ["A", "Well, for example, do you have any hobbies?"], ["B", "Hobbies? Not really.", "Hobbies? ___.", "Hobbies? Yes. I love baking."], ["A", "What about other interests?"], ["B", "Well, I like cooking and watching classic movies.", "Well, I like ___.", "Well, I like reading and playing video games."], ["A", "Me too! And is there anything you definitely don't enjoy?", "___. And is there anything you definitely don't enjoy?", "Me too! And is there anything you definitely don't enjoy?"], ["B", "Let me think… Oh, yeah! I really don't like driving.", "Let me think… Oh, yeah! I really don't like ___.", "Let me think… Oh, yeah! I really don't like exercising."], ["A", "Me neither! What a coincidence! We have a lot in common.", "___.", "Me neither! What a coincidence! We have a lot in common."]]}]},
  {"u": 1, "t": "Cheer up a friend", "pt": "Animar um amigo", "pg": 7, "soc": ["Are you sure?", "Reforça que você quer mesmo ajudar."], "ideas": ["going out for a cup of coffee", "taking a walk in the park with me", "taking a day off"], "ideasPt": "Sugestões (depois de how about, use -ing):", "keep": [["Faça perguntas específicas.", "Is your boss very critical?"], ["Convide a pessoa a contar mais.", "Anything else?"], ["Dê outras sugestões.", "How about calling your mom?"]], "parts": [{"L": [["A", "Hey, Leon, what's up? You look down.", "Hey, ___, what's up? You look ___.", "Hey, Paula, what's up? You look tired."], ["B", "Just some minor problems at work. Thanks for asking. It's nothing serious.", "Just some minor problems at ___. Thanks for asking. It's nothing serious.", "Just some minor problems at school. Thanks for asking. It's nothing serious."], ["A", "Are you sure?"], ["B", "Well, actually, I'm thinking of quitting my job. The situation is impossible.", "Well, actually, ___.", "Well, actually, I'm worried about failing my English test."], ["A", "I'm so sorry. Is there anything I can do?", "___. Is there anything I can do?", "Oh, that's too bad. Is there anything I can do?"], ["B", "Probably not, but I appreciate your concern."], ["A", "Well, how about meeting to see a movie sometime? That might cheer you up.", "Well, how about ___? That might cheer you up.", "Well, how about going out for a cup of coffee? That might cheer you up."], ["B", "OK! How's this weekend?", "…", "Good idea! How's this afternoon?"]]}]},
  {"u": 2, "t": "Catch up with an old friend", "pt": "Pôr a conversa em dia com um velho amigo", "pg": 17, "soc": ["It's been a long time! Nice to see you again!", "Para alguém que você não vê há algum tempo. Também: It's been too long! / Great to see you again!"], "ideas": ["You've gotten engaged.", "You've changed careers.", "You've moved.", "Nothing has changed."], "ideasPt": "Novidades (present perfect):", "keep": [["Faça mais perguntas sobre o que a pessoa tem feito.", "Where did you go?"], ["Dê mais detalhes.", "We got married two weeks ago!"]], "parts": [{"L": [["A", "Daniel! It's been a long time! How have you been?", "___! It's been ___! How have you been?", "Paula! It's been too long! How have you been?"], ["B", "Cody! Nice to see you again! I've been fine, thanks. And you?", "___! ___. I've been fine, thanks. And you?", "Rafael! Great to see you again! I've been fine, thanks. And you?"], ["A", "Not bad. So what have you been up to?", "___. So what have you been up to?", "Pretty good. So what have you been up to?"], ["B", "Actually, I've been on vacation. I took a cruise. What about you?", "Actually, ___. What about you?", "Actually, I've changed careers. I'm a nurse now. What about you?"], ["A", "Me? I've been pretty busy. I just started a new job this week.", "Me? ___.", "Me? I've moved. I live downtown now."], ["B", "That's great! Listen, I've got to go. But I'd love to catch up some time.", "___! Listen, I've got to go. But I'd love to catch up some time.", "That's great! Listen, I've got to go. But I'd love to catch up some time."], ["A", "Absolutely. Let's get together soon.", "___. Let's get together ___.", "Absolutely. Let's get together next week."]]}]},
@@ -3595,7 +3823,14 @@ const RP = [
  {"u": 9, "t": "Ask about and describe objects", "pt": "Perguntar sobre um objeto e descrevê-lo", "pg": 103, "soc": ["Can I take a closer look?", "Para pedir permissão com educação: Can I…?"], "ideas": ["a glass bowl", "ceramic plates", "a leather bag", "a silver bracelet", "gold earrings", "a wood figure", "a stone figure", "a cloth bag"], "ideasPt": "Objetos e materiais da p. 102:", "keep": [["Pergunte do que é feito.", "What's this bowl made of?"], ["Pergunte o preço.", "How much are these earrings?"]], "parts": [{"L": [["A", "I love those pitchers. Where were they made?", "I love ___. Where ___ made?", "I love that necklace. Where was it made?"], ["B", "The glass ones?", "The ___?", "The silver one?"], ["A", "No, the ceramic ones.", "No, ___.", "No, the gold one."], ["B", "Oh, those were made in the U.S.", "Oh, ___ made in ___.", "Oh, that was made in Peru."], ["A", "Really? They're very nice. Can I take a closer look?", "Really? ___ very nice. Can I take a closer look?", "Really? It's very nice. Can I take a closer look?"], ["B", "Of course. Let me get them for you.", "Of course. Let me get ___ for you.", "Of course. Let me get it for you."]]}]},
  {"u": 10, "t": "Troubleshoot problems with devices", "pt": "Resolver um problema com um aparelho", "pg": 113, "soc": ["Got a minute?", "Para perguntar se a pessoa pode conversar agora."], "ideas": ["Delete your browsing history to make it run faster.", "Check the volume to make sure you're not on mute.", "Restart it to fix the problem.", "Restart your router to see if that's the problem.", "Run a virus scan to see if it's a virus."], "ideasPt": "Ideias de solução (p. 113):", "keep": [["Conte como está indo.", "I tried restarting, but it's not working."], ["Faça mais perguntas.", "Is your battery OK?"]], "parts": [{"L": [["A", "Hey, Olivia. Got a minute?", "Hey, ___. Got a minute?", "Hey, Sam. Got a minute?"], ["B", "Sure! Is something wrong?", "Sure! ___?", "Sure! What's up?"], ["A", "So I'm in the airport, and the Wi-Fi signal is so weak.", "___.", "My laptop is running so slowly today."], ["B", "Have you tried moving closer to the hotspot to get a stronger signal?", "Have you tried ___ to ___?", "Have you tried deleting your browsing history to make it run faster?"], ["A", "Sounds like a good place to start. Thanks!", "___.", "Good idea. I'll try that. Thanks!"], ["B", "In any case, it's worth a try. Good luck and take care."]]}]},
  {"u": 10, "t": "Compare software and services", "pt": "Comparar programas e serviços", "pg": 115, "soc": ["Suppose we ask my friend Glenn.", "Para sugerir o que fazer: Suppose we…"], "ideas": ["not secure", "not ad-free", "not affordable", "not convenient", "not easy to use", "not efficient", "not reliable", "not user-friendly", "too expensive", "too slow"], "ideasPt": "Problemas para explicar a troca (p. 115):", "keep": [["Fale de outras coisas novas de que precisa.", "I also need a new cloud storage service."], ["Sugira outra forma de se informar.", "Suppose we read some online reviews."]], "parts": [{"L": [["A", "I think it's about time I got a new password manager.", "I think it's about time I got a new ___.", "I think it's about time I got a new music streaming service."], ["B", "What's wrong with your old one?"], ["A", "It's just too complicated. It's time to replace it.", "It's ___. It's time to replace it.", "It's not ad-free. It's time to replace it."], ["B", "Do you have a particular one in mind?"], ["A", "Well, I've heard Safekeep isn't as complicated as mine.", "Well, I've heard ___ as ___ as ___.", "Well, I've heard Spendora is just as good as mine, and it's ad-free."], ["B", "Suppose we ask my friend Glenn for advice. He's always up on the latest stuff.", "Suppose we ___.", "Suppose we read some online reviews first."]]}]}
-];
+], ...[
+ {"u": 101, "t": "Introduce yourself", "pt": "Apresentar-se", "pg": 3, "soc": ["Nice to meet you.", "Para cumprimentar quem você acabou de conhecer."], "ideas": ["Glad to meet you.", "It's a pleasure to meet you.", "Hello."], "ideasPt": "Outras formas (p. 3):", "keep": [["Pergunte como a pessoa está.", "How are you?"]], "parts": [{"L": [["A", "Hi, I'm Sam.", "Hi, I'm ___.", "Hi, I'm Alex."], ["B", "Hi, Sam. I'm Dan.", "Hi, ___. I'm ___.", "Hello, Alex. I'm Nina."], ["A", "Nice to meet you, Dan.", "___, ___.", "Glad to meet you, Nina."], ["B", "Nice to meet you, too."]]}], "lic": "Welcome"},
+ {"u": 101, "t": "Greet people", "pt": "Cumprimentar", "pg": 4, "soc": ["How are you?", "Para perguntar como a pessoa está. A resposta é curta: Fine, thanks."], "ideas": ["How's everything?", "How's it going?", "Not bad.", "Great.", "So-so."], "ideasPt": "Outras formas (p. 4):", "keep": [["Despeça-se.", "See you later!"]], "parts": [{"L": [["A", "Hi, John. How are you?", "Hi, ___. ___?", "Good morning, Nina. How's it going?"], ["B", "Fine, thanks. And you?", "___. And you?", "Not bad, thanks. And you?"], ["A", "I'm fine.", "___.", "I'm great."]]}], "lic": "Welcome"},
+ {"u": 101, "t": "Say good-bye", "pt": "Despedir-se", "pg": 5, "soc": ["See you later.", "Para se despedir de quem você vai ver de novo."], "ideas": ["Bye.", "Take care.", "Good night."], "ideasPt": "Outras formas (p. 5):", "keep": [["Use a despedida da noite.", "Good night!"]], "parts": [{"L": [["A", "Good-bye, Charlotte.", "___, ___.", "Bye, Nina."], ["B", "Good-bye, Emily.", "___, ___.", "Good night, Alex."], ["A", "See you later.", "___.", "Take care."], ["B", "OK. See you!"]]}], "lic": "Welcome"},
+ {"u": 101, "t": "Introduce people", "pt": "Apresentar pessoas", "pg": 9, "soc": ["This is Eva.", "Para apresentar alguém: This is + nome."], "ideas": ["She's an engineer.", "He's a photographer.", "She's an artist.", "He's a manager."], "ideasPt": "Profissões para usar (p. 7–8):", "keep": [["Pergunte a profissão.", "Are you a teacher?"], ["Apresente mais uma pessoa.", "This is my friend, Emma."]], "parts": [{"L": [["A", "Zac, this is Eva. She's an engineer.", "___, this is ___. ___'s ___.", "Tom, this is Nina. She's a scientist."], ["B", "Hi, Eva. Nice to meet you.", "Hi, ___. Nice to meet you.", "Hi, Nina. Nice to meet you."], ["C", "Nice to meet you, too, Zac!", "Nice to meet you, too!"], ["A", "Zac's a teacher.", "___'s ___.", "Tom's a pilot."], ["C", "A teacher?", "Really?"], ["B", "Yes."]]}]},
+ {"u": 101, "t": "Identify people", "pt": "Descobrir quem é quem", "pg": 11, "soc": ["Excuse me. Are you Paula?", "Excuse me abre uma pergunta a quem você não conhece."], "ideas": ["Right over there.", "Thank you.", "You're welcome."], "ideasPt": "Frases úteis (p. 11):", "keep": [["Pergunte a profissão.", "Is she a teacher?"]], "parts": [{"L": [["A", "Excuse me. Are you Paula?", "Excuse me. Are you ___?", "Excuse me. Are you Nina?"], ["B", "No, I'm not. I'm Diane. That's Paula.", "No, I'm not. I'm ___. That's ___.", "No, I'm not. I'm Kate. That's Nina."], ["A", "Where?"], ["B", "Right over there."], ["A", "Oh. Thank you."], ["B", "You're welcome."]]}]},
+ {"u": 101, "t": "Spell names", "pt": "Soletrar nomes", "pg": 13, "soc": ["Excuse me?", "Com a voz subindo, quer dizer que você não entendeu."], "ideas": ["How do you spell that?"], "ideasPt": "Pratique com o seu nome e o de pessoas conhecidas (p. 13):", "keep": [["Pergunte a profissão.", "Are you a teacher?"], ["Apresente alguém.", "This is my friend, Emma."]], "parts": [{"L": [["A", "Hello. I'm Michael Aboud.", "Hello. I'm ___.", "Hello. I'm Nina Costa."], ["B", "Excuse me?"], ["A", "Michael Aboud.", "___.", "Nina Costa."], ["B", "How do you spell that?"], ["A", "A-B-O-U-D.", "___.", "C-O-S-T-A."], ["B", "Thanks."]]}]}
+]];
 
 // ---- Role-play UI: the voice plays the partner, the student speaks the other part (docs/role-play.md) ----
 (function(){
@@ -3619,7 +3854,7 @@ const RP = [
     const st = { role: "B", mode: "model", hide: false, slow: false, i: 0, tok: 0, steps };
     const el = document.createElement("details"); el.className = "rp-card";
     el.innerHTML =
-      '<summary><span class="rp-n">Lição ' + n + '</span> <b>' + esc(c.t) + '</b> <span class="rp-pt">' + esc(c.pt) + ' · p. ' + c.pg + '</span></summary>' +
+      '<summary><span class="rp-n">' + (c.lic || 'Lição ' + n) + '</span> <b>' + esc(c.t) + '</b> <span class="rp-pt">' + esc(c.pt) + ' · p. ' + c.pg + '</span></summary>' +
       '<div class="rp-body">' +
        '<div class="rp-ctl">' +
         '<div class="rp-opt"><span class="lbl">Você fala como</span><div class="seg"><button type="button" data-role="A">A</button><button type="button" data-role="B">B</button></div></div>' +
@@ -3703,16 +3938,32 @@ const RP = [
 
   document.querySelectorAll(".rp-list").forEach(box => {
     const u = +box.dataset.u; let n = 0;
-    RP.filter(c => c.u === u).forEach(c => box.appendChild(build(c, ++n)));
+    RP.filter(c => c.u === u).forEach(c => box.appendChild(build(c, c.lic ? 0 : ++n)));
   });
   addEventListener("hashchange", () => { cards.forEach(c => c.stop()); window.C2SAY?.stop(); });
 })();
 
 
+// D-032 · livro em uso: o menu de unidades, o Simulado e "Seus erros" seguem o livro da unidade aberta
+const LIVROS = {u: {id: "connectivity-2", nome: "Connectivity 2", titulo: "Connectivity Level 2", quiz: "geral"},
+                f: {id: "connectivity-foundations", nome: "Foundations", titulo: "Connectivity Foundations", quiz: "geral-f"}};
+let livro = "";
+function usarLivro(letra){
+  if(letra === livro) return; livro = letra; const L = LIVROS[letra];
+  document.querySelectorAll(".side [data-livro],#setup [data-livro]").forEach(x => { x.hidden = x.dataset.livro !== L.id; });
+  document.querySelectorAll(".books [data-livro]").forEach(x => { const on = x.dataset.livro === L.id; x.classList.toggle("cur", on);
+    if(on) x.firstElementChild.setAttribute("aria-current", "true"); else x.firstElementChild.removeAttribute("aria-current"); });
+  document.getElementById("bk-nome").textContent = L.nome; document.getElementById("quiz-livro").textContent = L.titulo;
+  quizzes.geral.setId(L.quiz); quizzes.geral.restart();
+  try{ localStorage.setItem("c2-livro", letra); }catch(e){}
+}
+
 // routing
-const views = ["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10","erros","quiz","ajuda"];
+const views = ["u1","u2","u3","u4","u5","u6","u7","u8","u9","u10","f1","erros","quiz","ajuda"];
 function route(){
-  const h = location.hash.slice(1); const v = views.includes(h) ? h : "u1";
+  let salvo = "u"; try{ salvo = LIVROS[localStorage.getItem("c2-livro")] ? localStorage.getItem("c2-livro") : "u"; }catch(e){}
+  const h = location.hash.slice(1); const v = views.includes(h) ? h : salvo + "1";
+  usarLivro(/^[a-z]\d+$/.test(v) ? v[0] : v === "erros" ? "u" : livro || salvo);
   views.forEach(x => { document.getElementById("v-"+x).hidden = x !== v; });
   document.querySelectorAll(".side a").forEach(a => {
     if(a.getAttribute("href") === "#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
