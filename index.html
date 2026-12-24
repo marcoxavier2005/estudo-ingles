@@ -93,6 +93,8 @@ html{scroll-padding-top:72px}
 .prefs .ico{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.125rem;line-height:1;cursor:pointer;text-decoration:none;padding:0}
 .prefs .ico:hover:not(:disabled){border-color:var(--accent)}
 .prefs .ico:disabled{opacity:.35;cursor:default}
+.prefs .ico.nv{opacity:.45}
+.prefs .ico.nv[aria-expanded="true"]{opacity:1;border-color:var(--accent)}
 .prefs .seg button{min-height:38px;min-width:42px}
 .prefs .seg button:disabled{opacity:.4;cursor:default}
 .prefs .fsv{font-family:var(--mono);font-size:0.75rem;color:var(--muted);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
@@ -402,10 +404,10 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
 <header class="appbar"><div class="wrap apin">
  <button type="button" class="bk" id="bk-toggle" aria-expanded="false" aria-controls="bk-panel" title="Livros da coleção"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="bk-nome">Connectivity 2</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
  <div class="prefs">
-  <button type="button" class="ico" id="rd-toggle" hidden aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
+  <button type="button" class="ico" id="rd-toggle" aria-pressed="false" aria-controls="reader" title="Ler um texto: escreva ou cole um texto para ouvir" aria-label="Ler um texto"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h11v2H4zM4 9h11v2H4zM4 13h7v2H4z" fill="currentColor"/><path d="M14 13v6h2.5l3 2.5v-11L16.5 13H14z" fill="currentColor"/></svg></button>
   <button type="button" class="ico" id="ap-toggle" aria-expanded="false" aria-controls="ap-panel" title="Aparência: estilo, cores e tamanho da letra" aria-label="Aparência"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.4" fill="currentColor"/><circle cx="15" cy="7.4" r="1.4" fill="currentColor"/></svg></button>
-  <button type="button" class="ico" id="say-toggle" hidden aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
-  <button type="button" class="ico" id="say-cfg" hidden aria-expanded="false" aria-controls="say-panel" title="Ajustes da voz" aria-label="Ajustes da voz">⚙</button>
+  <button type="button" class="ico" id="say-toggle" aria-pressed="false" title="Modo ouvir: ligar a leitura em voz das frases em inglês" aria-label="Modo ouvir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4 4 0 0 1 0 7M18.5 6a7.5 7.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+  <button type="button" class="ico" id="say-cfg" aria-expanded="false" aria-controls="say-panel" title="Ajustes da voz" aria-label="Ajustes da voz">⚙</button>
  </div>
 </div>
  <div class="pop" id="bk-panel" hidden role="group" aria-label="Coleção Connectivity">
@@ -437,6 +439,10 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
    <option value="music">Musical (três notas)</option><option value="pause">Só pausa</option></select></div>
   <div class="row"><button type="button" class="btn" id="say-test">Testar</button><span class="best" id="say-msg" aria-live="polite"></span></div>
   <div class="row"><span class="best" id="say-diag"></span></div>
+ </div>
+ <div class="saypanel pop" id="nv-panel" hidden role="group" aria-label="Voz indisponível">
+  <div class="row"><strong>A voz não funciona neste navegador</strong></div>
+  <div class="row"><span class="best">Este navegador não oferece voz sintetizada. Por isso o leitor de texto, o modo ouvir (🔊) e os ajustes da voz (⚙) ficam apagados. O resto da página funciona normalmente. É o caso do link do Claude aberto dentro do app no Android. Para ouvir as frases, abra a página no navegador do celular (o Edge do Android funciona) ou no computador.</span></div>
  </div>
 </header>
 
@@ -11224,7 +11230,7 @@ h1,h2,.unit-head h2{font-weight:var(--hw)}
       <li><b>⚙</b>: ajustes da voz. Só funciona com o modo ouvir ligado.</li>
     </ul>
     <p>Os painéis (coleção, Aparência, ajustes da voz) abrem por cima da página; toque de novo no botão ou aperte Esc para fechar.</p>
-    <p>Se o navegador não tiver voz, o modo ouvir, o ⚙ e o leitor de texto não aparecem. O resto funciona normalmente.</p>
+    <p>Se o navegador não tiver voz (por exemplo, o link do Claude no app do Android), o modo ouvir, o ⚙ e o leitor de texto aparecem apagados; toque num deles para ver o aviso. O resto funciona normalmente. Para ouvir, abra a página no navegador do celular ou no computador.</p>
   </div></details>
 
   <details class="help"><summary>Uma unidade, bloco a bloco</summary><div class="hb">
@@ -15146,8 +15152,15 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
 // In the text, "___" is the gap, spoken as "blank" or the variant chosen in the panel (D-012).
 (function(){
   const synth = window.speechSynthesis;
-  if(!synth || !window.SpeechSynthesisUtterance) return;          // no TTS here: 🔊 and ⚙ stay hidden
   const $ = id => document.getElementById(id);
+  if(!synth || !window.SpeechSynthesisUtterance){                 // D-038: no TTS here; the buttons stay, dimmed, and explain why
+    const nv = $("nv-panel"), bs = ["rd-toggle","say-toggle","say-cfg"].map($);
+    bs.forEach(b => { b.classList.add("nv"); b.removeAttribute("aria-pressed"); b.setAttribute("aria-controls","nv-panel"); b.setAttribute("aria-expanded","false");
+      b.title = "Voz indisponível neste navegador: toque para saber mais";
+      b.addEventListener("click", () => { const open = nv.hidden; nv.hidden = !open; bs.forEach(x => x.setAttribute("aria-expanded", String(open))); }); });
+    addEventListener("keydown", e => { if(e.key === "Escape" && !nv.hidden){ nv.hidden = true; bs.forEach(x => x.setAttribute("aria-expanded","false")); } });
+    return;
+  }
   const body = document.body, tog = $("say-toggle"), cfg = $("say-cfg"), panel = $("say-panel");
   const selVoice = $("say-voice"), selGap = $("say-gap"), msg = $("say-msg");
   // gap variants: text spoken in place of "___", with its own pitch and pace (D-012)
@@ -15310,7 +15323,7 @@ fetch("audio.json").then(r => { if(!r.ok) throw new Error(r.status); return r.js
     const PTW = /\b(não|nao|você|voce|que|para|com|uma|um|os|das|dos|da|está|esta|eu|nós|isso|muito|mas|por|como|mais|também|tambem|ele|ela|em|na|se|é|são|foi|tem|meu|minha)\b/gi;
     const ENW = /\b(the|and|is|are|you|to|of|in|it|that|for|with|on|this|be|have|i|my|we|they|was|not|what|can|will|would|your|at|from)\b/gi;
     const isPT = s => /[ãõçáéíóúâêôà]/i.test(s) || (s.match(PTW) || []).length > (s.match(ENW) || []).length;
-    const sentences = s => s.split(/(?<=[.!?…])\s+|\n+/).map(x => x.trim()).filter(x => /[a-zà-ú]/i.test(x));
+    const sentences = s => s.replace(/([.!?…])\s+/g, "$1\n").split(/\n+/).map(x => x.trim()).filter(x => /[a-zà-ú]/i.test(x));
     try{ ta.value = localStorage.getItem("c2-reader") || ""; }catch(e){}
     const upd = () => { count.textContent = ta.value.length + " / 5000"; };
     ta.addEventListener("input", () => { upd(); try{ localStorage.setItem("c2-reader", ta.value); }catch(e){} });
